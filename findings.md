@@ -362,3 +362,22 @@ These works do not establish that CLN-0 is novel. The current framing is a contr
 ---
 
 **Current conclusion:** The research direction is sufficiently narrow to begin implementation, but no architectural advantage has yet been demonstrated. The next milestone is a validated graph generator and minimal implementations of the two recurrent models.
+
+## 14. Research refinement and dataset decision (2026-12-31)
+
+The expanded literature review and operational procedure are now in:
+- [research.md](research.md)
+- [procedure.md](procedure.md)
+
+The dataset recommendation is:
+1. Custom procedural directed reachability is the primary dataset.
+2. CLRS-30 BFS is a separate external validation benchmark.
+3. GraphLog is deferred because it tests logical rule induction across domains, not the same binary reachability task.
+
+**Important correction to the earlier split proposal:** graph-size and path-length extrapolation must be evaluated separately. The primary size-generalization split uses path lengths 2, 4, 6, and 8 across train (8–16 nodes), validation (17–23), and test (24–32). A separate fixed-16-node slice trains on path lengths 2, 4, 6, and 8, validates on 10, and tests on 12 and 14. A combined large-graph/long-path slice is stress testing only.
+
+The primary representation is one token per node, with a padded 32-entry outgoing adjacency row and source, target, and active-node indicators. This tests generalization to more active nodes under a fixed tensor shape; it is **not** arbitrary sequence-length extrapolation.
+
+The preferred hard-negative method is directed degree-preserving edge rewiring, accepting a rewired graph only when the target becomes unreachable. Record rejection rates; some degree sequences may not admit valid negative counterparts.
+
+These refinements are motivated by the need to avoid confounding graph size with path length and to prevent degree statistics from revealing labels. No empirical result has yet been produced.
