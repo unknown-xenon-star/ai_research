@@ -46,3 +46,9 @@ Nothing here proves that CLN-0 is generally more intelligent or superior on arbi
 The Deep Transformer baseline is now implemented and passes the user-run K2 sanity suite (K2 data 11/11; K2 model 12/12). The tested model is non-recurrent with independently parameterized blocks, uses the shared four-hop equivariant encoder, and passes the tested symmetry, finite-difference, parameter-roundtrip, and tiny-batch-fit checks. The tiny-batch loss reduction (0.6925 → 0.0090) is only an implementation sanity check.
 
 All three model families now exist. **The experiment is not ready for a fair pilot:** inference-FLOP accounting is absent, so no matched-compute configurations can yet be selected. Do not infer model superiority from parameter counts or tiny-batch loss.
+
+## Cycle 007 status
+
+The three models now have a tested analytical cost estimator and a matched candidate. User-run K2 cost tests pass 7/7. The selected candidate reports 755,216 MACs/example for each architecture.
+
+The current encoder term is a dense upper bound: actual source code skips absent adjacency edges and zero-valued flags. Treat totals as dense-equivalent estimates, not exact executed inference FLOPs. The shared encoder configuration makes architecture-specific matching useful, but final compute acceptance requires explicit graph-dependent cost treatment, corrected search bounds (Deep layers max 16), and reproducible candidate-count/output reporting.
