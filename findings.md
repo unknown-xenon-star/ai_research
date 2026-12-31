@@ -431,3 +431,40 @@ The full suite still reports `train_encode_decode_roundtrip` failing because act
 ### 16.4 Research interpretation
 
 No OOD accuracy, multi-seed training, matched-FLOP comparison, or architectural advantage has been measured. The Cycle 003 evidence is limited to unit-level symmetry/gradient checks and a failed tiny-batch fit check. The primary research hypothesis remains untested.
+
+
+## 17. Cycle 004 — multi-round equivariant encoder restores tiny-batch fit (2026-12-31)
+
+Implementation commit: [d0e553efd61ffc96c82b8e68244993846acf38d6](https://github.com/alphamax7/ffhq-diffusion-rs/commit/d0e553efd61ffc96c82b8e68244993846acf38d6), branch main. Sarvam changed src/k2/model.rs, src/bin/k2.rs, tests/k2_model.rs, k2/README.md and LOOP.md.
+
+### 17.1 Root cause reported by implementation
+
+The single-round encoder mapped each node from its own three flags and the sum of neighbouring flag embeddings. Plain active nodes therefore began with highly similar states, making the 16-sample batch representations nearly identical. Sarvam's NumPy port (reported to reproduce the deterministic Rust test path) measured initial logit spread 0.009 versus 0.044 for the old dense encoder, H standard deviation 0.065, and pooled-latent standard deviation 0.027. The balanced batch's gradient norm reportedly decayed 1.05 (step 1) → 0.045 (step 5) → 0.003 (step 60), while finite differences and groupwise gradient flow were present. This supports a representation-diversity / gradient-cancellation diagnosis rather than a broken backward path or optimizer. These diagnostics are Sarvam-reported NumPy measurements, not independently reproduced Rust traces.
+
+### 17.2 Fix
+
+The shared encoder now uses enc_hops message-passing rounds:
+
+u = SiLU(b_f + F W_f), h^(0)=u
+a^(r)=A h^(r), h^(r+1)=SiLU(b_h^(r)+h^(r)W_s^(r)+a^(r)W_n^(r)).
+
+Each round has its own self, neighbour and bias parameters. Default depth is 4; both CLN-0 and Looped Transformer use the same encoder semantics. Reported controlled 80-step best losses were 0.693 (1 round), 0.54 (2), 0.34 (4), and 0.20 (8). No optimizer, learning-rate, clipping, seed, batch or assertion change was reported. The overfit threshold was not weakened.
+
+### 17.3 User-run post-pull Rust evidence
+
+The uploaded log shows the first commands ran before the pull and failed as in Cycle 003. After git pull fast-forwarded from 20fc519 to d0e553e, the user reran both commands. Post-pull results:
+
+- K2 data: 11/11 passed.
+- K2 model: 7/7 passed.
+- Encoder equivariance: 0.00e0.
+- CLN-0 permutation logits: -0.162124 vs -0.162124; difference 7.45e-8.
+- Looped permutation logits: -0.153483 vs -0.153483; difference 4.47e-8.
+- Looped finite-difference worst absolute difference: 1.10e-4, passed.
+- CLN-0 finite-difference worst absolute difference: 5.77e-6, passed.
+- CLN-0 tiny-batch loss: 0.6969 → best 0.3392, last 0.3429, 80 steps; original assertion passed.
+- Full suite: library 12/12; attention 1/1; eight benchmarks ignored.
+- BPE remains 1/2: train_encode_decode_roundtrip actual vocabulary 272, expected 300.
+
+### 17.4 Verdict and limits
+
+Cycle 004 accepted for its stated implementation gate. It resolves the tiny-batch regression while preserving tested symmetry and gradient checks. The initial pre-pull failure is historical Cycle 003 evidence, not a failure of d0e553e. BPE remains a separate visible failure. The four-round encoder adds input-side capacity to both recurrent models; fair final comparison still requires explicit FLOP accounting and matching. No pilot, OOD accuracy, five-seed evaluation, matched-FLOP comparison or architectural advantage has yet been measured. The main research hypothesis remains open.
