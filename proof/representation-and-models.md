@@ -2,15 +2,14 @@
 
 ## 1. Graph encoding
 
-Use one token per node. Each token contains:
-- the node's outgoing adjacency row;
-- source indicator;
-- target indicator;
-- active-node indicator.
+Use a 32-slot node set with:
+- directed adjacency relation A[i,j], where A[i,j]=1 means i→j;
+- per-node source, target, and active flags;
+- an explicit active-node mask.
 
-Pad to 32 node slots and mask inactive slots. Row i stores whether directed edge i→j exists at each column j. Source and target markers are permuted with the graph.
+The serialized K2D1 representation may retain the 67-value row/identity/flag encoding for compatibility, but the Cycle 003 model input path is intended to expose adjacency as a pairwise relation and node flags separately. Do not feed one-hot slot identity or flattened adjacency coordinates through a position-specific dense projection. The model encoder must process node and edge information with shared/equivariant operations. Inactive nodes must be masked consistently.
 
-This fully specifies the query graph: adjacency rows encode E, and markers identify s and t. A fixed 32-slot tensor tests active-node-count generalization within that maximum shape, not arbitrary context-length extrapolation.
+A fixed 32-slot tensor tests active-node-count generalization within that maximum shape, not arbitrary context-length extrapolation.
 
 ## 2. Node relabeling invariance
 
@@ -31,7 +30,9 @@ Sufficient conditions for standard self-attention blocks include:
 
 For CLN-0, learned latent queries are not node-indexed and remain fixed under relabeling. Cross-attention over a permuted input set is invariant to the order of the key/value set. Any node-wise outputs must still be permuted consistently.
 
-**Test required:** permute node IDs, regenerate each encoding, and compare logits for all models within numerical tolerance. Absolute node-position embeddings or incorrect adjacency-column permutation can break the property.
+**Implementation evidence (user-run, 2026-12-31):** Cycle 003 reports an encoder equivariance difference of 0.00e0, CLN-0 logit difference of 0.00e0, and Looped Transformer logit difference of 5.96e-8 for the tested deterministic permutation. The data tests passed 11/11. This is finite test evidence, not a proof over all permutations, graphs, masks, or parameter values. The encoder's full equations and implementation still require code review and broader property-based coverage.
+
+**Unresolved regression:** the same run failed CLN-0 tiny-batch overfit (BCE 0.7137 to best 0.6930 after 80 steps). The symmetry result therefore does not establish a usable/learnable implementation. See Cycle 004.
 
 ## 4. Why these three models?
 
@@ -69,3 +70,10 @@ Verify autograd against finite differences on a tiny deterministic model. Test s
 ## 7. Effective recurrence
 
 Nominal T does not prove all T cycles contribute. During diagnostics save intermediate predictions and latent states. Report prediction accuracy by cycle, latent-state change by cycle, whether later cycles change the decision, and effective depth under a predeclared convergence criterion. Do not use final test diagnostics to select the winner.
+
+
+## 8. Cycle 003 evidence and limitations
+
+The Cycle 003 numerical checks support permutation symmetry for the tested deterministic case. They do not replace an algebraic proof of the actual encoder and downstream masking/readout operations. In particular, the model-level result is limited to the tested permutation and sample.
+
+The failed CLN-0 tiny-batch overfit check is a separate acceptance blocker. Finite-difference agreement establishes local derivative consistency at sampled parameters, not useful gradient magnitude or successful optimization. Investigate gradient norms, update norms, masks, representation scale and optimizer integration before interpreting any training/generalization result.
