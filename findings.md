@@ -543,3 +543,16 @@ Two search/documentation gaps also remain:
 2. The CLI prints one selected triple; the claimed count of 1,526 feasible triples and the full considered candidate set are not emitted or persisted. The search output should make its candidate domain, feasible count, and selected result reproducible.
 
 The selected triple itself uses 7 Deep layers and is within the stated bound. Do not treat this review as a model-performance result.
+
+
+## 22. Cycle 010 evidence review — no confirmatory result
+
+The Cycle 010 Windows output supplied on 2026-12-31 reports 70/70 targeted K2 release tests passing (data 11/11, model 12/12, cost 12/12, audit 13/13, final 12/12, manifest 10/10). It reports balanced primary splits, zero BFS/regeneration mismatches, zero cross-split duplicate graphs/queries/relabelled duplicates, and a degree-statistics-only baseline of 50% on all six primary splits.
+
+The same audit reports 3 relabelled duplicates in the primary training split and duplicate reports in `adv_cycles` (5,719), `adv_branch` (1,746), and `adv_highdeg` (27,920); `adv_degmatch` is reported clean. The output says exact directed colour-preserving isomorphism decides 1-WL candidates, but does not include candidate-level IDs/verdicts. The handling of within-split duplicates is therefore not documented sufficiently for a confirmatory claim.
+
+Most importantly, `tools/k2_stats.py` reports no seeds for CLN-0, Looped, or Deep, no paired seeds, and `NOT SUPPORTED`. No training/evaluation results are present. This is absence of model evidence, not evidence that the architectures are equivalent or that CLN-0 failed.
+
+The test binary reports build time 2026-12-31 14:24:43 UTC. FFHQ main was subsequently observed at `0d2ede618c04522b7a46330644c96a971f3e7a48` (commit time 17:29:59 UTC), which changes HighDegree generation, adds an isomorphism step budget, and normalizes manifest hash line endings. Thus the pasted tests are not revision-bound to the latest observed main. The first manifest validation in the output also prints a schema-1 Cycle 009 manifest; the later Cycle 010 fill writes a new manifest hash but no post-fill validation is shown.
+
+**Current verdict:** implementation progress is real, but Cycle 010 is not complete. No OOD performance claim or architectural comparison is supported. A fresh run on the latest FFHQ SHA, candidate-level duplicate disposition, and a complete report are required before deciding Outcome A or a documented Outcome B. Cycle 010 remains final; no Cycle 011 is planned.

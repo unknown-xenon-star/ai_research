@@ -52,3 +52,8 @@ All three model families now exist. **The experiment is not ready for a fair pil
 The three models now have a tested analytical cost estimator and a matched candidate. User-run K2 cost tests pass 7/7. The selected candidate reports 755,216 MACs/example for each architecture.
 
 The current encoder term is a dense upper bound: actual source code skips absent adjacency edges and zero-valued flags. Treat totals as dense-equivalent estimates, not exact executed inference FLOPs. The shared encoder configuration makes architecture-specific matching useful, but final compute acceptance requires explicit graph-dependent cost treatment, corrected search bounds (Deep layers max 16), and reproducible candidate-count/output reporting.
+
+
+## Cycle 010 evidence status
+
+The current user-supplied Windows log reports 70/70 targeted K2 tests passing, but it predates the latest FFHQ main revision observed during review. The audit reports zero cross-split duplicate reports and zero BFS/regeneration mismatches, while also reporting within-split relabelled duplicates. The statistics tool finds no trained seeds or paired predictions for any model. Therefore the implementation evidence is limited and the empirical hypothesis remains untested. See [cycle-010-evidence-review.md](../cycle-010-evidence-review.md). No Cycle 011 is planned.

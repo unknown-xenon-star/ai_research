@@ -222,3 +222,9 @@ Do not optimize for speed before the experiment is valid. A trustworthy small ex
 ---
 
 **Bottom line:** the strongest next step is not a larger model. It is a correct generator, a clean separation of size and path-length extrapolation, and three compute-accounted baselines.
+
+## 10. Cycle 010 evidence status
+
+The implementation reached a substantial testable state, but the supplied Windows log does not establish the research hypothesis. It reports 70/70 targeted K2 tests passing, a balanced and reproducible generated dataset, a 50% degree-statistics baseline on primary splits, and zero cross-split duplicate reports. It also reports within-split relabelled duplicates and no trained seeds/predictions for any model family. The statistical script therefore returns `NOT SUPPORTED` because there are zero paired seeds.
+
+The pasted test binary predates the latest FFHQ main commit observed during review, so its results cannot be attributed to that revision. No comparative performance, OOD generalization, or architectural advantage has been measured. Cycle 010 remains the final planned cycle; no Cycle 011 is planned. See [cycle-010-evidence-review.md](cycle-010-evidence-review.md) for the evidence ledger and revision-binding details.

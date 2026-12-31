@@ -458,3 +458,14 @@ Cycle 006 is accepted for the narrow Deep Transformer implementation gate. User-
 Cycle 007's targeted Rust tests pass (K2 data 11/11, K2 models 12/12, K2 cost 7/7); the full suite still has the known BPE mismatch (272 vs 300). The matched triple is 755,216 reported MACs/example for all three models.
 
 Do not yet call this exact executed inference-FLOP matching. The encoder source conditionally accumulates only present edges and projects only nonzero flags, while the primary counter charges dense upper bounds. Cycle 008 must expose both dense-equivalent and graph-dependent executed-cost estimates (or clearly restrict claims to a dense upper-bound comparison), correct the Deep layer search cap, and persist/print the feasible candidate count and search domain. The selected triple is a candidate, not final experiment configuration.
+
+
+## Cycle 010 evidence review — outstanding final verification
+
+The pasted Windows log reports 70/70 targeted K2 tests passing, but its test binary was built at 2026-12-31 14:24:43 UTC. The latest FFHQ main observed during review is `0d2ede618c04522b7a46330644c96a971f3e7a48`, committed later at 17:29:59 UTC. That revision modifies HighDegree adversarial generation, exact-isomorphism search budgeting, and manifest line-ending hashing. Re-run the targeted tests against the exact current SHA and record `git rev-parse HEAD`.
+
+The audit reports zero cross-split duplicates and zero BFS/regeneration mismatches, but reports 3 relabelled duplicates in train and duplicate reports in three adversarial slices. The exact-isomorphism method is stated, but candidate-level IDs/verdicts and a pre-training disposition are not in the pasted output. Preserve those details and decide how within-split duplicates are handled before confirmatory training.
+
+The statistics output lists no seeds for any model and says `NOT SUPPORTED`; therefore no training, paired evaluation, confidence intervals, or model comparison has been demonstrated. The first manifest validation shown is still Cycle 009/schema 1; the later final-fill operation needs a subsequent validation and hash verification.
+
+**Do not describe the study as a completed negative result.** The current state is provisional and blocked before confirmatory training. If these blockers cannot be resolved within Cycle 010, document Outcome B. No Cycle 011 is planned.

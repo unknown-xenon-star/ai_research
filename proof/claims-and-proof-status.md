@@ -112,3 +112,14 @@ This supports implementation correctness only for the tested cases. It does not 
 **R9 — All three models have a tested analytical cost estimator and a deterministic matched-cost candidate. Status: IMPLEMENTATION-TESTED, CONDITIONAL.** User-run K2 cost tests pass 7/7 and the selected triple reports 755,216 MACs/example for each model.
 
 The current primary encoder term is a dense upper bound, not exact executed work: the forward encoder skips absent adjacency edges and skips zero-valued flag entries. Therefore the reported total is a dense-equivalent estimate. The selected configurations share the same encoder dimensions, so architecture-specific cost matching is informative, but the absolute total must not be called exact executed inference FLOPs until graph-dependent encoder work and assumptions are reported correctly. Search bounds and candidate enumeration reporting also need correction. No pilot/OOD claim is supported.
+
+
+## J. Cycle 010 — current evidence does not test the hypothesis
+
+**R10 — The K2 implementation has a passing targeted test report, but the experiment has no model-performance evidence. Status: IMPLEMENTATION-TESTED, REVISION-UNBOUND; EMPIRICAL HYPOTHESIS OPEN.**
+
+The pasted Windows output reports 70/70 targeted tests passing. It reports zero BFS/regeneration mismatches, zero cross-split duplicate reports, and 50% degree-statistics baseline accuracy on all six primary splits. It also reports within-split relabelled duplicates (3 in train; additional duplicate reports in three adversarial slices), without candidate-level records in the pasted log.
+
+The statistics tool reports empty seed lists for CLN-0, Looped, and Deep and `NOT SUPPORTED` due to zero shared seeds. Thus no model accuracy, paired difference, interval, or architecture comparison exists. The test binary build time predates latest FFHQ main `0d2ede618c04522b7a46330644c96a971f3e7a48`, so the tests do not validate that latest revision.
+
+This evidence supports neither a positive nor a negative architectural conclusion. It is not Outcome A. A final Outcome B requires documenting why the remaining integrity/revision blockers cannot be resolved within Cycle 010. No Cycle 011 is planned.

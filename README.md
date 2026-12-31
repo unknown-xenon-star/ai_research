@@ -5,9 +5,15 @@ out-of-distribution directed graph reachability at matched inference FLOPs.
 
 ## Current status
 
-**Implementation milestone 1:** graph oracle, constrained graph generation, and
-identity-preserving fixed-slot encoding have been added. Neural models and
-empirical results have not yet been implemented.
+**Cycle 010 status (2026-12-31):** all three K2 model families, audit tooling,
+matched dense-equivalent MAC accounting, and final manifest/pipeline code are present
+in the FFHQ implementation. The pasted Windows output reports 70/70 targeted K2 tests
+passing, but it predates the latest observed FFHQ main commit. The audit reports
+within-split relabelled duplicates, and the statistics script found zero trained seeds
+for all three families. No confirmatory model result or architectural advantage has
+been demonstrated. See [Cycle 010 evidence review](cycle-010-evidence-review.md).
+
+Cycle 010 is the final planned cycle; no Cycle 011 is planned.
 
 ## Setup
 

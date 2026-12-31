@@ -80,3 +80,8 @@ A result supports the primary hypothesis only if:
 - generator, oracle, leakage, and shortcut checks pass.
 
 Freeze this criterion before final test access. It is not proof of broad reasoning ability.
+
+
+## 7. Cycle 010 evidence status
+
+The supplied `k2_stats.py` output lists empty seed arrays for all three model families and reports no paired seeds. It therefore computes no model accuracy or paired confidence interval and returns `NOT SUPPORTED`. This is missing experiment data, not a negative performance result. The pre-registered minimum is five seeds per architecture. Until predictions from at least five valid paired seeds are available, no statistical conclusion about CLN-0 versus either baseline is justified.
