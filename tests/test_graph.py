@@ -41,16 +41,15 @@ class GraphCoreTests(unittest.TestCase):
         self.assertEqual(accepted, 20)
 
     def test_rewire_negative_preserves_degrees(self):
-        rng = random.Random(29)
-        positive = None
-        for _ in range(500):
-            try:
-                positive = generate_positive(10, 2, rng, 0.0)
-                break
-            except RuntimeError:
-                pass
-        self.assertIsNotNone(positive)
-        negative = degree_preserving_negative(positive, rng, max_attempts=2000)
+        # A directed 4-cycle has distance 2 from 0 to 2. Swapping the
+        # destinations of (0,1) and (2,3) can split it into two 2-cycles.
+        positive = GraphExample(
+            ((0,1,0,0),(0,0,1,0),(0,0,0,1),(1,0,0,0)),
+            0, 2, 1, 2, 2
+        )
+        negative = degree_preserving_negative(
+            positive, random.Random(29), swaps_per_attempt=1, max_attempts=5000
+        )
         if negative is None:
             self.skipTest("this sampled degree sequence did not yield an unreachable rewiring")
         indeg = lambda g: [sum(g.adjacency[u][v] for u in range(g.n)) for v in range(g.n)]
