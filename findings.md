@@ -381,3 +381,16 @@ The primary representation is one token per node, with a padded 32-entry outgoin
 The preferred hard-negative method is directed degree-preserving edge rewiring, accepting a rewired graph only when the target becomes unreachable. Record rejection rates; some degree sequences may not admit valid negative counterparts.
 
 These refinements are motivated by the need to avoid confounding graph size with path length and to prevent degree statistics from revealing labels. No empirical result has yet been produced.
+
+
+## 15. Implementation correction — node identity (2026-12-31)
+
+The initial token proposal (adjacency row + source/target/active flags) is insufficient when token order is not otherwise meaningful. An adjacency column identifies a destination slot, but without an explicit row identity the model cannot reliably associate each row with its owning node.
+
+The implementation therefore uses 32 values for the outgoing adjacency row, a 32-dimensional one-hot slot identity, and three flags (source, target, active): **67 input features per slot**. Active nodes are randomly assigned across all 32 slots, including in small graphs. Adjacency columns are mapped through the same node-to-slot assignment.
+
+This fixes the row-ownership ambiguity. It does not, by itself, prove that a neural architecture is permutation-invariant. Consistent relabeling and model-level permutation tests remain required.
+
+The exploratory latent-slot sweep is revised to **K in {4, 8, 16}** for the 32-slot input. K=32 and K=128 are not compact bottlenecks relative to this input and are removed from the primary exploratory sweep.
+
+The first code milestone is in `src/micromind/graph.py` with tests in `tests/test_graph.py`. The implementation uses an adjacency matrix, so the reference BFS scan cost is O(V^2); the O(V+E) bound applies to an adjacency-list implementation, not this matrix implementation.
