@@ -481,3 +481,38 @@ The full suite is not green: the K2 tests, library unit tests and attention test
 The current evidence establishes CLN-0 tiny-batch fit, not that the Looped Transformer can fit the same deterministic batch. Because Looped is a required recurrent baseline and now shares the deeper encoder, add an equivalent unchanged-threshold tiny-batch overfit check for Looped. Keep the CLN-0 check, all existing invariance/equivariance and finite-difference tests, and the same data, labels, initialization policy and optimizer semantics wherever applicable. Do not begin a pilot or OOD run until both recurrent models pass their small-batch fit gates. See `instructions/CYCLE_005.md`.
 
 No OOD accuracy, multi-seed evaluation, matched-FLOP comparison or architectural advantage has been measured.
+
+## 19. Cycle 005 — Looped Transformer tiny-batch fit passes (2026-12-31)
+
+Implementation commit: [6b0c5d92ccc242f53681d558f601946023124b7a](https://github.com/alphamax7/ffhq-diffusion-rs/commit/6b0c5d92ccc242f53681d558f601946023124b7a), branch main. The implementation adds `looped_can_overfit_a_tiny_batch` to `tests/k2_model.rs`, and updates `k2/README.md` and `LOOP.md`.
+
+### 19.1 Test setup
+
+The Looped test mirrors the CLN-0 test: same deterministic 16-sample TRAIN split from `Rng::new(5)`, slot maps from `Rng::new(11)), `LoopedConfig { slots:32, d:32, heads:4, cycles:4, d_ff:64, enc_hops:4 }`, model initialization seed 7, 80 AdamW steps at learning rate 1e-3, batch-mean gradient and global norm clipping at 1.0. Acceptance remains best BCE < 0.85 × initial BCE. The CLN-0 test and assertion were not changed.
+
+### 19.2 User-run Rust evidence
+
+Post-pull user output for commit `6b0c5d9`:
+
+- K2 data: 11/11 passed.
+- K2 model: 8/8 passed.
+- CLN-0 tiny-batch BCE: 0.6969 → best 0.3392; final 0.3429.
+- Looped tiny-batch BCE: 0.7036 → best 0.1035; final 0.1238.
+- Both unchanged 15% relative-reduction assertions passed.
+- Encoder equivariance: 0.00e0.
+- CLN-0 permutation logit difference: 7.45e-8.
+- Looped permutation logit difference: 4.47e-8.
+- Looped finite-difference worst absolute difference: 1.10e-4; passed.
+- CLN-0 finite-difference worst absolute difference: 5.77e-6; passed.
+- Full suite: library 12/12 and attention 1/1 passed; eight benchmark tests ignored.
+- BPE round-trip remains failed: actual vocabulary 272, expected 300.
+
+Sarvam's seed 8/9 losses and gradient-spike diagnostics are implementation-reported NumPy-port evidence, not user-run Rust results. The Rust acceptance test directly covers seed 7 only. The user-run Rust result is the authoritative evidence for the Cycle 005 gate.
+
+### 19.3 Verdict and limits
+
+Cycle 005 is accepted. Both recurrent architectures now pass the same deterministic tiny-batch learnability gate while retaining tested permutation and gradient checks. This is only a minimal optimization sanity check; it does not establish convergence on the full training distribution, OOD generalization, or superiority of either model. The separate BPE failure remains open and visible.
+
+### 19.4 Next gate
+
+The third planned architecture, the non-recurrent Deep Transformer baseline, is still required for the intended three-way comparison. Cycle 006 should implement and validate that baseline with the same graph information, labels, split interfaces, and symmetry semantics. Do not start the pilot until the three model families, data/oracle checks, and compute-accounting path are ready.
