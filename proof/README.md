@@ -28,8 +28,14 @@ First cut:
 
 - **PROVED** — follows from an explicit definition and stated assumptions; a proof is included.
 - **LITERATURE** — supported by a cited paper or authoritative implementation, but not a theorem about CLN-0.
+- **IMPLEMENTATION-TESTED** — an identified implementation passed a specified finite test; this is not a universal mathematical proof.
 - **TEST REQUIRED** — must be verified by unit tests, numerical checks, or controlled experiments.
+- **FAILED TEST** — a required implementation check did not pass.
 - **OPEN** — unresolved design choice; do not present as established.
+
+## Latest implementation status (2026-12-31)
+
+Cycle 003's user-run symmetry checks passed for the tested deterministic permutation (encoder 0.00e0; CLN-0 0.00e0; Looped Transformer 5.96e-8). The CLN-0 tiny-batch overfit check failed (BCE 0.7137 to 0.6930 after 80 steps), so the cycle is not accepted. The full-suite BPE vocabulary mismatch (272 vs 300) remains a separately tracked failure. See the claim ledger and findings §16.
 
 ## Critical interpretation rule
 
