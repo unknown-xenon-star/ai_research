@@ -394,3 +394,40 @@ This fixes the row-ownership ambiguity. It does not, by itself, prove that a neu
 The exploratory latent-slot sweep is revised to **K in {4, 8, 16}** for the 32-slot input. K=32 and K=128 are not compact bottlenecks relative to this input and are removed from the primary exploratory sweep.
 
 The first code milestone is in `src/micromind/graph.py` with tests in `tests/test_graph.py`. The implementation uses an adjacency matrix, so the reference BFS scan cost is O(V^2); the O(V+E) bound applies to an adjacency-list implementation, not this matrix implementation.
+
+
+## 16. Cycle 003 — symmetry tests pass; learnability regression remains (2026-12-31)
+
+The user ran the release-mode Rust tests after the Cycle 003 encoder change. These are implementation observations from that run, not results from the research pilot or primary experiment.
+
+### 16.1 Passing checks
+
+- K2 data tests: **11 passed, 0 failed**.
+- Encoder equivariance: worst absolute difference **0.00e0**.
+- CLN-0 permutation invariance: logits **0.430693 vs 0.430693**, absolute difference **0.00e0**.
+- Looped Transformer permutation invariance: logits **0.306941 vs 0.306942**, absolute difference **5.96e-8**.
+- CLN-0 finite-difference gradient check: worst absolute difference **8.14e-6**.
+- Looped Transformer finite-difference gradient check: worst absolute difference **9.89e-5**.
+- Full suite library tests: **12/12 passed**; attention test **1/1 passed**; eight benchmark tests ignored.
+
+These results support the tested implementation path for one deterministic permutation. They do not prove equivariance for all permutations or all possible inputs. The algebraic form of the actual encoder and its masking/readout path still needs independent review and broader property tests before R4 can be upgraded to a general PROVED claim.
+
+### 16.2 Failed learnability check
+
+The CLN-0 tiny-batch overfit test failed:
+
+- initial BCE: **0.7137**;
+- best BCE after 80 steps: **0.6930**;
+- the original assertion was not met.
+
+This is an optimization/fit regression in the current candidate. It must be diagnosed before proceeding to a pilot. The finite-difference checks passing does not rule out vanishing/small gradients, incorrect masks, scale mismatch, weak updates, optimizer issues, or inadequate optimization dynamics. No cause is established by the current evidence.
+
+Cycle 004 is assigned to investigate and fix this regression without weakening the overfit assertion or undoing permutation symmetry.
+
+### 16.3 Separate BPE failure
+
+The full suite still reports `train_encode_decode_roundtrip` failing because actual vocabulary size is **272** rather than expected **300**. This is tracked as a pre-existing/separate issue; the current evidence does not establish that Cycle 003 caused it. Do not conflate it with K2 model acceptance.
+
+### 16.4 Research interpretation
+
+No OOD accuracy, multi-seed training, matched-FLOP comparison, or architectural advantage has been measured. The Cycle 003 evidence is limited to unit-level symmetry/gradient checks and a failed tiny-batch fit check. The primary research hypothesis remains untested.
