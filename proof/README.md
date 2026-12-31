@@ -35,7 +35,7 @@ First cut:
 
 ## Latest implementation status (2026-12-31)
 
-Cycle 004 is accepted against its implementation gate. Post-pull user-run release tests: K2 data 11/11; K2 model 7/7; CLN-0 tiny-batch BCE 0.6969 → 0.3392 in 80 steps; encoder equivariance 0.00e0; CLN-0/Looped permutation differences 7.45e-8/4.47e-8; both finite-difference checks passed. Full suite: library 12/12 and attention 1/1 passed, eight benchmarks ignored; separate BPE mismatch (272 vs 300) remains. No OOD, multi-seed or matched-FLOP evidence exists. See claim ledger and findings §17.
+Cycle 004 is accepted against its implementation gate. Post-pull user-run release tests: K2 data 11/11; K2 model 7/7; CLN-0 tiny-batch BCE 0.6969 → 0.3392 in 80 steps; encoder equivariance 0.00e0; CLN-0/Looped permutation differences 7.45e-8/4.47e-8; both finite-difference checks passed. Full suite: library 12/12 and attention 1/1 passed, eight benchmarks ignored; separate BPE mismatch (272 vs 300) remains. No OOD, multi-seed or matched-FLOP evidence exists. The Looped Transformer still needs an equivalent tiny-batch fit test (Cycle 005). See claim ledger and findings §§17–18.
 
 ## Critical interpretation rule
 
