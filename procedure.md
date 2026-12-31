@@ -419,8 +419,8 @@ Not permitted from this experiment alone:
 - [ ] Shared graph encoder passes broad permutation-equivariance tests (finite Cycle 004 tests pass; broader property coverage remains open).
 - [ ] Both recurrent models pass graph-level permutation-invariance tests.
 - [x] CLN-0 passes the unchanged tiny-batch overfit check on Cycle 004 (d0e553e).
-- [ ] Looped Transformer passes an equivalent tiny-batch overfit check (Cycle 005).
-- [ ] Deep Transformer baseline is implemented.
+- [x] Looped Transformer passes an equivalent tiny-batch overfit check on Cycle 005 (6b0c5d9).
+- [ ] Deep Transformer baseline is implemented and passes input/symmetry/gradient/fit sanity checks (Cycle 006).
 - [ ] All models can fit the training distribution.
 - [ ] FLOP counter is validated.
 - [ ] Configurations are selected on validation only.
@@ -439,3 +439,10 @@ This resolves the row-ownership ambiguity, but does not establish neural permuta
 Use K in {4, 8, 16} for the initial latent-slot sweep. K=32 and K=128 are not compact bottlenecks relative to a 32-slot input.
 
 The first implementation milestone is in src/micromind/graph.py, tested by tests/test_graph.py. The reference BFS currently scans an adjacency matrix and therefore costs O(V^2); O(V+E) is the adjacency-list bound.
+
+
+## Cycle 005 gate result
+
+Both recurrent models pass the deterministic 16-example tiny-batch fit gate under the shared four-hop encoder. CLN-0 best BCE is 0.3392 from 0.6969; Looped best BCE is 0.1035 from 0.7036, each within 80 steps and under the unchanged 0.85 × initial threshold. K2 data 11/11 and model 8/8 pass. The separate BPE mismatch remains. This is not evidence of full-distribution learnability or OOD performance.
+
+Next, implement the Deep Transformer baseline and validate it before any three-way pilot.
