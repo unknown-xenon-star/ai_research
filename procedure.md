@@ -196,7 +196,7 @@ Use a shared permutation-equivariant graph encoder for all models. Apply every n
 
 This is an active-node-size OOD test with a fixed maximum tensor shape. Do not describe it as arbitrary sequence-length extrapolation.
 
-**Cycle 003 implementation evidence:** the user's tests measured encoder equivariance 0.00e0, CLN-0 logit difference 0.00e0, and Looped Transformer difference 5.96e-8 for one deterministic permutation. This is limited test evidence, not a universal proof. The CLN-0 tiny-batch overfit test failed (0.7137 to 0.6930 after 80 steps); do not proceed to a pilot until Cycle 004 resolves it.
+**Cycle 003/004 implementation evidence:** Cycle 004 adds a shared-semantics message-passing stack with default enc_hops=4 to both recurrent models. Post-pull user-run tests on d0e553e measured encoder equivariance 0.00e0, CLN-0/Looped logit differences 7.45e-8/4.47e-8, and passed both finite-difference checks. The unchanged CLN-0 tiny-batch overfit test passed: BCE 0.6969 to best 0.3392 after 80 steps. K2 data/model tests passed 11/11 and 7/7. This clears the Cycle 004 implementation gate, but is not OOD evidence or a universal proof. The separate BPE vocabulary mismatch (272 vs 300) remains.
 
 ---
 
@@ -416,9 +416,9 @@ Not permitted from this experiment alone:
 - [ ] Size and path-length extrapolation are separate.
 - [ ] All models receive identical graph information.
 - [ ] Looped Transformer and CLN-0 pass gradient checks.
-- [ ] Shared graph encoder passes broad permutation-equivariance tests.
+- [ ] Shared graph encoder passes broad permutation-equivariance tests (finite Cycle 004 tests pass; broader property coverage remains open).
 - [ ] Both recurrent models pass graph-level permutation-invariance tests.
-- [ ] Each recurrent model passes the unchanged tiny-batch overfit check.
+- [x] CLN-0 passes the unchanged tiny-batch overfit check on Cycle 004 (d0e553e); Looped tiny-batch fit remains to be explicitly tested if required by its training path.
 - [ ] Deep Transformer baseline is implemented.
 - [ ] All models can fit the training distribution.
 - [ ] FLOP counter is validated.
