@@ -7,7 +7,7 @@ Use a 32-slot node set with:
 - per-node source, target, and active flags;
 - an explicit active-node mask.
 
-The serialized K2D1 representation may retain the 67-value row/identity/flag encoding for compatibility, but the Cycle 003 model input path is intended to expose adjacency as a pairwise relation and node flags separately. Do not feed one-hot slot identity or flattened adjacency coordinates through a position-specific dense projection. The model encoder must process node and edge information with shared/equivariant operations. Inactive nodes must be masked consistently.
+The serialized K2D1 representation retains the 67-value row/identity/flag encoding for compatibility, while the neural model input path exposes adjacency as a pairwise relation and node flags separately. Do not feed one-hot slot identity or flattened adjacency coordinates through a position-specific dense projection. The model encoder must process node and edge information with shared/equivariant operations. Inactive nodes must be masked consistently.
 
 A fixed 32-slot tensor tests active-node-count generalization within that maximum shape, not arbitrary context-length extrapolation.
 
@@ -77,3 +77,18 @@ Nominal T does not prove all T cycles contribute. During diagnostics save interm
 The Cycle 003 numerical checks support permutation symmetry for the tested deterministic case. They do not replace an algebraic proof of the actual encoder and downstream masking/readout operations. In particular, the model-level result is limited to the tested permutation and sample.
 
 The failed CLN-0 tiny-batch overfit check is a separate acceptance blocker. Finite-difference agreement establishes local derivative consistency at sampled parameters, not useful gradient magnitude or successful optimization. Investigate gradient norms, update norms, masks, representation scale and optimizer integration before interpreting any training/generalization result.
+
+
+## 9. Cycle 004: multi-round message-passing encoder
+
+Commit d0e553efd61ffc96c82b8e68244993846acf38d6 replaces the single message-passing round with enc_hops rounds (default 4). Let F contain source/target/active flags and A[i,j] indicate i→j:
+
+u = SiLU(b_f + F W_f), h^(0)=u
+
+a^(r)=A h^(r), h^(r+1)=SiLU(b_h^(r)+h^(r)W_s^(r)+a^(r)W_n^(r)).
+
+Under node permutation P, A'=PAPᵀ and F'=PF. If h'^(r)=P h^(r), then A'h'^(r)=P A h^(r); shared node-wise linear maps and pointwise SiLU preserve the permutation. By induction each layer and final H are equivariant, assuming flags and masks are permuted consistently and no position-dependent operation is introduced. Graph-level invariance additionally depends on downstream masks and invariant readout.
+
+Sarvam reports that one round made the 16 deterministic examples nearly indistinguishable (initial logit spread 0.009; pooled-latent standard deviation 0.027), with gradient norm decaying 1.05 → 0.045 → 0.003. Reported 80-step best-loss sweep: 0.693/0.54/0.34/0.20 for 1/2/4/8 rounds. These are implementer-supplied NumPy diagnostics. User-run Rust with four rounds measured BCE 0.6969 → 0.3392 and passed the unchanged threshold.
+
+Post-pull symmetry/gradient evidence: encoder equivariance 0.00e0; CLN-0/Looped logit differences 7.45e-8/4.47e-8; CLN-0/Looped finite-difference worst differences 5.77e-6/1.10e-4. K2 data 11/11 and K2 model 7/7 passed. This is finite implementation evidence, not exhaustive property testing. The deeper shared encoder adds input-side capacity to both models; final comparison still requires explicit FLOP accounting and matching. No OOD result follows from these tests.
