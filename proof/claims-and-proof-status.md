@@ -22,7 +22,8 @@ This ledger separates mathematical guarantees from implementation checks and emp
 | R1a | Adjacency rows plus explicit node identity and source/target markers determine the graph query. | PROVED by construction | Each token includes a one-hot slot identity; adjacency columns refer to those same slot identities. Verify with counterexample and round-trip/property tests. |
 | R2 | A fixed 32-slot tensor tests active graph-size generalization within a fixed maximum shape. | PROVED by setup | This is not arbitrary context-length extrapolation. |
 | R3 | Consistent node relabeling preserves the target label. | PROVED | See representation-and-models.md. |
-| R4 | The neural model is permutation-equivariant/invariant. | OPEN, architecture-dependent | Explicit identity features do not by themselves guarantee invariance. Test consistent permutations numerically; consider permutation augmentation or an equivariant design. |
+| R4 | The implemented neural models are permutation-equivariant/invariant. | IMPLEMENTATION-TESTED, LIMITED; general guarantee OPEN | User-run Cycle 003 tests on one deterministic nontrivial permutation: encoder worst difference 0.00e0; CLN-0 logit difference 0.00e0; Looped Transformer difference 5.96e-8. These tests support the tested input/model path only. The actual encoder equations and broader permutation/property coverage have not yet been independently reviewed; do not mark the general architectural claim PROVED. |
+| R6 | The revised equivariant encoder preserves CLN-0 learnability on the deterministic tiny batch. | FAILED TEST / OPEN ROOT CAUSE | User-run Cycle 003 test: CLN-0 BCE 0.7137 to best 0.6930 after 80 steps; existing overfit assertion failed. Cycle 004 investigates the cause. This is an optimization/fit regression, not OOD evidence. |
 | R5 | An outgoing adjacency row preserves edge direction. | PROVED | Row i stores edges i->j; unit-test asymmetric examples. |
 
 ## C. Architecture and literature claims
@@ -56,3 +57,19 @@ This ledger separates mathematical guarantees from implementation checks and emp
 - Generator, oracle, leakage, and shortcut checks pass.
 
 This is a proposed decision rule, not a result. Freeze it before final test access and report raw outcomes, including negative results.
+
+
+## F. Cycle 003 implementation evidence (2026-12-31)
+
+The user's release-mode run provides the following implementation evidence for the current Cycle 003 candidate:
+
+- K2 data integration: 11/11 tests passed.
+- Encoder permutation-equivariance test: worst absolute difference 0.00e0.
+- CLN-0 permutation test: logits 0.430693 and 0.430693; difference 0.00e0.
+- Looped Transformer permutation test: logits 0.306941 and 0.306942; difference 5.96e-8.
+- CLN-0 finite-difference check: worst absolute difference 8.14e-6.
+- Looped Transformer finite-difference check: worst absolute difference 9.89e-5.
+- CLN-0 tiny-batch overfit test failed: loss 0.7137 to best 0.6930 after 80 steps.
+- Full suite: 12/12 library unit tests and 1/1 attention test passed; eight benchmark tests were ignored. The known BPE round-trip test still failed with vocabulary size 272 rather than expected 300.
+
+Interpretation: symmetry checks and sampled gradient checks pass, but Cycle 003 is not accepted because the overfit regression remains unresolved. One numerical permutation test is not a proof for all permutations or all inputs. BPE is tracked separately and is not attributed to Cycle 003 without causal evidence.
