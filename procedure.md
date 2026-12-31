@@ -426,3 +426,14 @@ Not permitted from this experiment alone:
 - [ ] At least five seeds are trained per model.
 - [ ] Statistical uncertainty includes seed and example variation.
 - [ ] CLRS BFS is treated as separate external validation.
+
+
+## Implementation correction — node identity and first code milestone
+
+The initial identity-free token representation is withdrawn. Each of 32 slots now contains 32 adjacency values, a 32-dimensional one-hot slot identity, and source/target/active flags (67 features total). Active node IDs are randomly assigned across all 32 slots, including in small graphs. The same mapping is used for adjacency rows and columns.
+
+This resolves the row-ownership ambiguity, but does not establish neural permutation invariance. Consistent relabeling and model-level tests remain necessary.
+
+Use K in {4, 8, 16} for the initial latent-slot sweep. K=32 and K=128 are not compact bottlenecks relative to a 32-slot input.
+
+The first implementation milestone is in src/micromind/graph.py, tested by tests/test_graph.py. The reference BFS currently scans an adjacency matrix and therefore costs O(V^2); O(V+E) is the adjacency-list bound.
