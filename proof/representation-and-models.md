@@ -99,3 +99,9 @@ Post-pull symmetry/gradient evidence: encoder equivariance 0.00e0; CLN-0/Looped 
 The four-round encoder in FFHQ commit `d0e553efd61ffc96c82b8e68244993846acf38d6` applies the same permutation-equivariant message-passing form at each round, with round-specific weights. If adjacency and flags are consistently permuted, each aggregation transforms as (A'H' = P A H); shared node-wise affine maps and pointwise SiLU preserve equivariance by induction. The user's post-pull Rust tests measured encoder equivariance 0.00e0 and graph-level logit differences 7.45e-8 (CLN-0) and 4.47e-8 (Looped). These finite tests agree with the algebraic argument but do not exhaustively cover all masks, graphs or execution paths.
 
 The four-round encoder also restored the CLN-0 tiny-batch fit (0.6969 → 0.3392 best in 80 steps). The additional encoder depth is shared by CLN-0 and Looped; it adds input-side capacity and must be included in future FLOP accounting. Looped tiny-batch fit remains unverified.
+
+## 11. Cycle 005 — recurrent baseline learnability
+
+The Looped Transformer now passes a deterministic tiny-batch fit test on the same 16-example TRAIN batch recipe as CLN-0. User-run Rust measured BCE 0.7036 → best 0.1035 (final 0.1238) over 80 steps; CLN-0 measured 0.6969 → best 0.3392 (final 0.3429). Both pass the same best < 0.85 × initial criterion. This establishes only local tiny-batch optimization sanity. It does not compare generalization, and the differing loss values do not imply Looped is the better architecture.
+
+Both use the same four-hop equivariant graph encoder. Future matched-compute accounting must include this shared encoder and all model-specific recurrence/attention costs. The non-recurrent Deep Transformer baseline remains necessary.
