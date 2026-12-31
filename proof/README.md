@@ -35,7 +35,7 @@ First cut:
 
 ## Latest implementation status (2026-12-31)
 
-Cycle 003's user-run symmetry checks passed for the tested deterministic permutation (encoder 0.00e0; CLN-0 0.00e0; Looped Transformer 5.96e-8). The CLN-0 tiny-batch overfit check failed (BCE 0.7137 to 0.6930 after 80 steps), so the cycle is not accepted. The full-suite BPE vocabulary mismatch (272 vs 300) remains a separately tracked failure. See the claim ledger and findings §16.
+Cycle 004 is accepted against its implementation gate. Post-pull user-run release tests: K2 data 11/11; K2 model 7/7; CLN-0 tiny-batch BCE 0.6969 → 0.3392 in 80 steps; encoder equivariance 0.00e0; CLN-0/Looped permutation differences 7.45e-8/4.47e-8; both finite-difference checks passed. Full suite: library 12/12 and attention 1/1 passed, eight benchmarks ignored; separate BPE mismatch (272 vs 300) remains. No OOD, multi-seed or matched-FLOP evidence exists. See claim ledger and findings §17.
 
 ## Critical interpretation rule
 
