@@ -190,15 +190,13 @@ These are starting budgets, not sacred numbers. Increase training data if learni
 
 ### Step 8. Freeze the input representation
 
-Use one token per node, padded to 32 node slots. Each node token contains:
-- 32-bit outgoing adjacency row;
-- source indicator;
-- target indicator;
-- active-node indicator.
+Use a 32-slot node set with a directed adjacency relation A[i,j] and per-node source, target, and active flags. Keep an explicit active-node mask. The K2D1 serialized format may retain the 67-feature row/identity/flag encoding for storage compatibility, but the neural input path must expose adjacency as a pairwise relation and flags separately. Do not feed one-hot slot identity or flattened adjacency coordinates through a position-specific dense projection.
 
-Apply the same representation to all three models. Mask inactive node slots in attention and pooling. Randomly permute node IDs for each graph and apply the permutation consistently to adjacency rows, adjacency columns, source, and target.
+Use a shared permutation-equivariant graph encoder for all models. Apply every node permutation consistently to both adjacency axes, node flags, and active mask. Mask inactive slots in all attention, message-passing, pooling and readout operations. The encoder must satisfy Encode(PAPᵀ, PF, Pm)=P Encode(A,F,m); graph-level logits must be invariant.
 
 This is an active-node-size OOD test with a fixed maximum tensor shape. Do not describe it as arbitrary sequence-length extrapolation.
+
+**Cycle 003 implementation evidence:** the user's tests measured encoder equivariance 0.00e0, CLN-0 logit difference 0.00e0, and Looped Transformer difference 5.96e-8 for one deterministic permutation. This is limited test evidence, not a universal proof. The CLN-0 tiny-batch overfit test failed (0.7137 to 0.6930 after 80 steps); do not proceed to a pilot until Cycle 004 resolves it.
 
 ---
 
@@ -418,6 +416,9 @@ Not permitted from this experiment alone:
 - [ ] Size and path-length extrapolation are separate.
 - [ ] All models receive identical graph information.
 - [ ] Looped Transformer and CLN-0 pass gradient checks.
+- [ ] Shared graph encoder passes broad permutation-equivariance tests.
+- [ ] Both recurrent models pass graph-level permutation-invariance tests.
+- [ ] Each recurrent model passes the unchanged tiny-batch overfit check.
 - [ ] Deep Transformer baseline is implemented.
 - [ ] All models can fit the training distribution.
 - [ ] FLOP counter is validated.
