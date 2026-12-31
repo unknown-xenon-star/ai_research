@@ -40,3 +40,9 @@ Cycle 004 and Cycle 005 are accepted against their implementation gates. Post-pu
 ## Critical interpretation rule
 
 Nothing here proves that CLN-0 is generally more intelligent or superior on arbitrary reasoning tasks. A positive conclusion from the first experiment is restricted to the tested graph distributions, task, models, and compute budget. A negative result is still informative if the generator, oracle, baselines, compute accounting, and statistical protocol pass their checks.
+
+## Cycle 006 update
+
+The Deep Transformer baseline is now implemented and passes the user-run K2 sanity suite (K2 data 11/11; K2 model 12/12). The tested model is non-recurrent with independently parameterized blocks, uses the shared four-hop equivariant encoder, and passes the tested symmetry, finite-difference, parameter-roundtrip, and tiny-batch-fit checks. The tiny-batch loss reduction (0.6925 → 0.0090) is only an implementation sanity check.
+
+All three model families now exist. **The experiment is not ready for a fair pilot:** inference-FLOP accounting is absent, so no matched-compute configurations can yet be selected. Do not infer model superiority from parameter counts or tiny-batch loss.
