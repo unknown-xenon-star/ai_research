@@ -446,3 +446,9 @@ The first implementation milestone is in src/micromind/graph.py, tested by tests
 Both recurrent models pass the deterministic 16-example tiny-batch fit gate under the shared four-hop encoder. CLN-0 best BCE is 0.3392 from 0.6969; Looped best BCE is 0.1035 from 0.7036, each within 80 steps and under the unchanged 0.85 × initial threshold. K2 data 11/11 and model 8/8 pass. The separate BPE mismatch remains. This is not evidence of full-distribution learnability or OOD performance.
 
 Next, implement the Deep Transformer baseline and validate it before any three-way pilot.
+
+## Cycle 006 gate result and next prerequisite
+
+Cycle 006 is accepted for the narrow Deep Transformer implementation gate. User-run Rust output: K2 data 11/11, K2 model 12/12; Deep tiny-batch BCE 0.6925 → 0.0090 in 80 steps; Deep permutation invariance, encoder equivariance, parameter round-trip, and finite-difference checks passed. CLN-0 and Looped regression checks also passed. The full suite retains the known unrelated BPE vocabulary mismatch (272 versus 300).
+
+**Next: implement and validate inference-FLOP/MAC accounting for all three model families before any pilot.** Count the shared graph encoder and each model's complete forward path, including attention, projections, MLPs, recurrent cycles/layers, masked readout and classifier. Define treatment of non-MAC operations and masks; report parameters separately. Add analytical unit tests on tiny configurations and cross-check representative counts independently. Do not claim compute matching from equal layer/cycle counts or parameter counts. Only after accounting is trusted should validation-only configuration search select a common inference budget within the predeclared tolerance. No OOD/test evaluation or multi-seed primary run yet.
