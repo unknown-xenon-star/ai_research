@@ -11,7 +11,7 @@ Implement the MicroMind experiment faithfully and incrementally. The current fir
 - degree-preserving negative rewiring, accepted only after BFS confirms unreachability;
 - fixed 32-slot node-token encoding with explicit node identity.
 
-Do not jump ahead to neural architectures until the graph core and its tests pass.
+Do not jump ahead to neural architectures until the graph core and its tests pass.\n\n### Active cycle handoff (read this every cycle)\n\nBefore each edit in `alphamax7/ffhq-diffusion-rs`, read the newest `instructions/CYCLE_*.md` file in this repository. The cycle document is the concrete task for the current handoff and takes precedence over the broad milestone ordering above where it explicitly narrows or advances the work. If multiple cycle files exist, use the highest numbered cycle unless the user or ChatGPT explicitly identifies another one. Do not assume a cycle is complete until its acceptance criteria and user-provided test feedback have been reviewed.
 
 ## 2. Source of truth and repository navigation
 
@@ -49,7 +49,7 @@ When documents conflict, prefer the latest explicit correction in `findings.md` 
 
 ### Positive generation
 - A requested shortest-path length p requires at least p+1 distinct active vertices.
-- Plant a simple path of exactly p edges.
+- Plant a simple path of p edges.
 - Add distractor edges only if the final BFS distance remains exactly p.
 - Reject a sample if an added edge shortens the path. Never silently change the requested bucket.
 - Record or expose rejection counts when building a bulk dataset.
