@@ -92,3 +92,10 @@ Under node permutation P, A'=PAPᵀ and F'=PF. If h'^(r)=P h^(r), then A'h'^(r)=
 Sarvam reports that one round made the 16 deterministic examples nearly indistinguishable (initial logit spread 0.009; pooled-latent standard deviation 0.027), with gradient norm decaying 1.05 → 0.045 → 0.003. Reported 80-step best-loss sweep: 0.693/0.54/0.34/0.20 for 1/2/4/8 rounds. These are implementer-supplied NumPy diagnostics. User-run Rust with four rounds measured BCE 0.6969 → 0.3392 and passed the unchanged threshold.
 
 Post-pull symmetry/gradient evidence: encoder equivariance 0.00e0; CLN-0/Looped logit differences 7.45e-8/4.47e-8; CLN-0/Looped finite-difference worst differences 5.77e-6/1.10e-4. K2 data 11/11 and K2 model 7/7 passed. This is finite implementation evidence, not exhaustive property testing. The deeper shared encoder adds input-side capacity to both models; final comparison still requires explicit FLOP accounting and matching. No OOD result follows from these tests.
+
+
+## 10. Cycle 004 multi-round encoder evidence
+
+The four-round encoder in FFHQ commit `d0e553efd61ffc96c82b8e68244993846acf38d6` applies the same permutation-equivariant message-passing form at each round, with round-specific weights. If adjacency and flags are consistently permuted, each aggregation transforms as (A'H' = P A H); shared node-wise affine maps and pointwise SiLU preserve equivariance by induction. The user's post-pull Rust tests measured encoder equivariance 0.00e0 and graph-level logit differences 7.45e-8 (CLN-0) and 4.47e-8 (Looped). These finite tests agree with the algebraic argument but do not exhaustively cover all masks, graphs or execution paths.
+
+The four-round encoder also restored the CLN-0 tiny-batch fit (0.6969 → 0.3392 best in 80 steps). The additional encoder depth is shared by CLN-0 and Looped; it adds input-side capacity and must be included in future FLOP accounting. Looped tiny-batch fit remains unverified.
