@@ -1,0 +1,364 @@
+# MicroMind — Research Findings and Experimental Protocol
+
+**Document:** MICROMIND-EXP-001  
+**Status:** Proposed protocol; no empirical results have been produced yet  
+**Research area:** Recurrent latent computation for algorithmic reasoning
+
+## 1. Executive summary
+
+MicroMind is being narrowed from a broad “small but intelligent AI” concept into a falsifiable architecture experiment. The first study will test whether recurrent computation over a compact latent state can improve out-of-distribution (OOD) graph reachability relative to recurrent computation over a full token/graph representation, when inference compute is controlled.
+
+The current architecture, **CLN-0 (Cognitive Loop Network, version 0)**, is a shared-weight recurrent latent-state model. It is not claimed to be a fundamentally new architecture: it combines familiar latent bottleneck and recurrent-computation ideas. The contribution, if any, must come from a carefully controlled empirical result.
+
+**Research question**
+
+> Does recurrent latent-state computation improve OOD graph reachability compared with recurrent full-sequence computation at matched inference FLOPs?
+
+A positive result on this experiment would support a claim about the tested graph-reachability distributions only. It would not establish general reasoning ability or broad intelligence.
+
+## 2. Hypothesis
+
+A compact recurrent latent-state network may solve some multi-step graph-reasoning tasks more accurately than:
+1. a conventional deep Transformer operating on the full input representation; and
+2. a Transformer block repeatedly applied to the full input representation,
+
+when the models are compared under a predeclared, matched inference-FLOP budget.
+
+The hypothesis is empirical. It must be rejected or narrowed if CLN-0 does not outperform the baselines under the frozen evaluation protocol.
+
+## 3. CLN-0 architecture
+
+### 3.1 Components
+
+1. Input embedding and encoder produce an input representation.
+2. Learned latent queries initialize a compact latent state.
+3. A shared recurrent update block is applied for (T) cycles.
+4. A binary output head predicts whether the target node is reachable from the source.
+
+The initial experiment deliberately excludes external memory, a separate planner, a verifier, learned routing, tool use, and general language modeling. These additions would make it harder to attribute any measured effect to latent recurrence.
+
+### 3.2 Tensor definitions
+
+Let:
+
+- (B): batch size
+- (L): input sequence length
+- (K): number of latent slots
+- (d): hidden dimension
+- (T): number of recurrent cycles
+
+Input and latent tensors:
+
+[
+X \in \mathbb{R}^{B\times L\times d},\qquad
+H \in \mathbb{R}^{B\times L\times d},\qquad
+S_t \in \mathbb{R}^{B\times K\times d}.
+]
+
+Let (E_S\in\mathbb{R}^{1\times K\times d}) be learned latent queries. The initial state is:
+
+[
+S_0=E_S+\operatorname{CrossAttn}(E_S,H,H).
+]
+
+The shared recurrent update is:
+
+[
+A_t=\operatorname{CrossAttn}(\operatorname{LN}(S_t),H,H),
+]
+[
+U_t=S_t+A_t,
+]
+[
+V_t=U_t+\operatorname{SelfAttn}(\operatorname{LN}(U_t)),
+]
+[
+S_{t+1}=V_t+\operatorname{MLP}(\operatorname{LN}(V_t)).
+]
+
+The same parameters are reused at every cycle. The prediction is:
+
+[
+\hat{Y}=\operatorname{Decoder}(S_T,H).
+]
+
+For the first task, use a binary classification head and binary cross-entropy (or an equivalent two-class cross-entropy formulation). Avoid generating answer text: it adds decoding and tokenization confounds without helping the reachability question.
+
+### 3.3 Training gradients
+
+Use full backpropagation through the unrolled recurrent computation initially. Do not truncate gradients in the primary experiment. Activation checkpointing may be used to reduce memory, provided it does not change the mathematical computation.
+
+For:
+
+[
+H=E_\phi(X),\quad S_0=g_\phi(H),\quad
+S_{t+1}=f_\theta(S_t,H),\quad
+\mathcal{L}=\ell_\psi(S_T,H,Y),
+]
+
+the encoder gradient must include every recurrent path through (H), the initial-state path, and any direct decoder path:
+
+[
+\frac{d\mathcal{L}}{d\phi}
+=
+\lambda_0\frac{\partial S_0}{\partial\phi}
++
+\sum_{t=0}^{T-1}
+\lambda_{t+1}
+\frac{\partial f_\theta(S_t,H)}{\partial H}
+\frac{\partial H}{\partial\phi}
++
+\left.\frac{\partial\mathcal{L}}{\partial\phi}\right|_{\mathrm{direct}},
+]
+
+where (\lambda_{t+1}=\partial\mathcal{L}/\partial S_{t+1}). The direct term includes paths such as decoder access to (H). Autograd should implement this unrolled graph; validate it with a small numerical gradient check.
+
+## 4. Primary task: directed graph reachability
+
+Given a directed graph (G=(V,E)), source node (s), and target node (v), predict:
+
+[
+y=\begin{cases}
+1 & \text{if a directed path from }s\text{ to }v\text{ exists},\\
+0 & \text{otherwise}.
+\end{cases}
+]
+
+### 4.1 Dataset design
+
+The generator must create controlled positive and negative examples. Random graphs alone are insufficient because they can contain unexpectedly short paths or trivial labels.
+
+Positive examples should include:
+- controlled shortest-path lengths, with candidate buckets such as 2, 4, 8, 12, 16, and 20 where graph size permits;
+- distractor edges and branches;
+- varied source and target degree;
+- varied graph density and topology.
+
+Negative examples should be hard negatives:
+- match positive examples on node count, edge count/density, source out-degree, target in-degree, and relevant degree statistics as closely as practical;
+- reject trivial cases where the source has zero out-degree or the target has zero in-degree, unless such cases are deliberately included as a separately reported easy subset;
+- include adversarial structures that create plausible but invalid near-paths.
+
+For simple shortest paths, path length cannot exceed (|V|-1). The generator must enforce this and document infeasible combinations rather than silently changing requested path lengths.
+
+### 4.2 Proposed splits
+
+Initial size split:
+
+- Training: 8–16 nodes
+- Validation: 17–23 nodes
+- Test: 24–32 nodes
+
+This is a proposed OOD size-generalization split, not a claim that size is the only extrapolation axis. Path-length extrapolation should be reported separately from graph-size extrapolation. If a path-length bucket cannot be generated at a given size, do not fabricate or relabel it.
+
+Use fresh random graph instances across splits, balance reachable/unreachable labels, and prevent graph-instance leakage. Deduplicate graphs under the chosen representation and account for isomorphic or near-duplicate cases where feasible.
+
+### 4.3 Input representation
+
+Choose and freeze one graph encoding before the main experiment. An adjacency-matrix representation is a straightforward initial choice; an edge-list serialization is also possible, but the choice changes sequence length and computational cost. All models must receive exactly the same graph information, node identifiers, source, and target. Do not give one architecture a precomputed feature or ordering unavailable to the others.
+
+If using edge-list serialization, randomize or systematically vary edge order so the model cannot exploit a fixed serialization pattern. If using an adjacency matrix, specify node ordering and padding/masking rules. Report (L) and (K/L).
+
+### 4.4 Shortcut checks
+
+Train a degree/statistics-only classifier using features such as:
+- source out-degree;
+- target in-degree;
+- node count;
+- edge count/density;
+- selected global degree statistics.
+
+It should remain near chance on the hard test distribution. Chance performance is necessary but not sufficient: also inspect adversarial examples and per-bucket performance. A strong degree-only result means the generator must be revised before the primary test is frozen.
+
+Set a validation difficulty ceiling in advance (initial proposal: if a baseline exceeds 95% validation accuracy, investigate whether the task is too easy). If the generator is revised, do so before final test evaluation and freeze the revised protocol.
+
+## 5. Models and controls
+
+The primary experiment must include all three models:
+
+1. **Deep Transformer:** conventional full-sequence Transformer; it must not be artificially restricted to (K) latent slots.
+2. **Looped Transformer:** shared Transformer block repeatedly updates the full sequence representation.
+3. **CLN-0:** shared recurrent update operates on the compact latent state and cross-attends to the input representation.
+
+A two-model pilot (looped Transformer and CLN-0) is acceptable for implementation debugging, but it is not the final comparison.
+
+Use the same dataset, labels, input information, and comparable tuning/training budgets. Report both parameter counts and compute. Do not present a parameter-matched result as compute-matched, or vice versa.
+
+## 6. Compute and model-size controls
+
+### 6.1 Primary compute comparison
+
+Predeclare one inference-FLOP budget. Select configurations using validation data only, then freeze them before test evaluation. Match total forward-pass FLOPs per example within a stated tolerance (initial target: 2%, subject to a documented measurement method).
+
+Count all relevant operations:
+- input encoder;
+- latent initialization;
+- cross-attention;
+- self-attention;
+- projections;
+- MLPs;
+- recurrent updates;
+- output head and decoding/classification operations.
+
+Define one multiply-accumulate (MAC) as two FLOPs. State how non-matrix operations, padding, masks, and batch effects are treated. Verify counts with an independent profiler or analytical cross-check.
+
+Equal FLOPs do not imply equal wall-clock latency. Report inference latency separately, with hardware, batch size, precision, warm-up, and timing procedure.
+
+### 6.2 Secondary compute analysis
+
+Also report accuracy versus inference FLOPs as a secondary curve. This reveals whether one architecture is more efficient across budgets rather than only at one selected point.
+
+Report separately:
+- parameter count;
+- training FLOPs;
+- inference FLOPs per example;
+- peak VRAM;
+- latency.
+
+### 6.3 Capacity
+
+Start with approximately 1–5M parameters for implementation and pilot work. This is a debugging scale, not a final architecture limit. If the smallest model cannot fit the training distribution, increase capacity before drawing conclusions about generalization. Distinguish:
+- **capacity failure:** the model cannot fit the training distribution;
+- **generalization failure:** it fits training data but fails on held-out larger graphs.
+
+Select the primary model size using validation performance and the predeclared compute budget. Do not restore a fixed 300M-parameter target without evidence that scaling is needed.
+
+### 6.4 Slot and recurrence sweeps
+
+Exploratory slot counts:
+
+[
+K\in\{8,32,128\}.
+]
+
+Exploratory recurrence depths:
+
+[
+T\in\{1,2,4,8,16,32,48\}.
+]
+
+The 48-cycle setting tests extrapolation beyond a proposed training-depth range of 1–32. Compare fixed-depth training against random-depth training in the pilot; uniform sampling over 1–32 is an initial condition, not an assumed optimum. Choose the policy using validation only.
+
+Do not assume graph path length equals required neural recurrence depth. Measure performance by path-length bucket.
+
+For latent self-attention and a 4× MLP, a rough per-block estimate is:
+
+[
+C_{\mathrm{linear}}\approx12Kd^2,\qquad
+C_{\mathrm{quadratic}}\approx2K^2d,
+]
+[
+\frac{C_{\mathrm{quadratic}}}{C_{\mathrm{linear}}}
+\approx\frac{K}{6d}.
+]
+
+Thus, the (K^2) attention term should not automatically be assumed to dominate: projections and the MLP may be larger. Cross-attention also depends on both (K) and (L). Use actual operation counts for the final comparison.
+
+## 7. Training and statistical protocol
+
+### Pilot
+- Use one seed initially for debugging only.
+- Verify data generation, model forward passes, gradients, loss reduction, and checkpoint/restart behavior.
+- Compare fixed-depth and random-depth training for recurrent models.
+- Confirm that each model can fit the training distribution.
+- Do not use pilot results as the final evidence.
+
+### Primary experiment
+- Train at least five independent seeds per architecture/configuration.
+- Evaluate all models on the same held-out test instances.
+- Use validation data to select hyperparameters, (K), (T) policy, and the primary compute budget.
+- Freeze all decisions before final test evaluation.
+- Report mean, dispersion, and uncertainty across seeds and test examples.
+
+For paired model comparisons, define:
+
+[
+\Delta_i=A_{\mathrm{CLN},i}-A_{\mathrm{baseline},i}.
+]
+
+A proposed success criterion is:
+- mean paired accuracy improvement of at least 5 percentage points; and
+- a 95% confidence interval for the paired difference entirely above zero.
+
+Compare CLN-0 against both baselines independently. Account for both training-seed variation and test-instance variation. A hierarchical paired bootstrap or a suitable mixed-effects model is preferable to a bootstrap over examples alone.
+
+The 5-point threshold is a proposed practical-effect threshold and should be justified before the primary test. Report raw scores and confidence intervals regardless of whether the threshold is met.
+
+## 8. Metrics
+
+**Primary metric:** exact binary classification accuracy on the held-out larger-graph test distribution.
+
+**Secondary metrics:**
+- reachable and unreachable accuracy separately;
+- accuracy by shortest-path-length bucket;
+- accuracy by graph size and density;
+- performance on adversarial/hard-negative subsets;
+- accuracy versus inference FLOPs;
+- accuracy versus recurrent depth;
+- inference latency and peak VRAM.
+
+Do not use test metrics to choose architecture settings or revise the generator.
+
+## 9. Diagnostic: what do recurrent cycles contribute?
+
+After the primary experiment, run a diagnostic to test whether later cycles use and preserve useful latent information, rather than merely re-reading the input:
+
+- measure latent-state changes across cycles;
+- compare predictions when the latent state is reset versus preserved;
+- test whether later cycles add measurable predictive value;
+- probe retention of task-relevant information across cycles.
+
+Treat these as explanatory diagnostics, not as a way to select the primary winner after looking at test results.
+
+## 10. Related work and novelty
+
+CLN-0 is related to, and should be compared conceptually with, prior work on recurrent computation, latent bottlenecks, and adaptive computation. Relevant references include:
+
+- [Universal Transformer](https://arxiv.org/abs/1807.03819) — recurrent application of shared transformations.
+- [PonderNet](https://arxiv.org/abs/2107.05407) — adaptive computation time.
+- [Perceiver](https://arxiv.org/abs/2103.03206) and [Perceiver IO](https://arxiv.org/abs/2107.14795) — latent bottleneck architectures.
+- [Titans](https://arxiv.org/abs/2501.00663) — neural long-term memory.
+- [Hierarchical Reasoning Model](https://arxiv.org/abs/2506.21734) — hierarchical recurrent reasoning.
+- Tiny Recursive Model (TRM) — recursive small-model reasoning; verify the exact paper/version and cite it in any formal publication.
+
+These works do not establish that CLN-0 is novel. The current framing is a controlled empirical study, not a claim of architectural priority. A positive reachability result alone does not establish broad reasoning or intelligence.
+
+## 11. Risks and validity requirements
+
+| Risk | Mitigation |
+|---|---|
+| Trivial labels from degree or graph statistics | Degree-only baseline, matched hard negatives, adversarial cases |
+| Accidental short paths | Explicit shortest-path construction and validation |
+| Graph-size and path-length effects conflated | Report both axes separately; design separate slices |
+| Serialization/order shortcuts | Vary edge order or define robust adjacency encoding |
+| Unequal input information | Identical graph data and identifiers for all models |
+| Unfair compute comparison | Count full forward pass and predeclare budget/tolerance |
+| Capacity mistaken for generalization | Verify training fit before interpreting OOD failure |
+| Test-set tuning | Validation-only selection; freeze protocol |
+| Seed variance hidden | At least five independent seeds and hierarchical uncertainty |
+| Novelty overstated | Position as an empirical comparison related to prior work |
+
+## 12. Implementation order
+
+1. Specify and unit-test the graph generator, including shortest-path and hard-negative guarantees.
+2. Freeze graph encoding and label/output format.
+3. Implement the looped Transformer and CLN-0.
+4. Validate gradients and training on a small pilot.
+5. Compare fixed-depth and random-depth training.
+6. Implement and tune the full-sequence deep Transformer baseline.
+7. Implement FLOP accounting and select configurations on validation.
+8. Freeze the protocol and run the multi-seed primary experiment.
+9. Report results, uncertainty, limitations, and diagnostic analyses.
+
+## 13. Interpretation rules
+
+- If CLN-0 wins against both baselines under the frozen matched-FLOP protocol, report a positive result for the tested graph-reachability distributions.
+- If it wins only against one baseline, state that distinction.
+- If it fails to fit training data, treat the result as a capacity/optimization failure, not evidence against latent recurrence.
+- If it fits training but fails on larger graphs, report a generalization failure.
+- If the degree-only baseline performs well, the dataset is not a valid test of the intended reasoning behavior until redesigned.
+- Do not describe the result as proof of general intelligence, universal reasoning, or a fundamentally new architecture.
+
+---
+
+**Current conclusion:** The research direction is sufficiently narrow to begin implementation, but no architectural advantage has yet been demonstrated. The next milestone is a validated graph generator and minimal implementations of the two recurrent models.
