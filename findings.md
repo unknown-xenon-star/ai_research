@@ -516,3 +516,18 @@ Cycle 005 is accepted. Both recurrent architectures now pass the same determinis
 ### 19.4 Next gate
 
 The third planned architecture, the non-recurrent Deep Transformer baseline, is still required for the intended three-way comparison. Cycle 006 should implement and validate that baseline with the same graph information, labels, split interfaces, and symmetry semantics. Do not start the pilot until the three model families, data/oracle checks, and compute-accounting path are ready.
+
+## 20. Cycle 006 — Deep Transformer implementation gate passed
+
+FFHQ commit `f98b1597ba56627e2d10a3e9a4cd6e703c1c5255` adds a non-recurrent full-sequence Transformer baseline with independently parameterized blocks. Its input path uses the same four-hop equivariant graph encoder, directed adjacency, node flags and active mask as CLN-0 and Looped. The reported default test configuration (32 slots, d=32, 4 heads, 4 independent layers, d_ff=64, 4 encoder hops) has 42,145 parameters. No matched-FLOP claim is made: a trustworthy operation counter is not yet implemented.
+
+User-run Rust evidence after the commit:
+- K2 data: 11/11 passed.
+- K2 model: 12/12 passed.
+- Deep tiny-batch BCE: 0.6925 initial → 0.0090 best/final over 80 steps.
+- Deep permutation logit difference: 0.00e0; encoder equivariance difference: 0.00e0.
+- Deep finite-difference worst absolute error: 1.55e-5.
+- Existing CLN-0 and Looped fit, invariance, and finite-difference tests passed.
+- Full suite: library 12/12 and attention 1/1 passed; 8 benchmarks ignored. The known BPE round-trip test still fails at 272 actual versus 300 expected vocabulary entries.
+
+Cycle 006 is accepted for the narrow architecture/implementation sanity gate. Tiny-batch fitting is not full-distribution learnability, and none of these results is OOD evidence or evidence that one model is superior. The three model families are now implemented; matched inference-FLOP accounting remains the next blocking gate before a fair pilot or primary comparison.
