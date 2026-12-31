@@ -1,28 +1,29 @@
 # Claims and Proof Status
 
-This ledger prevents architectural motivation from being confused with evidence of performance.
+This ledger separates mathematical guarantees from implementation checks and empirical hypotheses.
 
 ## A. Task and data claims
 
 | ID | Claim | Status | Evidence / required check |
 |---|---|---|---|
-| D1 | BFS decides directed reachability in a finite unweighted graph. | PROVED | See graph-task-and-oracle.md. |
-| D2 | BFS runs in O(V+E) with adjacency lists. | PROVED | Each vertex is enqueued at most once; each outgoing edge is examined once. |
-| D3 | A positive can have a specified shortest-path length p. | PROVED, conditional | Construct a simple path of p edges and accept only if BFS distance is exactly p after adding distractors. Requires p+1 distinct active nodes. |
-| D4 | Directed two-edge swaps preserve each node's in-degree and out-degree. | PROVED, for valid swaps | See degree-preserving-negatives.md. |
-| D5 | A rewired graph is unreachable. | TEST REQUIRED per sample | Degree preservation alone does not imply unreachability; run BFS after rewiring. |
-| D6 | Random node relabeling preserves reachability and shortest-path length. | PROVED | A vertex bijection maps paths to paths of equal length. |
-| D7 | The generator avoids shortcut labels. | TEST REQUIRED | Audit metadata-only classifiers, split leakage, and adversarial holdouts. |
+| D1 | BFS decides directed reachability in a finite unweighted graph. | PROVED; implementation added | Correctness argument in graph-task-and-oracle.md; unit tests in tests/test_graph.py. |
+| D2 | BFS runs in O(V+E) with adjacency lists. | PROVED | Each vertex is enqueued at most once; each outgoing edge is examined once. The current reference implementation uses an adjacency matrix, so its scan cost is O(V^2); do not claim O(V+E) for that implementation. |
+| D3 | A positive can have specified shortest-path length p. | PROVED, conditional | Plant a simple path of p edges and accept only if BFS distance remains exactly p after distractors. Requires p+1 distinct active nodes. |
+| D4 | Directed two-edge swaps preserve every node's in-degree and out-degree. | PROVED, for valid swaps | See degree-preserving-negatives.md. |
+| D5 | A rewired graph is unreachable. | TEST REQUIRED per sample | Degree preservation does not imply unreachability; run BFS after rewiring. |
+| D6 | Consistent node relabeling preserves reachability and shortest-path length. | PROVED | A vertex bijection maps paths to paths of equal length. |
+| D7 | The generator avoids shortcut labels. | TEST REQUIRED | Audit metadata-only classifiers, neighbourhood-size baselines, split leakage, and adversarial holdouts. |
 
 ## B. Representation claims
 
 | ID | Claim | Status | Evidence / required check |
 |---|---|---|---|
-| R1 | Adjacency rows plus source/target markers determine the query. | PROVED | Rows encode all directed edges; markers identify source and target. |
-| R2 | A fixed 32-slot tensor tests active graph-size generalization within a fixed maximum shape. | PROVED by setup | It is not arbitrary context-length extrapolation. |
+| R1 | Adjacency rows plus source/target markers, without row identity, determine the query from an unordered token collection. | FALSE | Counterexample: rows for 0->1,1->3 and 0->1,2->3 can produce the same token multiset while labels differ. |
+| R1a | Adjacency rows plus explicit node identity and source/target markers determine the graph query. | PROVED by construction | Each token includes a one-hot slot identity; adjacency columns refer to those same slot identities. Verify with counterexample and round-trip/property tests. |
+| R2 | A fixed 32-slot tensor tests active graph-size generalization within a fixed maximum shape. | PROVED by setup | This is not arbitrary context-length extrapolation. |
 | R3 | Consistent node relabeling preserves the target label. | PROVED | See representation-and-models.md. |
-| R4 | The neural model is permutation-equivariant/invariant. | OPEN, architecture-dependent | Requires no node-position embeddings, consistent masks, and invariant graph readout. Verify numerically. |
-| R5 | An outgoing adjacency row preserves edge direction. | PROVED | Row i stores edges i→j; unit-test asymmetric examples. |
+| R4 | The neural model is permutation-equivariant/invariant. | OPEN, architecture-dependent | Explicit identity features do not by themselves guarantee invariance. Test consistent permutations numerically; consider permutation augmentation or an equivariant design. |
+| R5 | An outgoing adjacency row preserves edge direction. | PROVED | Row i stores edges i->j; unit-test asymmetric examples. |
 
 ## C. Architecture and literature claims
 
