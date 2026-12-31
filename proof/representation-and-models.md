@@ -105,3 +105,11 @@ The four-round encoder also restored the CLN-0 tiny-batch fit (0.6969 → 0.3392
 The Looped Transformer now passes a deterministic tiny-batch fit test on the same 16-example TRAIN batch recipe as CLN-0. User-run Rust measured BCE 0.7036 → best 0.1035 (final 0.1238) over 80 steps; CLN-0 measured 0.6969 → best 0.3392 (final 0.3429). Both pass the same best < 0.85 × initial criterion. This establishes only local tiny-batch optimization sanity. It does not compare generalization, and the differing loss values do not imply Looped is the better architecture.
 
 Both use the same four-hop equivariant graph encoder. Future matched-compute accounting must include this shared encoder and all model-specific recurrence/attention costs. The non-recurrent Deep Transformer baseline remains necessary.
+
+## 12. Cycle 006 — Deep Transformer baseline
+
+FFHQ commit `f98b1597ba56627e2d10a3e9a4cd6e703c1c5255` adds `Deep`, a full-sequence non-recurrent stack. Its graph input is the same `GraphInput` contract (node flags, directed adjacency and active mask) and the same four-hop equivariant encoder used by CLN-0 and Looped. Each block has its own attention, normalization and MLP parameters; there is no weight sharing across depth. The stack uses masked self-attention and an active-slot masked-mean graph readout.
+
+At slots=32, d=32, heads=4, layers=4, d_ff=64, enc_hops=4, the reported parameter count is 42,145. User-run Rust tests measured Deep permutation logit difference 0.00e0, encoder equivariance difference 0.00e0, and finite-difference worst absolute error 1.55e-5. Its 80-step tiny-batch BCE was 0.6925 → 0.0090. The targeted K2 data/model suites passed 11/11 and 12/12.
+
+These are finite implementation checks, not a proof over all inputs and not OOD evidence. The model's operation count has not been implemented; parameter count does not establish compute parity. The next gate must count the full encoder and model forward paths for all three families under one explicit MAC/FLOP convention.
