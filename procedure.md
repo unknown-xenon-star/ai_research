@@ -418,7 +418,8 @@ Not permitted from this experiment alone:
 - [ ] Looped Transformer and CLN-0 pass gradient checks.
 - [ ] Shared graph encoder passes broad permutation-equivariance tests (finite Cycle 004 tests pass; broader property coverage remains open).
 - [ ] Both recurrent models pass graph-level permutation-invariance tests.
-- [x] CLN-0 passes the unchanged tiny-batch overfit check on Cycle 004 (d0e553e).\n- [ ] Looped Transformer passes an equivalent tiny-batch overfit check (Cycle 005).
+- [x] CLN-0 passes the unchanged tiny-batch overfit check on Cycle 004 (d0e553e).
+- [ ] Looped Transformer passes an equivalent tiny-batch overfit check (Cycle 005).
 - [ ] Deep Transformer baseline is implemented.
 - [ ] All models can fit the training distribution.
 - [ ] FLOP counter is validated.
