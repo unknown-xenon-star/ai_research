@@ -106,3 +106,9 @@ The full suite has library 12/12 and attention 1/1 passed; eight benchmark tests
 Evidence: FFHQ commit `f98b1597ba56627e2d10a3e9a4cd6e703c1c5255`; user-run Rust tests show K2 data 11/11 and K2 model 12/12 passing. The Deep model has independent parameters per block, passes the tested permutation-invariance/equivariance and finite-difference checks, and its deterministic tiny-batch BCE falls from 0.6925 to 0.0090 in 80 steps. The full suite still has the separate known BPE 272-versus-300 vocabulary failure.
 
 This supports implementation correctness only for the tested cases. It does not establish full training-distribution fit, OOD generalization, matched compute, or comparative advantage. The Deep model's reported 42,145 parameters are not a FLOP match. A validated three-model inference-cost counter and configuration selection remain prerequisites for the pilot.
+
+## Cycle 007 status — inference cost accounting
+
+**R9 — All three models have a tested analytical cost estimator and a deterministic matched-cost candidate. Status: IMPLEMENTATION-TESTED, CONDITIONAL.** User-run K2 cost tests pass 7/7 and the selected triple reports 755,216 MACs/example for each model.
+
+The current primary encoder term is a dense upper bound, not exact executed work: the forward encoder skips absent adjacency edges and skips zero-valued flag entries. Therefore the reported total is a dense-equivalent estimate. The selected configurations share the same encoder dimensions, so architecture-specific cost matching is informative, but the absolute total must not be called exact executed inference FLOPs until graph-dependent encoder work and assumptions are reported correctly. Search bounds and candidate enumeration reporting also need correction. No pilot/OOD claim is supported.
