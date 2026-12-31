@@ -468,3 +468,16 @@ The uploaded log shows the first commands ran before the pull and failed as in C
 ### 17.4 Verdict and limits
 
 Cycle 004 accepted for its stated implementation gate. It resolves the tiny-batch regression while preserving tested symmetry and gradient checks. The initial pre-pull failure is historical Cycle 003 evidence, not a failure of d0e553e. BPE remains a separate visible failure. The four-round encoder adds input-side capacity to both recurrent models; fair final comparison still requires explicit FLOP accounting and matching. No pilot, OOD accuracy, five-seed evaluation, matched-FLOP comparison or architectural advantage has yet been measured. The main research hypothesis remains open.
+
+
+## 18. Cycle 004 acceptance and next implementation gate
+
+The post-pull test output supplied by the user is the authoritative Rust evidence for commit `d0e553e`. Cycle 004 is accepted for its narrow objective: restoring CLN-0 deterministic tiny-batch fit while retaining the tested symmetry and gradient checks. The exact measured result is BCE 0.6969 → best 0.3392 (last 0.3429) over 80 steps, with the original assertion unchanged.
+
+The full suite is not green: the K2 tests, library unit tests and attention test pass, but the separate BPE round-trip test still fails because the observed vocabulary is 272 rather than 300. Eight benchmark tests are ignored. This BPE issue is not part of Cycle 004 acceptance and must remain visible.
+
+### Next gate — Cycle 005: verify Looped Transformer learnability
+
+The current evidence establishes CLN-0 tiny-batch fit, not that the Looped Transformer can fit the same deterministic batch. Because Looped is a required recurrent baseline and now shares the deeper encoder, add an equivalent unchanged-threshold tiny-batch overfit check for Looped. Keep the CLN-0 check, all existing invariance/equivariance and finite-difference tests, and the same data, labels, initialization policy and optimizer semantics wherever applicable. Do not begin a pilot or OOD run until both recurrent models pass their small-batch fit gates. See `instructions/CYCLE_005.md`.
+
+No OOD accuracy, multi-seed evaluation, matched-FLOP comparison or architectural advantage has been measured.
