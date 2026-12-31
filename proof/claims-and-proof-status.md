@@ -98,3 +98,11 @@ The full suite remains partially failing: library 12/12 and attention 1/1 passed
 FFHQ commit [6b0c5d92ccc242f53681d558f601946023124b7a](https://github.com/alphamax7/ffhq-diffusion-rs/commit/6b0c5d92ccc242f53681d558f601946023124b7a) adds the Looped Transformer tiny-batch fit test. User-run post-pull release tests: K2 data 11/11; K2 model 8/8. CLN-0 BCE 0.6969 → best 0.3392 (final 0.3429); Looped BCE 0.7036 → best 0.1035 (final 0.1238), each in 80 steps and each passing the unchanged best < 0.85 × initial criterion. Both models use the shared four-hop encoder and same deterministic batch recipe. Encoder equivariance and both model permutation checks passed; both finite-difference checks passed.
 
 The full suite has library 12/12 and attention 1/1 passed; eight benchmark tests ignored. BPE round-trip remains failed (272 actual vocabulary entries versus 300 expected), separate from K2 acceptance. Cycle 005 is accepted for the tiny-batch gate. This does not establish full training convergence, OOD performance, or model superiority. The Deep Transformer baseline remains to be implemented before the three-way pilot.
+
+## Cycle 006 status — Deep baseline implementation
+
+**R8 — The non-recurrent Deep Transformer baseline is implemented and passes the current K2 implementation checks. Status: IMPLEMENTATION-TESTED, LIMITED.**
+
+Evidence: FFHQ commit `f98b1597ba56627e2d10a3e9a4cd6e703c1c5255`; user-run Rust tests show K2 data 11/11 and K2 model 12/12 passing. The Deep model has independent parameters per block, passes the tested permutation-invariance/equivariance and finite-difference checks, and its deterministic tiny-batch BCE falls from 0.6925 to 0.0090 in 80 steps. The full suite still has the separate known BPE 272-versus-300 vocabulary failure.
+
+This supports implementation correctness only for the tested cases. It does not establish full training-distribution fit, OOD generalization, matched compute, or comparative advantage. The Deep model's reported 42,145 parameters are not a FLOP match. A validated three-model inference-cost counter and configuration selection remain prerequisites for the pilot.
