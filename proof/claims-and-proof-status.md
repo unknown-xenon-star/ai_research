@@ -22,8 +22,8 @@ This ledger separates mathematical guarantees from implementation checks and emp
 | R1a | Adjacency rows plus explicit node identity and source/target markers determine the graph query. | PROVED by construction | Each token includes a one-hot slot identity; adjacency columns refer to those same slot identities. Verify with counterexample and round-trip/property tests. |
 | R2 | A fixed 32-slot tensor tests active graph-size generalization within a fixed maximum shape. | PROVED by setup | This is not arbitrary context-length extrapolation. |
 | R3 | Consistent node relabeling preserves the target label. | PROVED | See representation-and-models.md. |
-| R4 | The implemented neural models are permutation-equivariant/invariant. | IMPLEMENTATION-TESTED, LIMITED; general guarantee OPEN | User-run Cycle 003 tests on one deterministic nontrivial permutation: encoder worst difference 0.00e0; CLN-0 logit difference 0.00e0; Looped Transformer difference 5.96e-8. These tests support the tested input/model path only. The actual encoder equations and broader permutation/property coverage have not yet been independently reviewed; do not mark the general architectural claim PROVED. |
-| R6 | The revised equivariant encoder preserves CLN-0 learnability on the deterministic tiny batch. | FAILED TEST / OPEN ROOT CAUSE | User-run Cycle 003 test: CLN-0 BCE 0.7137 to best 0.6930 after 80 steps; existing overfit assertion failed. Cycle 004 investigates the cause. This is an optimization/fit regression, not OOD evidence. |
+| R4 | The implemented neural models are permutation-equivariant/invariant. | IMPLEMENTATION-TESTED, LIMITED; general guarantee OPEN | Cycle 004 user-run tests: encoder equivariance 0.00e0; CLN-0 logit difference 7.45e-8; Looped difference 4.47e-8. The commit diff shows shared node-wise transforms and directed-neighbour sums, equivariant by construction. Finite tests and equation review do not establish correctness for all inputs, masks or execution paths. |
+| R6 | The revised equivariant encoder preserves CLN-0 learnability on the deterministic tiny batch. | IMPLEMENTATION-TESTED, LIMITED | Cycle 004 post-pull Rust test passes the unchanged assertion: BCE 0.6969 to best 0.3392 (last 0.3429) over 80 steps. Sarvam's NumPy diagnostics attribute the prior failure to insufficient one-hop representation diversity and report logit spread 0.009, gradient norm decay 1.05 → 0.045 → 0.003, and hop-sweep best losses 0.693/0.54/0.34/0.20 for 1/2/4/8 rounds. Diagnosis is implementer-reported; user-run Rust confirms the acceptance test. This is not OOD evidence. |
 | R5 | An outgoing adjacency row preserves edge direction. | PROVED | Row i stores edges i->j; unit-test asymmetric examples. |
 
 ## C. Architecture and literature claims
@@ -59,7 +59,7 @@ This ledger separates mathematical guarantees from implementation checks and emp
 This is a proposed decision rule, not a result. Freeze it before final test access and report raw outcomes, including negative results.
 
 
-## F. Cycle 003 implementation evidence (2026-12-31)
+## F. Cycle 003 implementation evidence (2026-12-31; superseded for acceptance by Cycle 004)
 
 The user's release-mode run provides the following implementation evidence for the current Cycle 003 candidate:
 
@@ -73,3 +73,12 @@ The user's release-mode run provides the following implementation evidence for t
 - Full suite: 12/12 library unit tests and 1/1 attention test passed; eight benchmark tests were ignored. The known BPE round-trip test still failed with vocabulary size 272 rather than expected 300.
 
 Interpretation: symmetry checks and sampled gradient checks pass, but Cycle 003 is not accepted because the overfit regression remains unresolved. One numerical permutation test is not a proof for all permutations or all inputs. BPE is tracked separately and is not attributed to Cycle 003 without causal evidence.
+
+
+## G. Cycle 004 implementation evidence (2026-12-31)
+
+Implementation commit: [d0e553efd61ffc96c82b8e68244993846acf38d6](https://github.com/alphamax7/ffhq-diffusion-rs/commit/d0e553efd61ffc96c82b8e68244993846acf38d6). The shared encoder now uses configurable multi-round message passing (default enc_hops=4), with per-round self, neighbour and bias weights; CLN-0 and Looped Transformer use the same encoder semantics.
+
+Post-pull user-run release tests: K2 data 11/11; K2 model 7/7; encoder equivariance 0.00e0; CLN-0 permutation difference 7.45e-8; Looped difference 4.47e-8; Looped finite-difference worst difference 1.10e-4; CLN-0 finite-difference worst difference 5.77e-6; all passed. CLN-0 tiny-batch BCE 0.6969 → best 0.3392 (last 0.3429) after 80 steps; unchanged assertion passed. Full suite: library 12/12 and attention 1/1 passed; eight benchmarks ignored. BPE remains 1/2, with vocabulary 272 rather than expected 300.
+
+The uploaded log includes a pre-pull failing run (0.7137 → 0.6930). It is Cycle 003 evidence and is superseded for Cycle 004 by the post-pull run after git pull advanced 20fc519 → d0e553e. Sarvam's NumPy diagnostic measurements are implementer-reported, not independently reproduced Rust traces. Cycle 004 meets its implementation gate; no pilot, OOD evaluation, five-seed result, matched-FLOP comparison or architectural advantage has been demonstrated. R4 remains limited implementation evidence, not a universal proof.
