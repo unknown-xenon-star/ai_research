@@ -531,3 +531,15 @@ User-run Rust evidence after the commit:
 - Full suite: library 12/12 and attention 1/1 passed; 8 benchmarks ignored. The known BPE round-trip test still fails at 272 actual versus 300 expected vocabulary entries.
 
 Cycle 006 is accepted for the narrow architecture/implementation sanity gate. Tiny-batch fitting is not full-distribution learnability, and none of these results is OOD evidence or evidence that one model is superior. The three model families are now implemented; matched inference-FLOP accounting remains the next blocking gate before a fair pilot or primary comparison.
+
+## 21. Cycle 007 review — accounting implementation passes tests, but gate remains conditional
+
+FFHQ commit `271ec02e0b7946e7bdc0f820cee8149ece693181` adds the cost module, CLI, and seven accounting tests. User-run evidence in the uploaded `output(2).txt`: K2 data 11/11, K2 model 12/12, K2 cost 7/7, library 12/12, attention 1/1; eight benchmarks ignored. The known BPE test still fails at 272 versus 300. The reported exact matched triple is 755,216 MACs/example: CLN-0 d16/K8/cycles14; Looped d16/cycles7; Deep d16/layers7; heads2, ff32, hops2.
+
+**Review outcome: implementation tests pass; matched-compute claim is not yet fully accepted.** Source inspection confirms that the encoder aggregation loop skips absent edges (`if adj[i*l+j] != 0`), while the primary `encoder_macs` formula charges the dense `L²d` bound. The optional edge-aware function is useful, but the primary number must be described as a dense upper-bound / dense-equivalent estimate, not exact executed inference MACs. Likewise, the flags projection loops only over nonzero flag values, whereas the reported term `3Ld` is a dense upper bound. The shared encoder is common across the three matched configurations, so the architecture-specific comparison remains useful, but the absolute total is not an exact executed-cost measurement.
+
+Two search/documentation gaps also remain:
+1. `find_matched_triple` loops cycles through 32 and sets Deep layers equal to cycles, despite the documented Deep grid maximum of 16. The search must enforce its stated bounds.
+2. The CLI prints one selected triple; the claimed count of 1,526 feasible triples and the full considered candidate set are not emitted or persisted. The search output should make its candidate domain, feasible count, and selected result reproducible.
+
+The selected triple itself uses 7 Deep layers and is within the stated bound. Do not treat this review as a model-performance result.
