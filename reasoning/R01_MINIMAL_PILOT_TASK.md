@@ -1,6 +1,6 @@
 # R01 Minimal Pilot — Implementation and First Run Task
 
-**Status:** COMPLETE — implementation, tests and first evaluation were reported on 2027-01-01. Do not schedule or rerun this task as an active instruction.
+**Status:** COMPLETE — original implementation and evaluation recorded on 2027-01-01. Do not schedule or rerun this original task as an active instruction. A separate authorized corrective task is tracked in [R01_REPAIR_TASK.md](R01_REPAIR_TASK.md); it does not change this historical completion record.
 **Implementer:** Sarvam (completed)
 **Specification:** [R01_MINIMAL_PILOT.md](R01_MINIMAL_PILOT.md)
 **Implementation repository:** https://github.com/alphamax7/ffhq-diffusion-rs
