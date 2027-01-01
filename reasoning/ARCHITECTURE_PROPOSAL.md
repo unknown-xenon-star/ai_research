@@ -1,6 +1,6 @@
 # Reasoning Architecture Proposal
 
-**Status:** Hypothesis and interface proposal; not an implementation specification.
+**Status:** Supporting hypothesis and interface proposal. The governing strategic direction is [GENERAL_REASONING_ARCHITECTURE.md](GENERAL_REASONING_ARCHITECTURE.md); this document must be interpreted within that multi-domain programme.
 **Decision rule:** Keep only components justified by ablations and measurable failure analysis.
 
 ## 1. Design objective
@@ -216,7 +216,7 @@ The executor may calculate a requested primitive operation. It must not silently
 
 Do not put domain-specific execution inside generic tensor or neural-network layers. Keep the layer dependency rules intact.
 
-## 8. First implementation boundary (not yet authorized)
+## 8. First implementation boundary (not yet authorized)\n\nThe first implementation is no longer assumed to define the programme's architecture. R01 linear equations are a narrow microbenchmark for validating interface and verification mechanics. Keep its domain-specific state/action semantics in an adapter; do not generalize them into the universal reasoning representation. A shared controller must later be tested on structurally different domains.
 
 The first implementation, once approved, should support only one narrow domain and a minimal action set. It should include:
 - typed state/action/trace structs;
