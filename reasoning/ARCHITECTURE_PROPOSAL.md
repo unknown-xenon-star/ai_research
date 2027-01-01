@@ -229,15 +229,27 @@ The first implementation, once approved, should support only one narrow domain a
 
 It should not include a large language model, broad natural-language parser, multimodal input, adaptive compute, complex external memory or a multi-domain universal planner.
 
-## 9. Open architecture decisions
+## 9. Decisions and remaining experiments
 
-These remain undecided pending the first task design:
-1. Which first domain best exposes multi-step compositional reasoning without trivializing it?
-2. Whether to begin with algebraic transformations, symbolic arithmetic programs, or a small constraint task.
-3. Whether the policy predicts a single atomic action or a short action chunk.
-4. Whether state prediction adds value beyond action prediction.
-5. Whether recurrence is useful compared with a non-recurrent controller at matched compute.
-6. Whether memory helps on tasks with explicit long-range dependencies.
-7. How to represent natural-language problem statements without entangling parsing errors with reasoning errors.
+The strategic interface and curriculum decisions are now specified in [SHARED_CONTROLLER_SPEC.md](SHARED_CONTROLLER_SPEC.md), [MULTI_DOMAIN_CURRICULUM.md](MULTI_DOMAIN_CURRICULUM.md) and [ARCHITECTURE_EXPERIMENT_MATRIX.md](ARCHITECTURE_EXPERIMENT_MATRIX.md).
 
-The architecture is a testable decomposition, not a claim of novelty or a claim that neural-symbolic systems are inherently superior.
+Fixed at the research-design level:
+1. R01 algebra is the first bounded interface/verification microbenchmark.
+2. Bounded CSP/SAT is the recommended second, structurally distinct domain.
+3. Graph planning is the recommended third domain.
+4. Share the controller protocol and control mechanisms; preserve domain-native state and action semantics.
+5. Begin with feed-forward and small recurrent controller baselines; recurrence is a hypothesis, not a selected winner.
+6. Begin without explicit external memory; test stack/agenda memory only on nested or long-horizon tasks.
+7. Use verified traces and valid-action sets as initial supervised baselines, with outcome-only and verifier-guided comparisons.
+
+Still open for empirical selection:
+- exact state encoder and fusion method;
+- feed-forward vs recurrent vs recurrent-attention controller;
+- shared vs domain-conditioned action heads;
+- action chunking vs atomic actions;
+- subgoal agenda/stack representation;
+- value of state-prediction loss;
+- when explicit memory, bounded search or adaptive compute improves quality per unit cost;
+- joint vs staged multi-domain training schedule.
+
+These are not blockers to the research direction. They are explicit experiment variables. The architecture is a testable decomposition, not a novelty claim or proof that neural-symbolic systems are inherently superior.
