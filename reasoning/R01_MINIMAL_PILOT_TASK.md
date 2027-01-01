@@ -1,11 +1,18 @@
 # R01 Minimal Pilot — Implementation and First Run Task
 
-**Status:** ACTIVE PILOT TASK — authorized by the project owner on 2027-01-01.
-**Implementer:** Sarvam
+**Status:** COMPLETE — implementation, tests and first evaluation were reported on 2027-01-01. Do not schedule or rerun this task as an active instruction.
+**Implementer:** Sarvam (completed)
 **Specification:** [R01_MINIMAL_PILOT.md](R01_MINIMAL_PILOT.md)
 **Implementation repository:** https://github.com/alphamax7/ffhq-diffusion-rs
+**Authoritative report:** [R01_MINIMAL_PILOT_REPORT.md](https://github.com/alphamax7/ffhq-diffusion-rs/blob/main/R01_MINIMAL_PILOT_REPORT.md)
 
-## Objective
+## Completion record
+
+The implementation and first run are complete. The implementation report records the implementation commit, dataset audits, verifier tests, baseline results and six learned-policy runs. The integration suite passed 14 tests. The learned policies had zero closed-loop equation successes across train, validation and test. The handwritten baseline solved all 500 test equations.
+
+This task record is retained for traceability. It is not an instruction to repeat the experiment.
+
+## Original objective
 
 Implement and run only the small equation-transformation pilot. Do not revive the oversized R01/R02 scope.
 
@@ -59,7 +66,7 @@ A failed model result is acceptable if the pipeline and evidence are sound. Do n
 
 ## Final report
 
-Create `R01_MINIMAL_PILOT_REPORT.md` in the implementation repository with:
+Create R01_MINIMAL_PILOT_REPORT.md in the implementation repository with:
 - starting and final commit;
 - implementation summary and reused modules;
 - exact commands and test results;

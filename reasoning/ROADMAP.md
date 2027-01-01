@@ -1,85 +1,72 @@
 # Reasoning Programme Roadmap
 
-**Status:** G0 research and architecture specification COMPLETE. R02 implementation NOT STARTED; gated pending explicit user approval.
-**Governing design:** [General reasoning architecture](GENERAL_REASONING_ARCHITECTURE.md).
+**Status (2027-01-01):** G0 research design complete; R01 Minimal Pilot complete; no follow-up implementation task active.
+**Governing direction:** [General reasoning architecture](GENERAL_REASONING_ARCHITECTURE.md).
+**Evidence:** [R01 Minimal Pilot report](https://github.com/alphamax7/ffhq-diffusion-rs/blob/main/R01_MINIMAL_PILOT_REPORT.md).
 **Parallel track:** GPU/framework infrastructure proceeds independently.
 
-## R00 — Audit of prior work and implementation substrate
+## R00 — Prior-work and substrate audit
 
-**Status: COMPLETE.** The audit identified reusable host framework components, prior reasoning/data limitations and unvalidated GPU integration. It did not establish a positive or negative result for general reasoning. See [audit synthesis](AUDIT_SYNTHESIS.md).
+**Status: COMPLETE.** The audit recorded prior reasoning/data limitations and implementation-substrate questions. It did not establish a positive or negative result for general reasoning. See [audit synthesis](AUDIT_SYNTHESIS.md).
 
 ## G0 — General architecture and research protocol
 
-**Status: COMPLETE as research design; no implementation authorized.**
+**Status: COMPLETE as research design.** Deliverables include the general reasoning architecture, literature review, shared-controller contract, multi-domain curriculum, architecture experiment matrix, data/evaluation protocol and revised programme plan. These are strategic research artifacts, not implementation authorization. No architecture winner has been established.
 
-Deliverables:
-1. [General reasoning architecture](GENERAL_REASONING_ARCHITECTURE.md)
-2. [Literature and architecture review](RESEARCH_REVIEW_GENERAL_REASONING.md)
-3. [Shared controller specification](SHARED_CONTROLLER_SPEC.md)
-4. [Multi-domain curriculum](MULTI_DOMAIN_CURRICULUM.md)
-5. [Architecture experiment matrix](ARCHITECTURE_EXPERIMENT_MATRIX.md)
-6. [Data and evaluation protocol](DATA_AND_EVALUATION.md)
-7. [Revised programme plan](REVISED_PROGRAMME_PLAN.md)
+## R01 — Minimal linear-equation pilot
 
-G0 fixes the shared-controller/domain-adapter research decomposition, typed interface boundary, initial domain sequence, competing architecture hypotheses, training comparisons and evaluation axes. It deliberately does not select a neural architecture winner.
+**Status: COMPLETE — implementation, tests and first evaluation reported.**
 
-## R01 — Linear-equation sequential-control microbenchmark
+The frozen pilot used exact typed states/actions, independent verification, frozen train/validation/test splits, deterministic and handwritten baselines, and two small learned policies.
 
-**Status: APPROVED as a narrow benchmark only.**
+Main findings:
+- The reference solver and handwritten balancing policy each solved 500/500 test equations.
+- The ordered MLP and set encoder each solved 0/500 for every one of three seeds.
+- High teacher-forced accuracy did not yield closed-loop success.
+- The integration suite reported 14 passed, 0 failed.
 
-R01 defines exact typed states, primitive actions, trace semantics, independent verification and structural test splits for equation balancing. It tests state/action/trace plumbing and a narrow sequential symbolic-control task.
+Interpretation: a completed bounded experiment with valid infrastructure evidence, but no demonstrated learned sequential competence. Since the handwritten policy saturates the test, do not enlarge the benchmark after the fact or claim broad reasoning. See the linked report for full metrics and limitations.
 
-It is not the programme's reasoning objective. R01 success does not establish broad reasoning, cross-domain transfer or general intelligence. R01 failure alone does not falsify the shared-controller hypothesis.
+## Proposed diagnostic — pending a separate task
 
-## R02 — Bounded R01 foundation implementation
+The report's single next recommendation is to score each trained policy on states visited by its own rollouts using teacher-forced targets, and compare that with accuracy on reference-trace states.
 
-**Status: NOT STARTED. NOT AUTHORIZED.**
+This would test whether the rollout gap is explained by visited-state distribution shift or by state encoding/action scoring. It is a proposal only; no Sarvam execution is authorized by this roadmap.
 
-The original R02 task has not been given to Sarvam. It remains a historical specification and must not be executed unchanged. A revised draft is available in [R02_REVISED_TASK_DRAFT.md](R02_REVISED_TASK_DRAFT.md).
+## Future programme phases — proposals, not active tasks
 
-The revised scope is limited to:
-- reusable typed task/state/action/trace protocol primitives;
-- an isolated R01 equation adapter;
-- exact transitions, independent oracle/verifier, trace replay;
-- reproducible generation/manifests and deterministic baselines;
-- corruption, leakage and serialization tests.
+### G1 — Diagnose single-domain sequential control
 
-No neural model, optimizer, training, second domain or GPU claim is authorized by R02. Implementation begins only after explicit user approval.
+Only after the diagnostic is specified and authorized: understand failure modes without changing the frozen pilot or retroactively modifying its score.
 
-## G1 — Validate shared interfaces on R01
+### G2 — Add structurally different domains
 
-After R02 approval, implement the bounded R01 microbenchmark. Keep equation-specific state/action semantics inside the adapter; do not turn them into a universal ontology.
-
-**Exit gate:** reproducible data, independently verified traces, corruption/leakage tests, frozen manifests and deterministic baselines. This is infrastructure evidence, not broad reasoning evidence.
-
-## G2 — Add structurally different domains
-
-Recommended order:
+Candidate order:
 1. bounded propositional logic / CSP or SAT;
 2. graph planning with explicit preconditions/effects and recovery;
 3. algorithm/program-state reasoning.
 
-Each domain requires native typed representation, generator/environment, independent verifier, frozen OOD splits, tests and transparent baselines.
+Each domain needs native typed representations, a generator/environment, independent verifier, frozen OOD splits, tests and transparent baselines. No domain is currently authorized.
 
-## G3 — Shared vs specialist controller
+### G3 — Shared versus specialist controllers
 
-Compare one shared controller, domain-specific policies, joint/staged training, zero-shot and few-shot transfer, simple heuristics and deterministic solver controls. Measure positive and negative transfer per domain.
+With at least two valid domains, compare shared joint training, domain specialists, staged training, zero-shot/few-shot transfer, simple heuristics and deterministic solver controls. Measure positive and negative transfer per domain.
 
-## G4 — Compositional, long-horizon and recovery evaluation
+### G4 — Compositional, long-horizon and recovery evaluation
 
-Freeze unseen operator combinations, structures, dependency depths and recovery scenarios. Test renaming, permutation, distractors and changed constraints. Report every axis separately.
+Freeze unseen operator combinations, structures, dependency depths and recovery scenarios. Test renaming, permutation, distractors and changed constraints; report each axis separately.
 
-## G5 — Conditional capability expansion
+### G5 — Conditional capability expansion
 
-Only add stack/agenda memory, search, adaptive compute, world models, language grounding or larger models when failure analysis justifies them. Every addition requires a hypothesis, matched ablation and resource accounting.
+Only add memory, search, adaptive compute, world models, language grounding or larger models when failure analysis justifies them. Each addition requires a hypothesis, matched ablation and resource accounting.
 
-## Ownership
+## Ownership and execution rule
 
 - ChatGPT: research synthesis, architecture, task contracts, experimental design, review and research repository maintenance.
 - Sarvam: implementation and experiments only from explicit, current, approved task instructions.
 - User: GPU/framework infrastructure and major direction approval.
 
-A draft is not authorization. A scheduled task may execute approved work but may not invent or expand implementation scope.
+A draft is not authorization. A scheduled task may execute approved work but may not invent or expand implementation scope. Historical R01/R02 drafts are not current tasks; see [ARCHIVE.md](ARCHIVE.md).
 
 ## Stop/revise criteria
 

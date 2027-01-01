@@ -1,6 +1,7 @@
 # R01 Minimal Pilot — Linear Equation Transformation
 
-**Status:** Minimal pilot specification. This replaces the oversized R01 benchmark as the next experiment. It is intentionally small and is not a claim about general reasoning.
+**Status:** FROZEN SPECIFICATION — the R01 Minimal Pilot run was completed on 2027-01-01. This replaced the oversized R01 benchmark. It is intentionally small and is not a claim about general reasoning.
+**Run report:** [R01_MINIMAL_PILOT_REPORT.md](https://github.com/alphamax7/ffhq-diffusion-rs/blob/main/R01_MINIMAL_PILOT_REPORT.md). This specification records the completed experiment; it is not a new execution task.
 
 ## 1. Question and claim boundary
 
@@ -39,7 +40,7 @@ Frozen dataset sizes:
 - Test: 500 unique equations.
 
 Term counts:
-- Train and validation: independently sample each of the four buckets (left-variable, right-variable, left-constant, right-constant) uniformly from {1, 2}.
+- Train and validation: independently sample each of the four buckets (left-variable, right-variable, left-constant, right-constant) uniformly from {1,2}.
 - Test: exactly 3 terms in each of the four buckets.
 
 Coefficients:
@@ -69,7 +70,7 @@ Implement:
 
 The canonical reference strategy combines same-kind terms within each side, moves the right variable aggregate to the left, combines variable aggregates, moves the left constant aggregate to the right, combines constants, scales by the reciprocal of the remaining variable coefficient, then Stops. Omit moves/combinations when their preconditions do not apply.
 
-For the maximum test size, V = 6 variable terms and C = 6 constant terms. The conservative bound V + C + 2 is 14 actions. Use a fixed 24-action rollout budget to leave slack for valid alternative traces. Every reference trace must independently verify and fit within budget; otherwise fail generation and report the reason.
+For the maximum test size, V = 6 variable terms and C = 6 constants. The conservative bound V + C + 2 is 14 actions. Use a fixed 24-action rollout budget to leave slack for valid alternative traces. Every reference trace must independently verify and fit within budget; otherwise fail generation and report the reason.
 
 ## 6. Model interface and baselines
 

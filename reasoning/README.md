@@ -1,42 +1,66 @@
 # Reasoning Research Programme
 
-**Status:** Strategic architecture is retained, but the next experiment is now the bounded [R01 Minimal Pilot](R01_MINIMAL_PILOT.md). The larger R01/R02 design package is parked; do not execute its old task drafts.
+**Status (2027-01-01):** The R01 Minimal Pilot is complete. No new implementation task is active. The single proposed next diagnostic is documented below but has not been authorized as an execution task.
 **Purpose:** Develop and test reusable reasoning capabilities across mathematical, logical, algorithmic and planning tasks.
-**Implementation substrate:** alphamax7/ffhq-diffusion-rs (repository name only; it does not imply an FFHQ dataset).
-**Research record:** This directory. Historical MicroMind/K2 work is not the new programme's scope.
+**Implementation substrate:** [alphamax7/ffhq-diffusion-rs](https://github.com/alphamax7/ffhq-diffusion-rs) (repository name only; it does not imply an FFHQ dataset).
 
 ## Objective
 
 Test whether a shared learned controller, operating through domain-specific typed adapters, can represent problems, select and execute useful operations, maintain state, detect/correct errors and transfer procedures to unseen structures and compositions.
 
-Success requires independently verified solutions on frozen tests, transparent baselines, reproducibility and accounting for all model/environment/verifier/search work.
+Success requires independently verified solutions on frozen tests, transparent baselines, reproducibility and accounting for all model/environment/verifier/search work. This remains a research hypothesis, not an established capability.
 
-## Current research status
+## Current experiment — R01 Minimal Pilot
 
-G0 research deliverables are complete:
-- [General reasoning architecture](GENERAL_REASONING_ARCHITECTURE.md) — governing direction.
-- [Research review](RESEARCH_REVIEW_GENERAL_REASONING.md) — literature, competing architectures and training approaches.
+**Status: COMPLETE.**
+
+- [Frozen specification](R01_MINIMAL_PILOT.md)
+- [Completed implementation task](R01_MINIMAL_PILOT_TASK.md)
+- [Pre-run research review and post-run pointer](R01_PILOT_RESEARCH_REVIEW.md)
+- [Implementation and results report](https://github.com/alphamax7/ffhq-diffusion-rs/blob/main/R01_MINIMAL_PILOT_REPORT.md)
+
+The pilot tested one-variable linear-equation transformations: 5,000 train, 500 validation and 500 test equations, with four test presentations per equation.
+
+Results:
+- Reference solver: 500/500 test equations.
+- Handwritten balancing policy: 500/500.
+- Random legal policy: 0/500 equations (47/2,000 individual presentations).
+- Ordered MLP: 0/500 for each of three seeds.
+- Set encoder: 0/500 for each of three seeds.
+- Integration tests: 14 passed, 0 failed.
+
+Teacher-forced accuracy was high for some runs (up to 98.9%) but no learned run solved a train, validation or test equation in closed-loop evaluation. The handwritten policy saturates the benchmark, so this pilot is an infrastructure/competence check rather than evidence of learned general reasoning.
+
+## Proposed next diagnostic — not yet an execution task
+
+Measure teacher-forced action accuracy on states visited by each trained policy's own rollouts. Compare it against accuracy on reference-solver states. This distinguishes a shift in visited-state distribution from a weakness in state encoding/action scoring. Do not expand the benchmark or add architectures before this diagnostic is understood.
+
+**Authorization state:** proposal only. Sarvam must not start it from this README or from the completed R01 task.
+
+## Strategic research background
+
+These documents describe the long-term research direction; they are not active implementation tasks:
+
+- [General reasoning architecture](GENERAL_REASONING_ARCHITECTURE.md) — governing hypothesis and decomposition.
+- [General reasoning research review](RESEARCH_REVIEW_GENERAL_REASONING.md) — literature and competing architectures/training approaches.
 - [Shared controller specification](SHARED_CONTROLLER_SPEC.md) — typed task/state/action/trace/feedback/adapter contracts.
-- [Multi-domain curriculum](MULTI_DOMAIN_CURRICULUM.md) — algebra, CSP/SAT, graph planning, algorithms, composition and later language grounding.
-- [Architecture experiment matrix](ARCHITECTURE_EXPERIMENT_MATRIX.md) — hypotheses, ablations, baselines, OOD axes and statistics.
-- [Revised programme plan](REVISED_PROGRAMME_PLAN.md) — phases, ownership and gates.
-- [Architecture proposal](ARCHITECTURE_PROPOSAL.md)
-- [Data and evaluation protocol](DATA_AND_EVALUATION.md)
-- [Roadmap](ROADMAP.md)
+- [Multi-domain curriculum](MULTI_DOMAIN_CURRICULUM.md) — proposed task families and OOD axes.
+- [Architecture experiment matrix](ARCHITECTURE_EXPERIMENT_MATRIX.md) — hypotheses, ablations, baselines and statistics.
+- [Data and evaluation protocol](DATA_AND_EVALUATION.md) — programme-wide data/evaluation requirements.
+- [Architecture proposal](ARCHITECTURE_PROPOSAL.md) — supporting module mapping.
+- [Revised programme plan](REVISED_PROGRAMME_PLAN.md) and [roadmap](ROADMAP.md) — future phases and gates.
 
-R01 remains a narrow algebraic sequential-control/interface benchmark, not the programme objective. The original R02 task was not given to Sarvam and has not been implemented. A revised R02 draft is prepared separately; it is not an execution authorization.
+## Historical / superseded designs
 
-## Immediate next step
-
-Implement the [R01 Minimal Pilot task](R01_MINIMAL_PILOT_TASK.md) using the [pilot specification](R01_MINIMAL_PILOT.md). The focused [pilot research review](R01_PILOT_RESEARCH_REVIEW.md) records the literature basis, limitations and interpretation rules: a small equation-transformation benchmark with 5,000 train, 500 validation and 500 test equations, an independent verifier, a handwritten baseline and two small learned policies. This pilot is the experiment to test first. The previous full R01/R02 specifications are parked and must not be mixed into this run. No second domain or broad framework expansion.
+See [ARCHIVE.md](ARCHIVE.md). The oversized R01 benchmark, its old task contract/design review, and the R02 implementation drafts are preserved for provenance only. They are not current specifications or execution instructions.
 
 ## Workstream ownership
 
 | Workstream | Owner | Scope |
 |---|---|---|
 | GPU/framework infrastructure | User + implementation agent | device ownership, dispatch, parity, memory, performance |
-| Reasoning research | ChatGPT research lead | architecture, hypotheses, data, training/evaluation, review and research docs |
-| Implementation | Sarvam | only explicit, current, approved task |
+| Reasoning research | ChatGPT research lead | hypotheses, architecture, data, training/evaluation design, review and research docs |
+| Implementation | Sarvam | only explicit, current, approved tasks |
 
 ## Non-goals
 
