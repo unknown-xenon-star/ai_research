@@ -2,65 +2,72 @@
 
 **Status:** ACTIVE PILOT TASK — authorized by the project owner on 2027-01-01.
 **Implementer:** Sarvam
-**Research specification:** [R01_MINIMAL_PILOT.md](R01_MINIMAL_PILOT.md)
+**Specification:** [R01_MINIMAL_PILOT.md](R01_MINIMAL_PILOT.md)
 **Implementation repository:** https://github.com/alphamax7/ffhq-diffusion-rs
 
 ## Objective
 
-Implement and run the smallest credible experiment that tests sequential equation transformation and structural generalization. Do not revive the old full R01/R02 scope.
+Implement and run only the small equation-transformation pilot. Do not revive the oversized R01/R02 scope.
 
 ## Required work
 
-1. Inspect the current implementation repository and record its starting commit.
-2. Inspect existing reasoning/rational/oracle/split/leakage code before writing anything. Reuse correct components; do not duplicate them blindly.
-3. Implement the pilot exactly as specified in R01_MINIMAL_PILOT.md:
-   - exact rational arithmetic and typed equation state/actions;
-   - deterministic generator and frozen train/validation/test manifests;
-   - split disjointness audit;
+1. Inspect the implementation repository and record its starting commit.
+2. Inspect existing reasoning/rational/oracle/split/leakage code before writing. Reuse correct components; do not duplicate blindly.
+3. Implement the pilot specification exactly:
+   - bounded exact rational arithmetic and typed equation state/actions;
+   - deterministic generator, frozen manifests and aggregate-identity split audit;
+   - raw and post-rejection distribution report;
    - production transition executor;
    - independently implemented oracle and trace verifier;
-   - reference solver and handwritten balancing policy;
-   - random legal baseline;
-   - small MLP and permutation-aware set policy;
+   - canonical reference solver and handwritten balancing policy;
+   - random legal-action baseline;
+   - small fixed-serialization MLP and permutation-equivariant set policy;
+   - candidate-action scoring interface shared by both learned models;
    - trace replay, corruption tests and machine-readable results.
-4. Keep the implementation small. Do not build a general framework or add abstractions that the pilot does not need.
-5. Run CPU tests and the first training/evaluation run. GPU is optional and must not block the experiment.
-6. Report all 3 seeds. If compute is constrained, complete at least one end-to-end seed and clearly mark the remaining seeds pending; do not fabricate or extrapolate results.
-7. If the handwritten policy solves nearly all test cases, report that honestly. Do not add harder data after seeing results.
+4. Keep the implementation small. No general framework beyond what these deliverables require.
+5. Run CPU tests and first training/evaluation. GPU is optional and must not block the experiment.
+6. Run at least 3 independent training seeds. If compute prevents this, complete one end-to-end seed and clearly mark the rest pending; never fabricate or extrapolate.
+7. If the handwritten policy saturates the test set, report it honestly. Do not add harder data after seeing results.
 
 ## Hard constraints
 
-- No extra benchmark splits, second domain, search, Transformer, recurrent model, large model, or expanded curriculum.
-- No oracle aggregates, root, teacher future actions or solution-path labels in model-visible observations.
+- No extra domains, extra benchmark splits, search, Transformer, recurrent model, large model or expanded curriculum.
+- No root, aggregate sums, oracle values, trace position, future actions or hidden generator variables in policy-visible input.
+- Candidate actions are enumerated mechanically from the current state and public action schema; candidate construction must not use oracle knowledge or determine whether an action leads to success.
+- IDs are pointers only, never numeric model features.
+- MLP and set model score the same typed candidate-action interface.
 - The independent verifier must not call the production executor.
-- Invalid actions remain visible as failures in rollout metrics.
-- Four presentation variants per test equation count as one equation for the primary metric; all four must succeed.
-- Keep all generation and evaluation seeds fixed and recorded.
-- Do not change the pilot specification silently. If an ambiguity blocks implementation, choose the simplest conservative interpretation and document it in the report; ask only if correctness cannot be preserved.
+- Invalid proposals remain in traces and rollout metrics.
+- Four presentations of each test equation count as one equation for the primary metric; all four must succeed.
+- Use one deterministic canonical reference trace for teacher forcing; do not treat every locally legal action as a successful target.
+- Keep all seeds, PRNG details, manifests and commands recorded.
+- Do not silently change the specification. If an implementation blocker remains, document the narrowest conservative resolution and stop only if correctness cannot be preserved.
 
 ## Acceptance
 
-The first run is accepted as a pilot result only if:
-- tests cover the required valid and corrupted transitions;
-- manifests reproduce and split identities are disjoint;
-- every reference trace independently verifies and fits the 24-action budget;
-- all baselines are evaluated on the same frozen test set;
-- learned-policy training fit, validation and test results are reported separately;
-- results include per-seed metrics, exact commands, commit SHA, limitations and known failures.
+The pilot report must establish:
+1. generator and manifests reproduce;
+2. train/validation/test aggregate identities are disjoint;
+3. raw and post-rejection distributions and rejection rates are reported;
+4. oracle and independent verifier pass hand cases and required corruption tests;
+5. every reference trace verifies independently and fits the 24-action budget;
+6. all baselines use the same frozen data;
+7. learned-policy train/validation/test results and teacher-action accuracy are separate;
+8. results include per-seed metrics, commands, starting/final commit, limitations and failures.
 
-A failing experiment is still a valid outcome if the pipeline and evidence are sound. Do not hide failures or weaken acceptance criteria.
+A failed model result is acceptable if the pipeline and evidence are sound. Do not weaken criteria to manufacture success.
 
-## Final report format
+## Final report
 
-Create `R01_MINIMAL_PILOT_REPORT.md` with:
-1. starting and final commit;
-2. implementation summary;
-3. commands run;
-4. test results;
-5. dataset sizes, rejection rates and manifest digests;
-6. baseline and learned-policy results per seed;
-7. error breakdown;
-8. whether the handwritten baseline saturates the task;
-9. limitations and next single recommendation.
+Create `R01_MINIMAL_PILOT_REPORT.md` in the implementation repository with:
+- starting and final commit;
+- implementation summary and reused modules;
+- exact commands and test results;
+- dataset sizes, PRNG/seed, rejection rates, histograms and manifest digests;
+- reference/handwritten/random baseline results;
+- learned-policy teacher-action accuracy and rollout results per seed;
+- permutation consistency and invalid-action breakdown;
+- whether the handwritten baseline saturates the task;
+- limitations and one next recommendation.
 
-Commit implementation and report to the implementation repository. Then report the exact commit and a concise result summary. Do not modify the research specification unless a separately committed amendment is necessary and explained.
+Commit implementation and report to the implementation repository. Report the exact commit and concise results. Do not modify the research specification without a separately committed amendment and explanation.
