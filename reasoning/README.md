@@ -1,6 +1,6 @@
 # Reasoning Research Programme
 
-**Status:** R01 design complete; awaiting explicit approval. No new implementation or training authorized.
+**Status:** R01 approved; R02 foundation implementation active. Neural model implementation and training are not yet authorized.
 **Purpose:** Develop and test reusable reasoning capabilities across mathematical, logical, algorithmic and structured problem-solving tasks.
 **Implementation substrate:** `alphamax7/ffhq-diffusion-rs` (repository name only; it does not specify a dataset).
 **Research record:** This directory. The historical MicroMind/K2 experiment remains in the repository's existing files and is not the new programme's scope.
@@ -22,7 +22,7 @@ See:
 - [Roadmap and gates](ROADMAP.md)
 - [R01 task contract](R01_TASK_CONTRACT_DRAFT.md)
 - [R01 design review](R01_DESIGN_REVIEW.md)
-- [R01 benchmark specification](R01_BENCHMARK_SPEC.md)
+- [R01 benchmark specification](R01_BENCHMARK_SPEC.md)\n- [R02 implementation task](R02_IMPLEMENTATION_TASK.md)
 
 ## Workstream separation
 
@@ -40,7 +40,7 @@ GPU progress is useful but is not a prerequisite for research design, dataset ge
 - No assumption that CLN-0, a Transformer, recurrence, latent slots or a neural-symbolic design is the winner.
 - No assumption that any named dataset is present or appropriate based on the repository name.
 - No migration of the legacy U-Net, LLM or K2 experiment as part of the reasoning programme.
-- No implementation, training or data mutation until the design gates are accepted.
+- No neural implementation or training until R02 is independently reviewed and accepted. R02 may generate and freeze the approved R01 datasets and verification artifacts.
 
 ## Core principle
 
