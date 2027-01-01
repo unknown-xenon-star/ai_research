@@ -22,7 +22,8 @@ See:
 - [Roadmap and gates](ROADMAP.md)
 - [R01 task contract](R01_TASK_CONTRACT_DRAFT.md)
 - [R01 design review](R01_DESIGN_REVIEW.md)
-- [R01 benchmark specification](R01_BENCHMARK_SPEC.md)\n- [R02 implementation task](R02_IMPLEMENTATION_TASK.md)
+- [R01 benchmark specification](R01_BENCHMARK_SPEC.md)
+- [R02 implementation task](R02_IMPLEMENTATION_TASK.md)
 
 ## Workstream separation
 
