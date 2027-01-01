@@ -8,7 +8,7 @@ The new programme is documented in [reasoning/](reasoning/README.md). Its goal i
 
 **Important:** `ffhq-diffusion-rs` is the implementation repository's name. It does not imply that the FFHQ image dataset is used by the project. Dataset choices must be based on inspected data, provenance and task relevance.
 
-The R00 audit synthesis, architecture proposal, data/evaluation protocol and roadmap are in [reasoning/](reasoning/README.md). The next step is R01: freeze one narrow task and its typed state/action/trace contract. No new implementation or training is authorized until that design gate is accepted.
+The R00 audit synthesis, architecture proposal, data/evaluation protocol, roadmap and completed R01 design package are in [reasoning/](reasoning/README.md). R01 has a task contract, design review and concrete benchmark proposal; it is awaiting explicit research-lead approval. No new implementation or training is authorized until that gate is accepted.
 
 ## Parallel workstreams
 
