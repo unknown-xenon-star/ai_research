@@ -18,6 +18,7 @@ Test whether a shared learned controller, operating through domain-specific type
 - [Current implementation/results report](https://github.com/alphamax7/ffhq-diffusion-rs/blob/main/R01_MINIMAL_PILOT_REPORT.md)
 - [Report audit](R01_REPORT_AUDIT.md)
 - [Authorized correctness-repair task](R01_REPAIR_TASK.md)
+- [Gated learned-model improvement plan](R01_MODEL_IMPROVEMENT_PLAN.md)
 
 The second amended run used 5,000 train, 500 validation and 500 test equations with four test presentations per equation. The current report records:
 - 16 integration tests passed (reported; not independently rerun here).
@@ -43,7 +44,7 @@ See [R01_REPORT_AUDIT.md](R01_REPORT_AUDIT.md) for source-level details.
 
 ## Authorized corrective task — pending implementation
 
-The separate [R01 correctness-repair task](R01_REPAIR_TASK.md) authorizes only the narrow fixes and validation gates listed there. First correct executor/verifier legality and opaque-ID/term-order invariance; then fix baseline disclosure and reporting artifacts. Run the 100-state teacher-set fit diagnostic only after those correctness and evidence gates pass. No on-policy retraining, architecture expansion, benchmark enlargement or second domain is authorized.
+The separate [R01 correctness-repair task](R01_REPAIR_TASK.md) authorizes only the narrow fixes and validation gates listed there. First correct executor/verifier legality and opaque-ID/term-order invariance; then fix baseline disclosure and reporting artifacts. Run the 100-state teacher-set fit diagnostic only after those correctness and evidence gates pass. After that prerequisite, use the [R01 model-improvement plan](R01_MODEL_IMPROVEMENT_PLAN.md) for controlled loss and cardinality-aware pooling experiments; candidate-conditioned scoring is conditional on the ablation results. No on-policy retraining, benchmark enlargement or second domain is authorized.
 
 ## Strategic research background
 
