@@ -32,3 +32,10 @@ See `framework/PROGRESS.md` for the authoritative task pointer, `framework/tasks
 
 ## Completion definition
 The programme is complete only when all tasks have evidence-backed acceptance results, existing applications still work, the public API is documented, and a final integration report lists remaining limitations. A green unit suite alone does not establish broad framework completeness.
+
+
+## Final state (2027-01-01)
+
+The original F00–F17 task sequence has been exhausted. The implementation repository's `research/framework/PROGRESS.md` and root `FRAMEWORK_FINAL_AUDIT.md` record the final evidence. F00–F11 and F13–F17 are VERIFIED; F12 is CLOSED with the two explicitly documented blocked-by-design model families. There is no current task and no F18.
+
+Do not restart the sequence. The implementation task programme is finished, but formal programme acceptance remains pending reviewer/user evidence as required by F17. GPU-specific validation and the documented reasoning limitations remain open limitations, not implied successes. See `framework/PROGRESS.md` for the synchronized state.
