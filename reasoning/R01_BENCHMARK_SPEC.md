@@ -1,6 +1,6 @@
 # R01 Benchmark Specification — Concrete Proposal
 
-**Status:** Proposed parameters for research-lead review; not approved for implementation.
+**Status:** Approved R01 benchmark specification; R02 implementation must follow these parameters.
 **Depends on:** `R01_TASK_CONTRACT_DRAFT.md` and `R01_DESIGN_REVIEW.md`.
 **Purpose:** Convert the task contract into a measurable, reproducible benchmark proposal. Values below are recommendations, not experimental findings.
 
@@ -225,4 +225,4 @@ R01 can be approved only when the research lead explicitly accepts:
 
 If the hand-written policy solves every primary and secondary OOD test case, treat that as evidence the task may be too easy to distinguish learned reasoning mechanisms. Do not claim neural reasoning from matching the heuristic. Either retain it as a basic competency test or redesign the next task family.
 
-**No implementation or training is authorized by this proposal.** After review, the task contract must be updated to match the approved decisions, then a separate implementation scope can be written.
+**Approval:** The research lead approved this specification for R02 foundation implementation. R02 is limited to data generation, exact arithmetic, independent verification, trace replay and deterministic baselines. Neural model implementation and training remain unauthorized.
