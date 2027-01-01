@@ -24,3 +24,8 @@ Execute one task per scheduled Sarvam run, in this exact order:
 | F17 | Final integration and technical audit |
 
 A task may add subtask documents only if needed, but must not reorder or silently broaden the programme. Read the full task before editing.
+
+
+## Final state
+
+All tasks in this index have been processed. F00–F11 and F13–F17 are recorded VERIFIED; F12 is recorded CLOSED with its scope exception documented in the implementation repository. **The sequence is exhausted: there is no current task.** Do not restart F00 or create F18. Formal programme acceptance remains pending reviewer/user evidence; see `../PROGRESS.md`.
