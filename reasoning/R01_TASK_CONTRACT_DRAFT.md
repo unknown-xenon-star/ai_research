@@ -1,6 +1,6 @@
 # R01 Candidate Task Contract — Linear Equation Balancing
 
-**Status:** Design candidate for review; not approved for implementation.
+**Status:** R01 design complete; awaiting research-lead approval. Not approved for implementation.
 **Scope:** One narrow structured reasoning task. This is not the full programme's target capability.
 
 ## 1. Why this candidate
@@ -137,9 +137,9 @@ Keep each axis as a separate test slice; do not collapse all OOD claims into one
 | Rational solutions | integer-heavy, bounded denominators | mixed integer/rational | denominator ranges held out |
 | Serialization | randomized IDs and term order in all splits | same | same; test additional permutations |
 
-Freeze exact ranges and generation counts before producing the primary test. Use disjoint seeds and content-digest manifests. Deduplicate canonical equations across splits, including side swaps and equivalent term permutations. Do not treat different serializations of the same equation as independent examples.
+Freeze exact ranges and generation counts before producing the primary test. Use disjoint seeds and content-digest manifests. Define a decomposition identity as the tuple of four exact reduced aggregates: left-variable, right-variable, left-constant and right-constant sums. Deduplicate this identity across the primary, validation and numerical/sign OOD splits. Do not treat different serializations of the same decomposition as independent examples. A separate semantic-decomposition transfer slice may deliberately pair one training decomposition with a different test decomposition having the same four aggregate values; report this separately because it shares decomposition identity by design.
 
-The term-count split is the primary compositional OOD test. Magnitude and denominator splits are separate numerical extrapolation tests. Evaluate each frozen test equation under multiple term permutations and opaque-ID assignments; equivalent permutations must not be counted as independent equations. Include semantic-equivalence cases with different term decompositions.
+The term-count split is the primary compositional OOD test. Magnitude and denominator splits are separate numerical extrapolation tests. Evaluate each frozen test equation under multiple term permutations and opaque-ID assignments; equivalent permutations must not be counted as independent equations. Include semantic-decomposition transfer cases as a separately reported slice, not as independent equation-level OOD evidence.
 
 ## 8. Baselines and shortcut checks
 
