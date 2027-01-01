@@ -1,6 +1,6 @@
 # Reasoning Research Programme
 
-**Status:** Design phase; no new implementation or training authorized.
+**Status:** R01 design complete; awaiting explicit approval. No new implementation or training authorized.
 **Purpose:** Develop and test reusable reasoning capabilities across mathematical, logical, algorithmic and structured problem-solving tasks.
 **Implementation substrate:** `alphamax7/ffhq-diffusion-rs` (repository name only; it does not specify a dataset).
 **Research record:** This directory. The historical MicroMind/K2 experiment remains in the repository's existing files and is not the new programme's scope.
@@ -20,6 +20,9 @@ See:
 - [Architecture proposal](ARCHITECTURE_PROPOSAL.md)
 - [Data and evaluation protocol](DATA_AND_EVALUATION.md)
 - [Roadmap and gates](ROADMAP.md)
+- [R01 task contract](R01_TASK_CONTRACT_DRAFT.md)
+- [R01 design review](R01_DESIGN_REVIEW.md)
+- [R01 benchmark specification](R01_BENCHMARK_SPEC.md)
 
 ## Workstream separation
 
