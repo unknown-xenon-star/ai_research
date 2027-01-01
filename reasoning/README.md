@@ -1,6 +1,6 @@
 # Reasoning Research Programme
 
-**Status (2027-01-01):** R01 Minimal Pilot execution is complete; acceptance remains open. R2-00 implementation evidence closeout is complete and reviewed. R2-01 implementation is present, but its learned-action-selection objective is saturated and research acceptance is blocked. **Current authorized R2 task: R2-01B**, a corrective non-saturated action-selection experiment.
+**Status (2027-01-01):** R01 Minimal Pilot execution is complete; acceptance remains open. R2-00, R2-01B and R2-01C are completed bounded experiments. **Current authorized R2 task: R2-02**, multi-step goal-directed planning.
 **Implementation substrate:** [alphamax7/ffhq-diffusion-rs](https://github.com/alphamax7/ffhq-diffusion-rs) (repository name only; it does not imply an FFHQ dataset).
 
 ## R2 — Mathematical and logical reasoning
@@ -9,6 +9,8 @@
 - [R2-00 technical specification](R2_00_SPECIFICATION.md)
 - [R2-01 Sarvam implementation task](R2_01_SARVAM_IMPLEMENTATION_TASK.md)
 - [Programme roadmap](ROADMAP.md)
+- [R2-01C experiment record](R2_01C_RESULTS_RECORD.md)
+- [R2-02 Sarvam implementation task](R2_02_TASK.md)
 
 R2 aims for strong, measurable mathematical and logical problem-solving: multi-step derivations, valid proof traces, compositional generalization, working memory, error detection and recovery.
 
@@ -22,7 +24,7 @@ The supplied results JSON was compared byte-for-byte with the committed implemen
 
 R2-01 has been implemented in `ffhq-diffusion-rs`, with exact rational expression trees, an independent checker, deterministic holdouts and a 3,108-parameter tree encoder. However, every legal action is a valid reduction and random-legal play also scores 100% on every split. Its rollout metric therefore cannot demonstrate learned action selection. See [R2_01_REVIEW_AND_REDESIGN.md](R2_01_REVIEW_AND_REDESIGN.md).
 
-The current instruction is [R2_01B_SARVAM_IMPLEMENTATION_TASK.md](R2_01B_SARVAM_IMPLEMENTATION_TASK.md): add a bounded, independently checked non-progressing action and establish a genuinely discriminative finite-budget benchmark. R2-02 remains blocked until this repair is reviewed.
+R2-01B is retained as a diagnostic milestone: it exposed that a policy could achieve perfect scores through a constant reduce preference, so its results were not evidence of learned structural reasoning. R2-01C then introduced state-dependent action costs and a finite budget. Its reported results showed the learned encoder outperforming the bias-only baseline across the stated held-out splits. The task was nevertheless narrow: a bounded operator-scheduling problem, not general reasoning. See [R2-01C experiment record](R2_01C_RESULTS_RECORD.md).
 
 ## R01 — Minimal linear-equation pilot
 
@@ -46,4 +48,4 @@ The amended run reports 16 integration tests passed; reference and handwritten p
 - Treat model scale as an experimental variable, not evidence of intelligence.
 - Every implementation phase requires a current, explicit task. Archived or superseded tasks are not executable.
 
-See [ROADMAP.md](ROADMAP.md) for milestones and [ARCHIVE.md](ARCHIVE.md) for superseded designs.
+R2-02 is the current authorized implementation task: [Multi-Step Goal-Directed Planning](R2_02_TASK.md). It tests whether the learned policy can complete dependent action sequences to reach goals without oracle assistance at inference. See [ROADMAP.md](ROADMAP.md) for milestones and [ARCHIVE.md](ARCHIVE.md) for superseded designs.
