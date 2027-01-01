@@ -22,7 +22,7 @@ The audit found the scale precondition in the executor and verifier does not mat
 
 ## R01 corrective task — authorized, pending implementation
 
-Follow [R01_REPAIR_TASK.md](R01_REPAIR_TASK.md). Correct executor and independent-verifier action legality; remove opaque-ID and term-order dependence from targets, candidate features and complete policy behavior; clarify baseline identity and metric denominators; commit complete machine-readable artifacts and reproducible test evidence. Only after these gates pass, run the 100-state teacher-set fit diagnostic. Sarvam execution is not yet verified. No on-policy training, additional architecture, benchmark expansion or second domain is authorized.
+Follow [R01_REPAIR_TASK.md](R01_REPAIR_TASK.md). Correct executor and independent-verifier action legality; remove opaque-ID and term-order dependence from targets, candidate features and complete policy behavior; clarify baseline identity and metric denominators; commit complete machine-readable artifacts and reproducible test evidence. Only after these gates pass, run the 100-state teacher-set fit diagnostic. Sarvam execution is not yet verified. After correctness acceptance and the 100-state fit diagnostic, proceed to the [gated R01 model-improvement plan](R01_MODEL_IMPROVEMENT_PLAN.md): objective and cardinality-aware pooling ablations first; candidate-conditioned scoring only if the evidence warrants it. No on-policy training, benchmark expansion or second domain is authorized.
 
 ## Future programme phases — proposals, not active tasks
 
