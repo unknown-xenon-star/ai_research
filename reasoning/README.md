@@ -1,6 +1,6 @@
 # Reasoning Research Programme
 
-**Status (2027-01-01):** R01 Minimal Pilot execution is complete; acceptance remains open. R2-00 has a fresh supplied host run with 16/16 tests passing and the R2-00A/R2-00B results generated. The implementation report and committed evidence artifacts still require reconciliation with that run. **Current authorized R2 task: R2-01**, whose first phase is to close out the R2-00 evidence before adding new work.
+**Status (2027-01-01):** R01 Minimal Pilot execution is complete; acceptance remains open. R2-00 implementation evidence closeout is complete and reviewed. R2-01 implementation is present, but its learned-action-selection objective is saturated and research acceptance is blocked. **Current authorized R2 task: R2-01B**, a corrective non-saturated action-selection experiment.
 **Implementation substrate:** [alphamax7/ffhq-diffusion-rs](https://github.com/alphamax7/ffhq-diffusion-rs) (repository name only; it does not imply an FFHQ dataset).
 
 ## R2 — Mathematical and logical reasoning
@@ -16,13 +16,13 @@ R2 aims for strong, measurable mathematical and logical problem-solving: multi-s
 
 The R2-00 implementation provides exact-rational one-variable linear equation transformations; propositional logic formulae, truth-table entailment and a bounded proof calculus; deterministic datasets and leakage audits; independent checkers and invariance tests; reference, independent rule-based, random-legal and a small 22-parameter learned typed-action baseline.
 
-The supplied results JSON records balanced entailment labels, zero reported leakage/overlap counts, and 100% learned-policy completion on all five bounded math splits (700 tasks total). The learned scorer has 22 parameters and is not a general reasoning model. A detailed, provenance-labelled review is recorded in [R2_00_RESULTS_REVIEW_2027-01-01.md](R2_00_RESULTS_REVIEW_2027-01-01.md). The separately supplied host output reports **16/16 tests passing**; that count is not contained in the JSON. These are bounded-manifest results, not evidence of general mathematical reasoning. The implementation repository's report, test output and JSON still require reconciliation against current source and run provenance before R2-00 is formally closed.
+The supplied results JSON was compared byte-for-byte with the committed implementation JSON; the R2-00 report and captured 16-test output are also present and consistent. R2-00 implementation closeout is complete at implementation commit `59dffc0`. The 22-parameter scorer's 100% bounded-manifest results are not evidence of general mathematical reasoning. See [R2_00_RESULTS_REVIEW_2027-01-01.md](R2_00_RESULTS_REVIEW_2027-01-01.md).
 
-### R2-01 — authorized mathematical foundation task
+### R2-01 — implementation reviewed; learning claim not accepted
 
-[R2_01_SARVAM_IMPLEMENTATION_TASK.md](R2_01_SARVAM_IMPLEMENTATION_TASK.md) is the current implementation instruction. Phase 0 requires the R2-00 evidence reconciliation and commit. The new bounded task then adds exact rational expression-tree evaluation with typed local reductions, an independent checker, structural/compositional/depth holdouts, and a small tree-aware learned candidate scorer.
+R2-01 has been implemented in `ffhq-diffusion-rs`, with exact rational expression trees, an independent checker, deterministic holdouts and a 3,108-parameter tree encoder. However, every legal action is a valid reduction and random-legal play also scores 100% on every split. Its rollout metric therefore cannot demonstrate learned action selection. See [R2_01_REVIEW_AND_REDESIGN.md](R2_01_REVIEW_AND_REDESIGN.md).
 
-R2-01 is not a general mathematics model. It does not authorize logic-policy training, joint math/logic training, large-scale training or model scaling. No broader capability claim is authorized.
+The current instruction is [R2_01B_SARVAM_IMPLEMENTATION_TASK.md](R2_01B_SARVAM_IMPLEMENTATION_TASK.md): add a bounded, independently checked non-progressing action and establish a genuinely discriminative finite-budget benchmark. R2-02 remains blocked until this repair is reviewed.
 
 ## R01 — Minimal linear-equation pilot
 
