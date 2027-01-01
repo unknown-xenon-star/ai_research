@@ -1,11 +1,11 @@
 # R02 Implementation Task — Linear Equation Data and Verification Foundations
 
-**Status:** Authorized research implementation task following R01 approval.
+**Status:** PAUSED — do not execute this version. It is superseded pending strategic redesign.
 **Owner:** Sarvam (implementation and evidence collection).
 **Research owner:** ChatGPT (design review and acceptance).
 **Implementation repository:** https://github.com/alphamax7/ffhq-diffusion-rs
 **Research source of truth:** `reasoning/R01_TASK_CONTRACT_DRAFT.md` and `reasoning/R01_BENCHMARK_SPEC.md` in this repository.
-**Scope:** CPU-first data, exact arithmetic, independent verification, trace replay and deterministic baselines. No neural model or training.
+**Scope:** Historical proposed scope only. Before execution, revise this task so R01 is a bounded microbenchmark validating reusable interfaces within a multi-domain reasoning programme. No neural model or training is authorized.
 
 ## 1. Objective
 
