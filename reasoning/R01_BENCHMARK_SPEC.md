@@ -16,13 +16,13 @@ The benchmark is deliberately narrow. It does not test natural-language parsing,
 
 The existing draft says the terminal equation has exactly one constant term on the right. That is not valid when the solution is zero, because ordinary zero-valued terms are removed.
 
-**Proposed correction:** canonical goal is:
+**Approved canonical goal:**
 - exactly one variable term, coefficient +1, on the left;
 - no other variable terms;
 - the right side contains either one nonzero constant term or no terms (the empty side denotes zero);
 - the left contains no constants.
 
-Thus `x = 0` is represented by one variable term on the left and an empty right side. Zero-valued ordinary terms remain forbidden. The task contract must be amended before implementation.
+Thus `x = 0` is represented by one variable term on the left and an empty right side. Zero-valued ordinary terms remain forbidden. This convention is already incorporated in the approved R01 task contract.
 
 ### 2.2 Term identity
 
