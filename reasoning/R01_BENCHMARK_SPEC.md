@@ -226,20 +226,3 @@ R01 can be approved only when the research lead explicitly accepts:
 If the hand-written policy solves every primary and secondary OOD test case, treat that as evidence the task may be too easy to distinguish learned reasoning mechanisms. Do not claim neural reasoning from matching the heuristic. Either retain it as a basic competency test or redesign the next task family.
 
 **No implementation or training is authorized by this proposal.** After review, the task contract must be updated to match the approved decisions, then a separate implementation scope can be written.
-
-
-
-R01 can be approved only when the research lead explicitly accepts:
-1. the zero canonicalization correction;
-2. rational bounds and sampler;
-3. term-count ranges and split sizes;
-4. the 32-action budget and its proof/validation;
-5. 8-permutation evaluation protocol;
-6. five-seed training and compute ceiling;
-7. baseline list and primary metric;
-8. independent oracle/verifier separation;
-9. exact model-visible input schema.
-
-If the hand-written policy solves every primary and secondary test case, treat that as evidence the task may be too easy to distinguish learned reasoning mechanisms. Do not claim neural reasoning from matching the heuristic. Either retain it as a basic competency test or redesign the next task family.
-
-**No implementation or training is authorized by this proposal.** After review, the task contract must be updated to match the approved decisions, then a separate implementation scope can be written.
