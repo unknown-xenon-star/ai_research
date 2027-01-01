@@ -4,13 +4,19 @@ This repository is the research record and instruction index for work implemente
 
 ## Current status — 1 January 2027
 
-The **R01 Minimal Pilot run is complete as an experiment, but acceptance remains open**. A bounded correctness-repair task is now authorized; implementation and validation are pending. The current second-run report is [R01_MINIMAL_PILOT_REPORT.md](https://github.com/alphamax7/ffhq-diffusion-rs/blob/main/R01_MINIMAL_PILOT_REPORT.md); see the [R01 report audit](reasoning/R01_REPORT_AUDIT.md).
+The **R01 Minimal Pilot run is complete as an experiment, but acceptance remains open**. A bounded correctness-repair task is authorized; implementation and validation are pending. The current second-run report is [R01_MINIMAL_PILOT_REPORT.md](https://github.com/alphamax7/ffhq-diffusion-rs/blob/main/R01_MINIMAL_PILOT_REPORT.md); see the [R01 report audit](reasoning/R01_REPORT_AUDIT.md).
 
 The current report records 16 passing integration tests; 500/500 for the reference and handwritten baselines; 0/500 for each learned model/seed; and approximately 0.629 train / 0.619 validation teacher-forced accuracy. These are reported results, not independently rerun here.
 
-The audit found a scale-action precondition mismatch shared by the executor and verifier, opaque-ID-dependent teacher-target tie-breaking, and ID-ordered candidate argument features. It also found that the claimed `r01_results.json` is absent from the Git tree and that training metrics use subsets not labelled in the report. Full environment/verifier conformance is therefore **not yet established**.
+**Authorized R01 follow-up:** [R01 correctness-repair task](reasoning/R01_REPAIR_TASK.md). Sarvam execution is not yet verified; no fixes or new runs are claimed. R01 model-improvement experiments remain gated by correctness acceptance and the 100-state teacher-fit diagnostic. Do not start on-policy training under R01.
 
-**Authorized follow-up:** [R01 correctness-repair task](reasoning/R01_REPAIR_TASK.md). After its acceptance gates and the 100-state teacher-fit diagnostic, use the [R01 model-improvement plan](reasoning/R01_MODEL_IMPROVEMENT_PLAN.md) for controlled loss, cardinality-aware pooling and (only if needed) candidate-conditioned scoring experiments. Sarvam execution is not yet verified; no fixes or new runs are claimed. Do not start on-policy training or another domain.
+## R2 — Mathematical and logical reasoning
+
+A new strategic programme is defined in [R2_MATH_LOGIC_PROGRAMME.md](reasoning/R2_MATH_LOGIC_PROGRAMME.md). Its objective is a substantially more capable mathematical and logical reasoning system, prioritizing multi-step depth, compositional generalization, valid proofs, explicit working memory and recovery from errors.
+
+R2 proposes a hybrid neural architecture with typed mathematical and logical representations, a shared reasoning controller under test, domain-specific adapters, iterative/recurrent refinement, and independent verification. Proposed scale tiers range from 10–30M to 200–500M parameters, subject to measured hardware and controlled scaling experiments. These are design targets, not implemented model sizes.
+
+**R2 status: strategic design only.** No R2 model exists, no parameter count has been measured, and no R2 implementation or training task is authorized yet. R2 design may proceed in parallel with R01 repair; code changes require a separate explicit task.
 
 ## Research direction
 
