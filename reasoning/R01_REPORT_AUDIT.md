@@ -3,7 +3,7 @@
 **Audit date:** 2027-01-01  
 **Reviewed report:** [R01_MINIMAL_PILOT_REPORT.md](https://github.com/alphamax7/ffhq-diffusion-rs/blob/main/R01_MINIMAL_PILOT_REPORT.md)  
 **Report blob:** `00154c42a945ac27f972df9b11fdb696e0d1eaa0`  
-**Status:** Evidence review only. This document does not authorize implementation, retraining, a benchmark change or a new task.
+**Status:** Source-level evidence audit. Implementation authorization is tracked separately in [R01_REPAIR_TASK.md](R01_REPAIR_TASK.md); model-improvement experiments are gated by [R01_MODEL_IMPROVEMENT_PLAN.md](R01_MODEL_IMPROVEMENT_PLAN.md).
 
 ## 1. Current report result
 
@@ -57,16 +57,34 @@ The set encoder's state pooling is order-invariant, but the complete policy also
 4. **Aggregate audit:** the report gives zero-net counts and distinct aggregate counts, but not the full raw and accepted net-`A` histogram values.
 5. **Test evidence:** 16 passes are reported with a command, but no captured stdout or CI run is linked. Treat this as reported, not independently reproduced.
 
-## 7. Root cause and next decision
+## 7. Additional model-source findings (follow-up review)
+
+A follow-up inspection of `src/r01/policy.rs` and `src/r01/features.rs` found further risks. These are source-level observations and testable hypotheses, not established causes of the reported collapse.
+
+### 7.1 Set encoder omits group cardinality
+
+The set encoder computes one mean embedding for each of the four side/kind groups. The group count is used only to divide the sum; it is not passed to the scorer. Repeating an identical term therefore leaves that group's mean unchanged. This loses multiplicity information, despite the split deliberately shifting from one/two terms per bucket in train/validation to three per bucket in test. The ordered representation can show slot presence but is sensitive to term/ID order.
+
+### 7.2 The probability surrogate can weaken the learning signal
+
+The current loss is `1 - q`, where `q` is the total softmax probability assigned to acceptable candidates. For this objective, gradients shrink with `q` as `q` approaches zero. Thus a model that initially assigns almost no probability to the teacher target can receive a very weak correction. This does not prove the loss caused the observed plateau, but a stable multi-positive negative log-likelihood, `logsumexp(all logits) - logsumexp(acceptable logits)`, is a concrete controlled comparison. Its implementation requires numerically stable autograd support and gradient tests.
+
+### 7.3 Candidate ranking may need candidate-conditioned set context
+
+The scorer combines each candidate row with a global pooled state vector. The canonical teacher sometimes selects one pair by ranking it against other same-kind pairs. Test whether the current mean-only context carries enough information for that comparison. If not, add a compact candidate-conditioned set interaction rather than simply increasing hidden width.
+
+The detailed, gated experiment sequence is in [R01_MODEL_IMPROVEMENT_PLAN.md](R01_MODEL_IMPROVEMENT_PLAN.md). It may begin only after the corrective task's acceptance gates and 100-state fit prerequisite.
+
+## 8. Root cause and next decision
 
 The report's state-encoding explanation remains a hypothesis. The evidence does not isolate whether the learned failure is due to hidden-ID-dependent labels, candidate feature order, pooled-count loss, optimization/framework-gradient behavior or insufficient fitting.
 
 The proposed 100-state overfit check is useful only after the target labels and candidate interface are made ID-invariant.
 
-Recommended order, **not an execution task**:
+Recommended order: follow the currently authorized [R01 corrective task](R01_REPAIR_TASK.md), then the conditional [R01 model-improvement plan](R01_MODEL_IMPROVEMENT_PLAN.md). The original experiment's root cause remains undetermined;
 1. Correct scaling legality independently in executor and verifier; add tests for constants on the left and a second variable on the right.
 2. Make teacher-target tie-breaking independent of opaque IDs when semantic effects differ; make pair features symmetric; test complete candidate features and policy actions under ID relabeling and term permutation.
 3. Clarify subset denominators, preserve the result JSON/full aggregate histograms, capture test output, and either implement a distinct handwritten baseline or describe the duplicated policy as one baseline.
 4. Then perform the small teacher-set overfit check before considering off-trajectory evaluation or on-policy training.
 
-**Authorization update (2027-01-01):** At the time this audit was written, it did not authorize implementation. A separate bounded corrective task has since been authorized: [R01_REPAIR_TASK.md](R01_REPAIR_TASK.md). Its implementation and validation evidence are pending. The run remains complete as an experiment; full action-contract and model-input invariance acceptance remain open.
+**Authorization update (2027-01-01):** The bounded corrective task [R01_REPAIR_TASK.md](R01_REPAIR_TASK.md) is authorized and pending implementation/evidence. The separate [model-improvement plan](R01_MODEL_IMPROVEMENT_PLAN.md) is authorized only after correctness acceptance and the 100-state fit prerequisite. The run remains complete as an experiment; full action-contract and model-input invariance acceptance remain open.
