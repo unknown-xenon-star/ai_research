@@ -1,6 +1,6 @@
 # Reasoning Programme Roadmap
 
-**Status (2027-01-01):** R01 Minimal Pilot run complete; acceptance review open and correctness repair pending. R2 strategic design is complete. **Current R2 milestone: R2-00 specification drafted; implementation not yet authorized.**
+**Status (2027-01-01):** R01 Minimal Pilot run complete; acceptance review open and correctness repair pending. R2-00 has a fresh supplied host run reporting 16/16 tests passing and the repaired R2-00A dataset plus R2-00B learned baseline. The committed R2-00 report/results/test-output artifacts are stale and require reconciliation. **Current authorized R2 task: R2-01; its Phase 0 is R2-00 evidence closeout.**
 
 ## R01 — Minimal linear-equation pilot
 
@@ -14,19 +14,24 @@ The audit found scale-action legality mismatches in executor and verifier, opaqu
 
 ## R2 — Mathematical and logical reasoning
 
-**Status: R2-00 SPECIFICATION DRAFTED; IMPLEMENTATION NOT AUTHORIZED.**
-
 - [Strategic programme](R2_MATH_LOGIC_PROGRAMME.md)
 - [R2-00 technical specification](R2_00_SPECIFICATION.md)
+- [Authorized R2-01 implementation task](R2_01_SARVAM_IMPLEMENTATION_TASK.md)
 
-R2-00 defines the initial architecture boundary, exact-rational linear-equation representation, propositional-logic AST, typed actions, deterministic generators, structural/compositional splits, leakage checks, independent verification, baselines, and acceptance gates.
+### R2-00 — infrastructure and smoke benchmark
+
+The implementation branch contains typed exact-rational equation transformations, propositional logic semantics/proof states, deterministic datasets, independent checkers, leakage/invariance tests, deterministic baselines and a small learned 22-parameter math candidate scorer.
+
+The latest supplied host output reports 16/16 R2-00 integration tests passing; balanced entailment labels (150/150 train and 50/50 in validation, structural, depth and adversarial splits); zero reported duplicate IDs, semantic cross-split overlaps/duplicates, structural-holdout overlaps, visible-root leaks and visible-trace leaks; learned math policy at 300/300 train and 100/100 on each of four math holdouts; reference and independent rule-based math policies at 100% on every math split; proof reference/rule-based at 100/100 and random legal at 0/100.
+
+These are bounded smoke-manifest results, not proof of general reasoning. The committed `R2_00_REPORT.md`, `R2_00_TEST_OUTPUT.txt` and `r2_00_results.json` still contain stale pre-R2-00A/R2-00B content. R2-00 formal closeout requires those artifacts to be reconciled with the supplied host run, committed and pushed. The new R2-01 task makes this its mandatory Phase 0.
 
 ### R2 milestones
 
 | Milestone | Goal | Gate |
 |---|---|---|
-| R2-00 | Architecture, representations, datasets, independent verification | Gates A–E in R2_00_SPECIFICATION.md pass |
-| R2-01 | Mathematical foundation | Exact arithmetic and short algebraic traces generalize to held-out templates |
+| R2-00 | Typed math/logic infrastructure, datasets, independent verification and smoke baselines | Gates A–E in R2_00_SPECIFICATION.md; current report/results/test evidence reconciled |
+| R2-01 | Mathematical foundation: exact rational expression-tree evaluation and learned local action selection | Independent semantics/checker; structural, compositional and depth generalization; verified learned rollouts |
 | R2-02 | Logical foundation | Propositional and bounded predicate deductions valid on held-out structures |
 | R2-03 | Shared reasoning core | Reproducible comparison with specialist baselines |
 | R2-04 | Long-horizon memory and recovery | Measured depth scaling and recovery |
@@ -34,18 +39,15 @@ R2-00 defines the initial architecture boundary, exact-rational linear-equation 
 | R2-06 | Generalization benchmark | Sealed structural, compositional and adversarial tests |
 | R2-07 | Capacity scaling | Controlled size/compute comparison |
 
-### R2-00 completion requirements
+### Current authorized task: R2-01
 
-1. Freeze versioned math and logic state/action contracts.
-2. Implement exact-rational linear equations and propositional formulae.
-3. Implement independent transition/proof/answer checkers.
-4. Build deterministic generators and structural/compositional splits.
-5. Audit semantic/structural overlap and model-visible information leakage.
-6. Test invariance under renaming, reordering and opaque-ID reassignment.
-7. Run reference, independent rule-based, random-legal and small learned baselines.
-8. Publish a reproducible report with denominators, hashes, test evidence and resource measurements.
+Sarvam must read and execute [R2_01_SARVAM_IMPLEMENTATION_TASK.md](R2_01_SARVAM_IMPLEMENTATION_TASK.md) in order.
 
-**Do not begin full-scale training.** R2-00 is infrastructure and correctness work, not a model-capability milestone. A research specification is not implementation authorization; Sarvam requires a separate explicit task.
+Phase 0: reconcile the stale R2-00 report, captured test output and machine-readable JSON against the supplied 16-test host run; verify code/commit consistency and evidence provenance; then commit and push the corrected R2-00 closeout artifacts.
+
+Then R2-01 adds a bounded exact-rational expression-tree evaluation environment, legal local reduction actions, independent checking, deterministic structural/compositional/depth splits, meaningful baselines and a small tree-aware learned policy. It does not authorize symbolic variables, polynomial algebra, logic-policy training, joint training, large Transformers or model scaling.
+
+**Do not start R2-02 until R2-01 has a complete evidence report and explicit review.**
 
 ## Future programme principles
 
