@@ -1,6 +1,6 @@
 # Reasoning Programme Roadmap
 
-**Status (2027-01-01):** R01 Minimal Pilot run complete; acceptance review open and correctness repair pending. R2-00 has a fresh supplied host run reporting 16/16 tests passing and the repaired R2-00A dataset plus R2-00B learned baseline. The committed R2-00 report/results/test-output artifacts are stale and require reconciliation. **Current authorized R2 task: R2-01; its Phase 0 is R2-00 evidence closeout.**
+**Status (2027-01-01):** R01 Minimal Pilot run complete; acceptance review open and correctness repair pending. R2-00 implementation evidence closeout is complete and reviewed. R2-01 implementation exists, but its action schema is saturated: random-legal, heuristic and learned policies all score 100%. **Current authorized R2 task: R2-01B**, to establish a non-saturated action-selection benchmark before R2-02.
 
 ## R01 — Minimal linear-equation pilot
 
@@ -24,31 +24,29 @@ The implementation branch contains typed exact-rational equation transformations
 
 The latest supplied host output reports 16/16 R2-00 integration tests passing; balanced entailment labels (150/150 train and 50/50 in validation, structural, depth and adversarial splits); zero reported duplicate IDs, semantic cross-split overlaps/duplicates, structural-holdout overlaps, visible-root leaks and visible-trace leaks; learned math policy at 300/300 train and 100/100 on each of four math holdouts; reference and independent rule-based math policies at 100% on every math split; proof reference/rule-based at 100/100 and random legal at 0/100.
 
-These are bounded smoke-manifest results, not proof of general reasoning. The committed `R2_00_REPORT.md`, `R2_00_TEST_OUTPUT.txt` and `r2_00_results.json` still contain stale pre-R2-00A/R2-00B content. R2-00 formal closeout requires those artifacts to be reconciled with the supplied host run, committed and pushed. The new R2-01 task makes this its mandatory Phase 0.
+These are bounded smoke-manifest results, not proof of general reasoning. The R2-00 implementation report, full 16-test output, regenerated JSON and implementation plan are committed; the uploaded JSON was checked byte-for-byte against the committed JSON. R2-00 implementation evidence closeout is complete at commit `59dffc0`. See [R2_00_RESULTS_REVIEW_2027-01-01.md](R2_00_RESULTS_REVIEW_2027-01-01.md).
 
 ### R2 milestones
 
 | Milestone | Goal | Gate |
 |---|---|---|
 | R2-00 | Typed math/logic infrastructure, datasets, independent verification and smoke baselines | Gates A–E in R2_00_SPECIFICATION.md; current report/results/test evidence reconciled |
-| R2-01 | Mathematical foundation: exact rational expression-tree evaluation and learned local action selection | Independent semantics/checker; structural, compositional and depth generalization; verified learned rollouts |
-| R2-02 | Logical foundation | Propositional and bounded predicate deductions valid on held-out structures |
+| R2-01 | Exact rational expression-tree foundation and first learned scorer (implemented; saturated evaluation) | Semantics/checker/dataset evidence present; learned action-selection claim not accepted |
+| R2-01B | Corrective non-saturated expression action-selection benchmark | Valid non-progressing actions, finite-budget discrimination, set-valued target learning; learned beats random on sealed tests |
+| R2-02 | Logical foundation | Propositional and bounded predicate deductions valid on held-out structures; blocked until R2-01B review |
 | R2-03 | Shared reasoning core | Reproducible comparison with specialist baselines |
 | R2-04 | Long-horizon memory and recovery | Measured depth scaling and recovery |
 | R2-05 | Joint math/logic training | Measure positive and negative transfer |
 | R2-06 | Generalization benchmark | Sealed structural, compositional and adversarial tests |
 | R2-07 | Capacity scaling | Controlled size/compute comparison |
 
-### Current authorized task: R2-01
+### Current authorized task: R2-01B
 
-Sarvam must read and execute [R2_01_SARVAM_IMPLEMENTATION_TASK.md](R2_01_SARVAM_IMPLEMENTATION_TASK.md) in order.
+R2-00 closeout is complete at implementation commit `59dffc0` and has been reviewed. R2-01 implementation is also present, with report, plan, tests and JSON. Its key finding is that every legal action is a valid reduction, so random-legal, heuristic and learned policies all achieve 100% completion. This makes the rollout score non-discriminative; R2-01 is not accepted as evidence of learned action selection.
 
-Phase 0: reconcile the stale R2-00 report, captured test output and machine-readable JSON against the supplied 16-test host run; verify code/commit consistency and evidence provenance; then commit and push the corrected R2-00 closeout artifacts.
+Sarvam must read and execute [R2_01B_SARVAM_IMPLEMENTATION_TASK.md](R2_01B_SARVAM_IMPLEMENTATION_TASK.md). Preserve the exact evaluator and historical R2-01 artifacts. Add a bounded valid-but-non-progressing action, define a finite-budget objective and set-valued progress targets, then demonstrate that random legal play is materially worse and the learned policy beats it across seeds on sealed evaluation data. If the environment remains saturated, stop and report failure rather than inflating results.
 
-Then R2-01 adds a bounded exact-rational expression-tree evaluation environment, legal local reduction actions, independent checking, deterministic structural/compositional/depth splits, meaningful baselines and a small tree-aware learned policy. It does not authorize symbolic variables, polynomial algebra, logic-policy training, joint training, large Transformers or model scaling.
-
-**Do not start R2-02 until R2-01 has a complete evidence report and explicit review.**
-
+**Do not start R2-02 until R2-01B passes its correctness and discriminability gates and receives research review.**
 ## Future programme principles
 
 - Keep R01 repair and R2 work separate.
