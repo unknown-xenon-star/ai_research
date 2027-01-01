@@ -28,7 +28,7 @@ R01 remains a narrow algebraic sequential-control/interface benchmark, not the p
 
 ## Immediate next step
 
-Implement the [R01 Minimal Pilot task](R01_MINIMAL_PILOT_TASK.md) using the [pilot specification](R01_MINIMAL_PILOT.md): a small equation-transformation benchmark with 5,000 train, 500 validation and 500 test equations, an independent verifier, a handwritten baseline and two small learned policies. This pilot is the experiment to test first. The previous full R01/R02 specifications are parked and must not be mixed into this run. No second domain or broad framework expansion.
+Implement the [R01 Minimal Pilot task](R01_MINIMAL_PILOT_TASK.md) using the [pilot specification](R01_MINIMAL_PILOT.md). The focused [pilot research review](R01_PILOT_RESEARCH_REVIEW.md) records the literature basis, limitations and interpretation rules: a small equation-transformation benchmark with 5,000 train, 500 validation and 500 test equations, an independent verifier, a handwritten baseline and two small learned policies. This pilot is the experiment to test first. The previous full R01/R02 specifications are parked and must not be mixed into this run. No second domain or broad framework expansion.
 
 ## Workstream ownership
 
