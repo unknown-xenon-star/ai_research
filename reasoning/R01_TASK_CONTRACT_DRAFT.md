@@ -34,14 +34,15 @@ The state is:
 - left term multiset;
 - right term multiset;
 - current step count;
-- optional provenance of prior actions, available only if the selected model variant uses trace history.
+- optional provenance of prior actions, available only in a separately identified history-enabled model variant.
 
 The goal is a canonical isolated equation equivalent to `x = p/q`:
-- exactly one variable term with coefficient +1 on one side;
-- exactly one constant term on the other side;
-- no other terms.
+- exactly one variable term with coefficient +1 on the left;
+- no other variable terms;
+- either exactly one nonzero constant term on the right, or no constant terms (the empty right side denotes zero);
+- no constant terms on the left.
 
-The canonical orientation is variable on the left and constant on the right. A state satisfying the goal is terminal. The model must emit `Stop`; stopping earlier is incorrect.
+Thus `x = 0` is represented by one variable term with coefficient +1 on the left and an empty right side. Zero-valued ordinary terms are never stored. The canonical orientation is variable on the left and constant on the right. A state satisfying the goal is terminal; the model must emit `Stop`. Stopping earlier is incorrect.
 
 ## 4. Atomic action vocabulary
 
@@ -88,7 +89,7 @@ No general solver, search oracle or automatic simplifier is exposed as a model a
 
 Generate equations by independently sampling:
 1. term counts for variable and constant terms on each side;
-2. nonzero exact rational coefficients for every term, from frozen distributions;
+2. nonzero exact rational coefficients for every term from the split-specific frozen distributions;
 3. signs and magnitudes under the split's declared configuration.
 
 Then calculate, using the independent oracle, the net variable coefficient and constant difference:
@@ -97,19 +98,19 @@ Then calculate, using the independent oracle, the net variable coefficient and c
 
 `B = sum(right constants) - sum(left constants)`
 
-If `A != 0`, the unique root is `x = B/A`. Reject if `A = 0`, the root exceeds configured bounds, any coefficient/denominator limit is violated, or the equation is a canonical duplicate. Record rejection rates. Do not silently repair rejected samples.
+If `A != 0`, the unique root is `x = B/A`. Reject if `A = 0`, the root exceeds configured bounds, any coefficient/denominator limit is violated, or a duplicate decomposition identity is generated. Do not silently repair rejected samples. Do not reject `B = 0`; it produces the valid root zero.
 
-Randomize opaque term IDs and term order after sampling. The root and aggregate values are label/oracle data only; they must not appear in the model-visible input.
+Randomize opaque term IDs and term order after sampling. The root and aggregate values are oracle labels only; they must not appear in the model-visible input.
 
-Independent oracle:
-- independently sum variable coefficients on each side;
-- independently sum constants;
-- solve the exact equation;
-- verify the root by direct substitution into both original sides.
-
-The oracle must not call the transition executor. Keep its implementation path separate from the trace verifier as far as practical.
+The independent oracle:
+- independently sums variable coefficients on each side;
+- independently sums constants;
+- solves the exact equation;
+- verifies the root by direct substitution into both original sides.
 
 The oracle must not call the transition executor. The trace verifier must replay each action using a separate implementation or independently coded rules, then check equation equivalence and terminal root. Include hand-calculated cases and intentionally corrupted transitions.
+
+The decomposition identity used for split isolation is the tuple of four exact reduced aggregates: left-variable, right-variable, left-constant and right-constant sums. The separately reported semantic-decomposition transfer slice may share this identity across training and test by design; it is not an equation-level OOD slice.
 
 ## 6. Trace generation and ambiguity
 
@@ -127,19 +128,16 @@ Trace steps include pre-state digest, typed action, post-state digest and verifi
 
 ## 7. Proposed split axes
 
-Keep each axis as a separate test slice; do not collapse all OOD claims into one score.
+The concrete split sizes, coefficient distributions, rational bounds, count ranges, permutation protocol, action budget and compute ceiling are specified in [R01_BENCHMARK_SPEC.md](R01_BENCHMARK_SPEC.md). The key separation rules are:
 
-| Split | Train | Validation | Test |
-|---|---|---|---|
-| Term-count composition | up to 2 variable and 2 constant terms per side | up to 3 of each | up to 4–5 of each |
-| Coefficient magnitude | bounded small integers | intermediate range | larger unseen range |
-| Sign structure | common mixed-sign patterns | less frequent patterns | held-out sign arrangements |
-| Rational solutions | integer-heavy, bounded denominators | mixed integer/rational | denominator ranges held out |
-| Serialization | randomized IDs and term order in all splits | same | same; test additional permutations |
+- **Primary compositional OOD:** train and validation have 1–2 variable and 1–2 constant terms per side; primary test has 3–5 of each per side.
+- **Magnitude extrapolation:** primary data uses numerator magnitudes 1–5; the separate magnitude slice uses 6–9.
+- **Denominator extrapolation:** primary data uses reduced denominators 1–3; the separate denominator slice uses 4–7.
+- **Sign structure:** hold out predeclared joint sign signatures across left-variable, right-variable, left-constant and right-constant buckets.
+- **Serialization:** randomize IDs and term order in every split; evaluate each frozen test equation under eight presentation variants.
+- **Semantic decomposition:** separately pair a training decomposition with a different decomposition having the same four aggregate values. This is representation transfer, not equation-level OOD.
 
-Freeze exact ranges and generation counts before producing the primary test. Use disjoint seeds and content-digest manifests. Define a decomposition identity as the tuple of four exact reduced aggregates: left-variable, right-variable, left-constant and right-constant sums. Deduplicate this identity across the primary, validation and numerical/sign OOD splits. Do not treat different serializations of the same decomposition as independent examples. A separate semantic-decomposition transfer slice may deliberately pair one training decomposition with a different test decomposition having the same four aggregate values; report this separately because it shares decomposition identity by design.
-
-The term-count split is the primary compositional OOD test. Magnitude and denominator splits are separate numerical extrapolation tests. Evaluate each frozen test equation under multiple term permutations and opaque-ID assignments; equivalent permutations must not be counted as independent equations. Include semantic-decomposition transfer cases as a separately reported slice, not as independent equation-level OOD evidence.
+Deduplicate the primary, validation, magnitude, denominator and sign-pattern splits by the four-aggregate decomposition identity. Do not count multiple serializations as independent equations. Freeze seeds, manifests and content digests before training.
 
 ## 8. Baselines and shortcut checks
 
