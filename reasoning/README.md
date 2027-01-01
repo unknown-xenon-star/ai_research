@@ -1,6 +1,6 @@
 # Reasoning Research Programme
 
-**Status (2027-01-01):** R01 Minimal Pilot execution is complete; acceptance remains open. R2-00, R2-01B and R2-01C are completed bounded experiments. **Current authorized R2 task: R2-02**, multi-step goal-directed planning.
+**Status (2027-01-01):** R01 Minimal Pilot execution is complete; acceptance remains open. R2-00, R2-01B and R2-01C are completed bounded experiments. **Authorized R2 batch: R2-02 through R2-10.** Execute sequentially, starting with R2-02; later tasks are prewritten so implementation does not need to wait for a new specification.
 **Implementation substrate:** [alphamax7/ffhq-diffusion-rs](https://github.com/alphamax7/ffhq-diffusion-rs) (repository name only; it does not imply an FFHQ dataset).
 
 ## R2 — Mathematical and logical reasoning
@@ -56,4 +56,4 @@ The amended run reports 16 integration tests passed; reference and handwritten p
 - Treat model scale as an experimental variable, not evidence of intelligence.
 - Every implementation phase requires a current, explicit task. Archived or superseded tasks are not executable.
 
-R2-02 is the current authorized implementation task: [Multi-Step Goal-Directed Planning](R2_02_TASK.md). It tests whether the learned policy can complete dependent action sequences to reach goals without oracle assistance at inference. See [ROADMAP.md](ROADMAP.md) for milestones and [ARCHIVE.md](ARCHIVE.md) for superseded designs.
+R2-02 through R2-10 are prewritten and authorized as a sequential batch. Start with [R2-02](R2_02_TASK.md), then follow the numbered task links above in order. Each task specifies its own branch, objective, independent checker/oracle, holdouts, baselines, evidence and stop condition. Do not skip ahead or run the dependent branches in parallel. See [ROADMAP.md](ROADMAP.md) for milestones and [ARCHIVE.md](ARCHIVE.md) for superseded designs.
