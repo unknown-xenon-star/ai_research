@@ -1,6 +1,6 @@
 # Reasoning Programme Roadmap
 
-**Status (2027-01-01):** R01 Minimal Pilot run complete; acceptance review open and correctness repair authorized. R2 mathematical/logical reasoning programme defined as strategic research design only. GPU/framework infrastructure proceeds independently.
+**Status (2027-01-01):** R01 Minimal Pilot run complete; acceptance review open and correctness repair pending. R2 strategic design is complete. **Current R2 milestone: R2-00 specification drafted; implementation not yet authorized.**
 
 ## R01 — Minimal linear-equation pilot
 
@@ -14,26 +14,18 @@ The audit found scale-action legality mismatches in executor and verifier, opaqu
 
 ## R2 — Mathematical and logical reasoning
 
-**Status: STRATEGIC DESIGN COMPLETE; IMPLEMENTATION NOT AUTHORIZED.**
+**Status: R2-00 SPECIFICATION DRAFTED; IMPLEMENTATION NOT AUTHORIZED.**
 
-Full specification: [R2_MATH_LOGIC_PROGRAMME.md](R2_MATH_LOGIC_PROGRAMME.md).
+- [Strategic programme](R2_MATH_LOGIC_PROGRAMME.md)
+- [R2-00 technical specification](R2_00_SPECIFICATION.md)
 
-Objective: develop strong mathematical and logical problem-solving capability, emphasizing multi-step reasoning, valid proof traces, compositional generalization, working memory, error detection and recovery.
-
-Proposed architecture:
-- Typed mathematical expression/equation representations and typed logical formula/proof-state representations.
-- A shared neural reasoning controller as a testable hypothesis, not an assumption.
-- Domain-specific math and logic adapters.
-- Transformer-style relational interaction, iterative/recurrent refinement and explicit working memory, each subject to ablation.
-- Independent verifiers and optional budgeted search, with tool use separately measured.
-
-Proposed scale ladder: 10–30M, 50–100M and 200–500M parameters. Actual starting scale must follow measured GPU memory and throughput. No R2 model or measured parameter count exists.
+R2-00 defines the initial architecture boundary, exact-rational linear-equation representation, propositional-logic AST, typed actions, deterministic generators, structural/compositional splits, leakage checks, independent verification, baselines, and acceptance gates.
 
 ### R2 milestones
 
 | Milestone | Goal | Gate |
 |---|---|---|
-| R2-00 | Typed task schemas, generators, splits, independent checkers | State/action contracts and checkers validated |
+| R2-00 | Architecture, representations, datasets, independent verification | Gates A–E in R2_00_SPECIFICATION.md pass |
 | R2-01 | Mathematical foundation | Exact arithmetic and short algebraic traces generalize to held-out templates |
 | R2-02 | Logical foundation | Propositional and bounded predicate deductions valid on held-out structures |
 | R2-03 | Shared reasoning core | Reproducible comparison with specialist baselines |
@@ -42,16 +34,24 @@ Proposed scale ladder: 10–30M, 50–100M and 200–500M parameters. Actual sta
 | R2-06 | Generalization benchmark | Sealed structural, compositional and adversarial tests |
 | R2-07 | Capacity scaling | Controlled size/compute comparison |
 
-### First R2 implementation slice
+### R2-00 completion requirements
 
-When separately authorized, begin with R2-00 plus a narrow vertical slice: typed math and propositional-logic states, independent validators, structural data splits, and a typed-action baseline. Do not begin with the full curriculum or a large model. A research specification is not implementation authorization.
+1. Freeze versioned math and logic state/action contracts.
+2. Implement exact-rational linear equations and propositional formulae.
+3. Implement independent transition/proof/answer checkers.
+4. Build deterministic generators and structural/compositional splits.
+5. Audit semantic/structural overlap and model-visible information leakage.
+6. Test invariance under renaming, reordering and opaque-ID reassignment.
+7. Run reference, independent rule-based, random-legal and small learned baselines.
+8. Publish a reproducible report with denominators, hashes, test evidence and resource measurements.
+
+**Do not begin full-scale training.** R2-00 is infrastructure and correctness work, not a model-capability milestone. A research specification is not implementation authorization; Sarvam requires a separate explicit task.
 
 ## Future programme principles
 
-- Keep R01 repair and R2 design separate.
+- Keep R01 repair and R2 work separate.
 - Do not infer reasoning from parameter count or training accuracy.
 - Score final answers, intermediate validity, proof completeness, depth and recovery separately.
 - Compare domain specialists against shared models and disclose negative transfer.
 - Audit verifier leakage and all external tool use.
-- Sarvam implements only a separate explicit, current, approved task; the user controls major infrastructure and direction decisions.
 - Preserve superseded historical records; do not revive archived R01/R02 drafts.
