@@ -54,7 +54,7 @@ Preconditions:
 Effect:
 - replace the pair with one term whose coefficient is the exact rational sum;
 - if the sum is zero, remove both terms without inserting a zero term;
-- assign the result a deterministic fresh ID under a documented ID policy.
+- assign the result a fresh opaque ID independent of coefficient value, insertion order, generator order or trace position. Randomize IDs across equivalent presentations.
 
 This action combines only one pair. It does not aggregate an entire side in one hidden operation.
 
@@ -68,13 +68,15 @@ Effect:
 
 This is shorthand for adding the additive inverse of the term to both sides. The transition must preserve equation equivalence.
 
-### 4.3 `ScaleBothSides(factor)`
+### 4.3 `ScaleBothSidesByReciprocal(id)`
 
 Preconditions:
-- factor is a nonzero exact rational;
+- the selected ID identifies the only variable term in the equation;
+- that variable term is on the left side;
+- its coefficient is nonzero;
 - scaling all coefficients stays within declared numeric bounds.
 
-Effect: multiply every term coefficient on both sides by the factor. This can normalize the final variable coefficient to +1. Zero scaling is forbidden.
+Effect: multiply every term coefficient on both sides by the exact reciprocal of the selected variable coefficient. The left variable coefficient becomes +1. The executor performs exact arithmetic, but the policy must choose when to normalize and which term to select. No arbitrary rational factor is predicted.
 
 ### 4.4 `Stop`
 
@@ -84,21 +86,28 @@ No general solver, search oracle or automatic simplifier is exposed as a model a
 
 ## 5. Generator and independent oracle
 
-Generate equations by sampling:
-1. a nonzero net variable coefficient;
-2. a rational solution within a configured range;
-3. left/right variable-term coefficients;
-4. left/right constant terms satisfying the equation at the sampled solution;
-5. a partition of coefficients into individual terms, with configurable term counts and signs.
+Generate equations by independently sampling:
+1. term counts for variable and constant terms on each side;
+2. nonzero exact rational coefficients for every term, from frozen distributions;
+3. signs and magnitudes under the split's declared configuration.
 
-Reject instances that violate uniqueness, bounds or the configured difficulty profile. Do not silently repair a rejected sample.
+Then calculate, using the independent oracle, the net variable coefficient and constant difference:
+
+`A = sum(left variable coefficients) - sum(right variable coefficients)`
+
+`B = sum(right constants) - sum(left constants)`
+
+If `A != 0`, the unique root is `x = B/A`. Reject if `A = 0`, the root exceeds configured bounds, any coefficient/denominator limit is violated, or the equation is a canonical duplicate. Record rejection rates. Do not silently repair rejected samples.
+
+Randomize opaque term IDs and term order after sampling. The root and aggregate values are label/oracle data only; they must not appear in the model-visible input.
 
 Independent oracle:
 - independently sum variable coefficients on each side;
-- independently sum constants on each side;
-- solve the resulting exact linear equation;
-- reject zero net variable coefficient;
-- verify the reported root by direct substitution into both original sides.
+- independently sum constants;
+- solve the exact equation;
+- verify the root by direct substitution into both original sides.
+
+The oracle must not call the transition executor. Keep its implementation path separate from the trace verifier as far as practical.
 
 The oracle must not call the transition executor. The trace verifier must replay each action using a separate implementation or independently coded rules, then check equation equivalence and terminal root. Include hand-calculated cases and intentionally corrupted transitions.
 
@@ -130,7 +139,7 @@ Keep each axis as a separate test slice; do not collapse all OOD claims into one
 
 Freeze exact ranges and generation counts before producing the primary test. Use disjoint seeds and content-digest manifests. Deduplicate canonical equations across splits, including side swaps and equivalent term permutations. Do not treat different serializations of the same equation as independent examples.
 
-The term-count split is the primary compositional OOD test. Magnitude and denominator splits are separate numerical extrapolation tests.
+The term-count split is the primary compositional OOD test. Magnitude and denominator splits are separate numerical extrapolation tests. Evaluate each frozen test equation under multiple term permutations and opaque-ID assignments; equivalent permutations must not be counted as independent equations. Include semantic-equivalence cases with different term decompositions.
 
 ## 8. Baselines and shortcut checks
 
@@ -139,7 +148,8 @@ Required:
 2. hand-written balancing policy;
 3. random legal-action policy;
 4. small feed-forward neural action policy;
-5. recurrent policy only as a later comparison.
+5. permutation-aware set/state encoder with a small action policy;
+6. recurrent policy only as a later comparison, using the same state encoder.
 
 Also test:
 - answer-only predictor;
@@ -148,6 +158,8 @@ Also test:
 - executor-only control.
 
 The deterministic solver must not be used at inference to select actions for the neural policy. It can generate teacher traces and verify final solutions. Report its compute separately.
+
+Also compare canonical serialization against randomized permutations. Report the permutation consistency gap. Evaluate both unmasked action prediction (invalid actions are failures) and legality-masked selection (the environment supplies only locally legal actions). A legality mask must not reveal whether an action leads to a solution or shortest path.
 
 ## 9. Metrics
 
@@ -162,13 +174,15 @@ Secondary:
 - premature stop rate;
 - action accuracy against the set of valid teacher actions;
 - performance by term count, coefficient magnitude, sign pattern and denominator;
+- permutation consistency and canonical-versus-permuted performance gap;
+- masked and unmasked performance;
 - per-seed results and paired confidence intervals.
 
 A correct answer reached through invalid transitions does not count as a valid reasoning success.
 
 ## 10. Initial model comparison
 
-Do not begin with a large or complex architecture. First compare a simple feed-forward state-to-action policy with a recurrent policy under controlled parameter/compute budgets. Working memory is excluded initially because this task has explicit, bounded state and may not need a separate memory mechanism.
+Do not begin with a large or complex architecture. First compare an order-sensitive MLP over a fixed serialization with a permutation-aware set encoder over typed terms, under controlled parameter/compute budgets. A recurrent controller can follow as a later comparison if history is shown to matter. Working memory is excluded initially because the full symbolic state is observable at each step.
 
 If a simple policy solves the training distribution and generalizes, recurrence has no presumed advantage. If it fails, classify errors before adding components.
 
@@ -182,6 +196,8 @@ The design is ready for implementation only after:
 - primary and secondary split manifests are specified;
 - baselines and shortcut checks are fixed;
 - the model-visible input boundary is documented;
+- permutation and opaque-ID randomization are specified;
+- masked and unmasked evaluation modes and a fixed action budget are specified;
 - compute/resource limits are agreed.
 
 **No implementation or training is authorized by this draft.** The user must approve the task contract and the implementation scope separately.
