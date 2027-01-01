@@ -1,5 +1,9 @@
 # R01 Benchmark Specification — Concrete Proposal
 
+> **ARCHIVED — SUPERSEDED; DO NOT EXECUTE.** Retained as design history only. The completed [R01 Minimal Pilot specification](R01_MINIMAL_PILOT.md), completed task record, and implementation report are authoritative. Do not use this document to implement or schedule work.
+> Report: https://github.com/alphamax7/ffhq-diffusion-rs/blob/main/R01_MINIMAL_PILOT_REPORT.md
+
+
 **Status:** Approved R01 benchmark specification; R02 implementation must follow these parameters.
 **Depends on:** `R01_TASK_CONTRACT_DRAFT.md` and `R01_DESIGN_REVIEW.md`.
 **Purpose:** Convert the task contract into a measurable, reproducible benchmark proposal. Values below are recommendations, not experimental findings.

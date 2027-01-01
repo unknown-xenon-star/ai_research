@@ -1,5 +1,9 @@
 # R01 Design Review — Risks, Corrections and Required Decisions
 
+> **ARCHIVED — SUPERSEDED; DO NOT EXECUTE.** Retained as design history only. The completed [R01 Minimal Pilot specification](R01_MINIMAL_PILOT.md), completed task record, and implementation report are authoritative. Do not use this document to implement or schedule work.
+> Report: https://github.com/alphamax7/ffhq-diffusion-rs/blob/main/R01_MINIMAL_PILOT_REPORT.md
+
+
 **Status:** Completed design review; see the final contract and benchmark specification for frozen proposed semantics.
 **Implementation status:** Not authorized; explicit research-lead approval remains required.
 **Purpose:** Remove avoidable benchmark shortcuts and clarify what the first experiment can legitimately demonstrate.
