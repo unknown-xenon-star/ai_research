@@ -1,6 +1,6 @@
 # Reasoning Research Programme
 
-**Status:** G0 strategic research and architecture specification COMPLETE. R02 implementation is NOT started and remains gated pending explicit user approval. No neural implementation or training is authorized.
+**Status:** Strategic architecture is retained, but the next experiment is now the bounded [R01 Minimal Pilot](R01_MINIMAL_PILOT.md). The larger R01/R02 design package is parked; do not execute its old task drafts.
 **Purpose:** Develop and test reusable reasoning capabilities across mathematical, logical, algorithmic and planning tasks.
 **Implementation substrate:** alphamax7/ffhq-diffusion-rs (repository name only; it does not imply an FFHQ dataset).
 **Research record:** This directory. Historical MicroMind/K2 work is not the new programme's scope.
@@ -26,13 +26,9 @@ G0 research deliverables are complete:
 
 R01 remains a narrow algebraic sequential-control/interface benchmark, not the programme objective. The original R02 task was not given to Sarvam and has not been implemented. A revised R02 draft is prepared separately; it is not an execution authorization.
 
-## Immediate implementation gate
+## Immediate next step
 
-- [Original R02 task](R02_IMPLEMENTATION_TASK.md) is historical and must not be executed unchanged.
-- [Revised R02 task draft](R02_REVISED_TASK_DRAFT.md) scopes R01 as a bounded interface/verification microbenchmark.
-- Sarvam must wait for explicit approval before implementation.
-- Neural model implementation/training remains out of scope for R02.
-- GPU/framework work proceeds independently and is not a prerequisite for CPU-side contracts or tests.
+Implement only the [R01 Minimal Pilot](R01_MINIMAL_PILOT.md): a small equation-transformation benchmark with 5,000 train, 500 validation and 500 test equations, an independent verifier, a handwritten baseline and two small learned policies. This pilot is the experiment to test first. The previous full R01/R02 specifications are parked and must not be mixed into this run. No second domain or broad framework expansion.
 
 ## Workstream ownership
 
