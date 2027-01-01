@@ -19,7 +19,7 @@ No code, training or dataset modification occurred in R00.
 
 ## R01 — Freeze the first reasoning task contract
 
-**Status:** NEXT; design only.
+**Status:** DESIGN COMPLETE; awaiting explicit research-lead approval. No implementation is active.
 
 Decide one narrow task family that:
 - requires multiple dependent steps;
@@ -37,9 +37,13 @@ Deliverables:
 5. baseline and shortcut tests;
 6. resource envelope and implementation boundary.
 
-**Exit gate:** design review accepts all six deliverables. No implementation begins before acceptance.
+**Design deliverables:** [task contract](R01_TASK_CONTRACT_DRAFT.md), [design review](R01_DESIGN_REVIEW.md), and [benchmark specification](R01_BENCHMARK_SPEC.md).
+
+**Exit gate:** research lead accepts the task representation, exact generator/split specification, action budget, verifier separation, baselines, metrics and compute limits. R02 cannot start before this approval.
 
 ## R02 — Build data and verification foundations
+
+**Status:** BLOCKED until R01 is explicitly approved.
 
 Implement only the approved R01 task contract:
 - deterministic generator;
