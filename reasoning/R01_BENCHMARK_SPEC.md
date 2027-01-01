@@ -30,9 +30,9 @@ IDs are opaque handles. They are regenerated for each presentation and after eve
 
 ### 2.3 Rational arithmetic
 
-Use reduced signed rationals, positive denominator, exact integer arithmetic. Proposed generation bounds:
-- input coefficient numerator: integer in [-9, 9], excluding zero;
-- input coefficient denominator: integer in [1, 5];
+Use reduced signed rationals, positive denominator, exact integer arithmetic. Approved generation bounds:
+- input coefficient numerator: nonzero integer in [-9, 9];
+- input coefficient denominator: integer in [1, 7];
 - reduce fractions before storage;
 - absolute solved root: at most 20;
 - solved-root denominator: at most 12 after reduction;
