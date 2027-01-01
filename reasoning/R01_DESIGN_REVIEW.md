@@ -1,7 +1,7 @@
 # R01 Design Review — Risks, Corrections and Required Decisions
 
-**Status:** Research review of `R01_TASK_CONTRACT_DRAFT.md`.
-**Implementation status:** Not authorized.
+**Status:** Completed design review; see the final contract and benchmark specification for frozen proposed semantics.
+**Implementation status:** Not authorized; explicit research-lead approval remains required.
 **Purpose:** Remove avoidable benchmark shortcuts and clarify what the first experiment can legitimately demonstrate.
 
 ## 1. Overall assessment
@@ -16,7 +16,7 @@ The task is worth retaining only if its evaluation prevents superficial policies
 
 The draft asks the policy to emit an arbitrary rational factor for `ScaleBothSides(factor)`. This adds a separate rational-generation problem and makes the action space unnecessarily awkward.
 
-**Correction:** replace it with `ScaleBothSidesByReciprocal(term_id)`. Preconditions: the selected term is a nonzero variable term and the same-side variable terms have already been combined into one term. The executor multiplies both sides by the exact reciprocal of that coefficient. This preserves exact equivalence and keeps the policy decision discrete: select the term and operation.
+**Correction:** replace it with `ScaleBothSidesByReciprocal(term_id)`. Preconditions: the selected term is the only variable term in the entire equation, is on the left, and has a nonzero coefficient. The executor multiplies both sides by the exact reciprocal of that coefficient. This preserves exact equivalence and keeps the policy decision discrete: select the term and operation.
 
 The model is still responsible for choosing when normalization is appropriate. The executor only performs the requested primitive.
 
@@ -83,7 +83,7 @@ Use the following minimal actions:
 
 The state transition implementation must reject any action whose preconditions are false. The verifier independently checks each transition.
 
-The precise `ScaleBothSidesByReciprocal` precondition and orientation rule must be fixed in the final R01 contract. A valid alternative is to require the variable term to be on the left and scale by its reciprocal, yielding coefficient +1.
+The final R01 contract fixes the `ScaleBothSidesByReciprocal` precondition: exactly one variable term remains in the entire equation, it is on the left, and its coefficient is nonzero. Scaling by its reciprocal yields coefficient +1.
 
 ## 4. Stronger generator specification
 
@@ -144,14 +144,14 @@ It cannot establish:
 
 ## 8. Required decisions before R01 approval
 
-The user/research lead must approve:
-1. equation representation and exact rational bounds;
-2. term-count and coefficient distributions;
-3. primary compositional OOD axis and frozen split sizes;
-4. exact scale-action precondition and canonical orientation;
+The user/research lead must approve the concrete decisions recorded in `R01_BENCHMARK_SPEC.md`, including:
+1. equation representation and zero canonicalization;
+2. exact rational bounds and split-specific coefficient distributions;
+3. term-count ranges, decomposition identity and frozen split sizes;
+4. scale-action precondition and canonical orientation;
 5. multiple-trace / valid-action supervision format;
 6. masked and unmasked evaluation;
-7. fixed maximum action budget;
+7. fixed maximum action budget and reference-trace bound;
 8. minimum number of training seeds and compute budget.
 
 Until these are settled, R01 remains a design draft. No Sarvam implementation request should be issued.
