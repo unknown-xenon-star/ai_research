@@ -1,53 +1,53 @@
 # Reasoning Research Programme
 
-**Status:** Strategic redesign in progress; existing R02 task is PAUSED pending revision. R01 remains an approved narrow benchmark, not the programme objective. No new implementation or training is authorized by the redesign.
-**Purpose:** Develop and test reusable reasoning capabilities across mathematical, logical, algorithmic and structured problem-solving tasks.
-**Implementation substrate:** `alphamax7/ffhq-diffusion-rs` (repository name only; it does not specify a dataset).
-**Research record:** This directory. The historical MicroMind/K2 experiment remains in the repository's existing files and is not the new programme's scope.
+**Status:** G0 strategic research and architecture specification COMPLETE. R02 implementation is NOT started and remains gated pending explicit user approval. No neural implementation or training is authorized.
+**Purpose:** Develop and test reusable reasoning capabilities across mathematical, logical, algorithmic and planning tasks.
+**Implementation substrate:** alphamax7/ffhq-diffusion-rs (repository name only; it does not imply an FFHQ dataset).
+**Research record:** This directory. Historical MicroMind/K2 work is not the new programme's scope.
 
 ## Objective
 
-Build a system that can represent a problem, select and execute useful reasoning operations, maintain intermediate state, detect and correct errors, and transfer learned procedures to problem structures not seen during training.
+Test whether a shared learned controller, operating through domain-specific typed adapters, can represent problems, select and execute useful operations, maintain state, detect/correct errors and transfer procedures to unseen structures and compositions.
 
-Success is not defined as fitting generated examples or producing plausible explanations. It requires independently verified solutions on frozen, structurally held-out tests, with reproducible results and controls that establish what the learned model contributes.
+Success requires independently verified solutions on frozen tests, transparent baselines, reproducibility and accounting for all model/environment/verifier/search work.
 
-## Current position
+## Current research status
 
-The programme is being redesigned around a shared multi-domain reasoning controller. The general architecture document now governs the strategic direction. Do not send the existing R02 implementation task to Sarvam until it is revised to make R01 a bounded interface/verification microbenchmark and align with the multi-domain plan.
-
-
-
-The R00 audit found a substantial reusable host framework and a separate legacy CUDA/PTX stack. The reasoning experiments do not establish a positive or negative architectural result: the K2 confirmatory run had no trained seeds, while F14/F15 answer-only models did not generalize. The F13 corpus has verified traces but only arithmetic and linear-equation generators/oracles.
-
-See:
-- [Audit synthesis](AUDIT_SYNTHESIS.md)
-- [General reasoning architecture and research direction](GENERAL_REASONING_ARCHITECTURE.md)
+G0 research deliverables are complete:
+- [General reasoning architecture](GENERAL_REASONING_ARCHITECTURE.md) — governing direction.
+- [Research review](RESEARCH_REVIEW_GENERAL_REASONING.md) — literature, competing architectures and training approaches.
+- [Shared controller specification](SHARED_CONTROLLER_SPEC.md) — typed task/state/action/trace/feedback/adapter contracts.
+- [Multi-domain curriculum](MULTI_DOMAIN_CURRICULUM.md) — algebra, CSP/SAT, graph planning, algorithms, composition and later language grounding.
+- [Architecture experiment matrix](ARCHITECTURE_EXPERIMENT_MATRIX.md) — hypotheses, ablations, baselines, OOD axes and statistics.
+- [Revised programme plan](REVISED_PROGRAMME_PLAN.md) — phases, ownership and gates.
 - [Architecture proposal](ARCHITECTURE_PROPOSAL.md)
 - [Data and evaluation protocol](DATA_AND_EVALUATION.md)
-- [Roadmap and gates](ROADMAP.md)
-- [R01 task contract](R01_TASK_CONTRACT_DRAFT.md)
-- [R01 design review](R01_DESIGN_REVIEW.md)
-- [R01 benchmark specification](R01_BENCHMARK_SPEC.md)
-- [R02 implementation task](R02_IMPLEMENTATION_TASK.md)
+- [Roadmap](ROADMAP.md)
 
-## Workstream separation
+R01 remains a narrow algebraic sequential-control/interface benchmark, not the programme objective. The original R02 task was not given to Sarvam and has not been implemented. A revised R02 draft is prepared separately; it is not an execution authorization.
+
+## Immediate implementation gate
+
+- [Original R02 task](R02_IMPLEMENTATION_TASK.md) is historical and must not be executed unchanged.
+- [Revised R02 task draft](R02_REVISED_TASK_DRAFT.md) scopes R01 as a bounded interface/verification microbenchmark.
+- Sarvam must wait for explicit approval before implementation.
+- Neural model implementation/training remains out of scope for R02.
+- GPU/framework work proceeds independently and is not a prerequisite for CPU-side contracts or tests.
+
+## Workstream ownership
 
 | Workstream | Owner | Scope |
 |---|---|---|
-| GPU/framework infrastructure | User + implementation agent | Device ownership, dispatch, parity, memory and performance |
-| Reasoning research | ChatGPT research lead | Problem representation, architecture hypotheses, data, supervision, evaluation and review |
-| Implementation | Sarvam | Only after a written, approved implementation task exists |
+| GPU/framework infrastructure | User + implementation agent | device ownership, dispatch, parity, memory, performance |
+| Reasoning research | ChatGPT research lead | architecture, hypotheses, data, training/evaluation, review and research docs |
+| Implementation | Sarvam | only explicit, current, approved task |
 
-GPU progress is useful but is not a prerequisite for research design, dataset generation, CPU reference tests or small-scale experiments. Do not block the reasoning programme on GPU work; do not claim GPU validation until it is actually run.
+## Non-goals
 
-## Non-goals at this stage
+- No fixed parameter target or immediate large model.
+- No assumed winner among feed-forward, recurrence, attention, memory, search or neural-symbolic designs.
+- No dataset inference from repository naming.
+- No migration of historical U-Net, LLM or K2 experiments.
+- No broad reasoning or intelligence claims from R01.
 
-- No immediate large model or fixed parameter target.
-- No assumption that CLN-0, a Transformer, recurrence, latent slots or a neural-symbolic design is the winner.
-- No assumption that any named dataset is present or appropriate based on the repository name.
-- No migration of the legacy U-Net, LLM or K2 experiment as part of the reasoning programme.
-- No neural implementation or training until R02 is independently reviewed and accepted. R02 may generate and freeze the approved R01 datasets and verification artifacts.
-
-## Core principle
-
-**The model must learn reusable problem-solving behaviour; deterministic tools may provide exact execution and verification, but must not silently solve the benchmark on the model's behalf.**
+**Core principle:** deterministic tools may execute selected primitives and independently verify outcomes; they must not silently solve the benchmark on the model's behalf.
