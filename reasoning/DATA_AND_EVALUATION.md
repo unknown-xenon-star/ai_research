@@ -1,6 +1,6 @@
 # Data, Supervision and Evaluation Protocol
 
-**Status:** Proposed research contract. Exact task/domain and numerical thresholds remain to be frozen before implementation.
+**Status:** Proposed programme-wide evaluation principles. Each task family requires its own frozen contract and thresholds. See [GENERAL_REASONING_ARCHITECTURE.md](GENERAL_REASONING_ARCHITECTURE.md) for the multi-domain evaluation plan.
 
 ## 1. Dataset principles
 
@@ -130,3 +130,31 @@ A task family is not ready for architecture comparison until:
 - resource and compute accounting are documented.
 
 A model is not said to generalize because it fits training data or passes random holdout. The claim must name the exact held-out axis and distribution.
+
+
+## 10. Multi-domain evaluation requirements
+
+A programme-level claim requires more than success on one task family. Maintain separate frozen datasets/environments for mathematically, logically, algorithmically and planning-oriented tasks. A domain counts as implemented only when its task semantics, generator/environment, independent verifier, split protocol, tests and baselines exist.
+
+For each controller report:
+- per-domain in-distribution and OOD performance;
+- structural, compositional and depth/horizon generalization;
+- cross-domain zero-shot and few-shot transfer separately;
+- recovery after invalid actions, dead ends or changed constraints;
+- robustness to renaming, permutations and irrelevant distractors;
+- calibration/abstention on under-specified or unsolved tasks;
+- model compute, environment operations, verifier calls, latency and memory.
+
+Compare a shared controller with domain-specific controllers and transparent heuristics. Report negative transfer and per-domain regressions; do not hide them in an aggregate score. Use paired frozen instances and multiple independent training seeds.
+
+## 11. Separation of capability claims
+
+Use precise claims:
+- **task execution:** a system completes a specified task;
+- **multi-step control:** it selects valid dependent operations over a trajectory;
+- **structural generalization:** it succeeds on held-out structures within a domain;
+- **compositional generalization:** it succeeds on unseen combinations of familiar operations;
+- **cross-domain transfer:** a shared mechanism transfers across distinct task families;
+- **open-ended reasoning:** only claim after robust language grounding, uncertainty handling and independent evaluation on genuinely unfamiliar tasks.
+
+Passing R01 supports, at most, a narrow result about equation-balancing control and the supporting infrastructure. It cannot support the later claims.
