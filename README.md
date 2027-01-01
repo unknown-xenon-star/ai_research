@@ -4,21 +4,21 @@ This repository is the research record and instruction index for work implemente
 
 ## Current status — 1 January 2027
 
-The **R01 Minimal Pilot is complete**. Its frozen specification, completed task record and pre-run research review are indexed in [reasoning/](reasoning/README.md). The authoritative implementation/results report is:
+The **R01 Minimal Pilot run is complete, but its report audit found unresolved correctness issues**. The current second-run report is [R01_MINIMAL_PILOT_REPORT.md](https://github.com/alphamax7/ffhq-diffusion-rs/blob/main/R01_MINIMAL_PILOT_REPORT.md); see the [R01 report audit](reasoning/R01_REPORT_AUDIT.md).
 
-- [R01_MINIMAL_PILOT_REPORT.md](https://github.com/alphamax7/ffhq-diffusion-rs/blob/main/R01_MINIMAL_PILOT_REPORT.md)
+The current report records 16 passing integration tests; 500/500 for the reference and handwritten baselines; 0/500 for each learned model/seed; and approximately 0.629 train / 0.619 validation teacher-forced accuracy. These are reported results, not independently rerun here.
 
-Key outcome: the independent verification and integration tests passed (14 tests); the deterministic reference and handwritten policy solved 500/500 test equations; the ordered MLP and set encoder each solved 0/500 across all three seeds. The benchmark is therefore a useful infrastructure check but is too easy for the handwritten policy to discriminate learned reasoning. The learned rollout failure needs diagnosis; it is not evidence that general neural reasoning is impossible.
+The audit found a scale-action precondition mismatch shared by the executor and verifier, opaque-ID-dependent teacher-target tie-breaking, and ID-ordered candidate argument features. It also found that the claimed `r01_results.json` is absent from the Git tree and that training metrics use subsets not labelled in the report. Full environment/verifier conformance is therefore **not yet established**.
 
-**No follow-up implementation task is currently active.** The report recommends one diagnostic: measure teacher-forced action accuracy on states visited by each policy's own rollouts. That diagnostic has not been turned into an execution task.
+**No follow-up implementation task is active or authorized.** Repair action semantics and ID-invariant labels/features, close evidence gaps, and only then run the small teacher-set fit check. Do not start on-policy training, new architectures or another domain yet.
 
 ## Research direction
 
-The long-term research hypothesis is that a shared learned controller, using domain-specific typed adapters, may acquire reusable procedures across mathematical, logical, algorithmic and planning tasks. This remains a hypothesis. The completed R01 pilot does not establish broad reasoning, transfer across domains or general intelligence.
+The long-term hypothesis is that a shared learned controller, using domain-specific typed adapters, may acquire reusable procedures across mathematical, logical, algorithmic and planning tasks. This remains a hypothesis; R01 does not establish broad reasoning or cross-domain transfer.
 
-The architecture and research background are in [reasoning/README.md](reasoning/README.md). The larger pre-pilot R01 benchmark and R02 task drafts are retained only as superseded history; do not execute them.
+The architecture and background are in [reasoning/README.md](reasoning/README.md). Superseded R01/R02 designs remain historical; do not execute them.
 
-**Repository naming:** ffhq-diffusion-rs is the implementation repository's name. It does not imply that the FFHQ image dataset is used. Dataset choices must be based on inspected data, provenance and task relevance.
+**Repository naming:** ffhq-diffusion-rs is the implementation repository's name; it does not imply FFHQ dataset usage.
 
 ## Workstream ownership
 
@@ -28,5 +28,5 @@ The architecture and research background are in [reasoning/README.md](reasoning/
 
 ## Historical records
 
-- [MicroMind/K2 history](findings.md), [procedure](procedure.md), [proof](proof/), [Cycle 001–010 instructions](instructions/), and [Cycle 010 evidence review](cycle-010-evidence-review.md) are historical records. Cycle 010 was the final planned cycle; no confirmatory model training established an architectural advantage. Do not restart it.
-- [Framework refactor history](framework/README.md) preserves F00–F17. That sequence is exhausted; do not create F18 or restart F00.
+- [MicroMind/K2](findings.md), [procedure](procedure.md), [proof](proof/), [Cycle 001–010](instructions/), and [Cycle 010 evidence review](cycle-010-evidence-review.md) remain historical; do not restart them.
+- [Framework refactor history](framework/README.md) preserves F00–F17; do not create F18 or restart F00.

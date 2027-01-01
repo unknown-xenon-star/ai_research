@@ -8,7 +8,7 @@
 
 ## Completion record
 
-The implementation and first run are complete. The implementation report records the implementation commit, dataset audits, verifier tests, baseline results and six learned-policy runs. The integration suite passed 14 tests. The learned policies had zero closed-loop equation successes across train, validation and test. The handwritten baseline solved all 500 test equations.
+The implementation and amended second run are complete as an experiment; full acceptance review remains open. The implementation report records the implementation commit, dataset audits, verifier tests, baseline results and six learned-policy runs. The current second-run report records 16 integration tests passed; see [R01_REPORT_AUDIT.md](R01_REPORT_AUDIT.md) for uncovered contract issues. The learned policies had zero closed-loop successes. The reference and handwritten baselines each solved 500 test equations, but source inspection confirms the handwritten policy aliases the reference next-action function.
 
 This task record is retained for traceability. It is not an instruction to repeat the experiment.
 
