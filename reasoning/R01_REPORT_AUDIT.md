@@ -69,4 +69,4 @@ Recommended order, **not an execution task**:
 3. Clarify subset denominators, preserve the result JSON/full aggregate histograms, capture test output, and either implement a distinct handwritten baseline or describe the duplicated policy as one baseline.
 4. Then perform the small teacher-set overfit check before considering off-trajectory evaluation or on-policy training.
 
-**No new implementation task is authorized by this audit.** The run is complete as an experiment; full action-contract and model-input invariance acceptance remain open.
+**Authorization update (2027-01-01):** At the time this audit was written, it did not authorize implementation. A separate bounded corrective task has since been authorized: [R01_REPAIR_TASK.md](R01_REPAIR_TASK.md). Its implementation and validation evidence are pending. The run remains complete as an experiment; full action-contract and model-input invariance acceptance remain open.
