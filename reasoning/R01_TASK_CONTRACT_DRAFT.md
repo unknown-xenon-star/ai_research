@@ -1,6 +1,6 @@
 # R01 Candidate Task Contract — Linear Equation Balancing
 
-**Status:** R01 design complete; awaiting research-lead approval. Not approved for implementation.
+**Status:** R01 APPROVED for the scoped R02 implementation task. Neural implementation and training are not approved.
 **Scope:** One narrow structured reasoning task. This is not the full programme's target capability.
 
 ## 1. Why this candidate
@@ -198,4 +198,4 @@ The design is ready for implementation only after:
 - masked and unmasked evaluation modes and a fixed action budget are specified;
 - compute/resource limits are agreed.
 
-**No implementation or training is authorized by this draft.** The user must approve the task contract and the implementation scope separately.
+**R01 design approval:** accepted for R02 data, exact arithmetic, verifier, trace and deterministic-baseline foundations only. R02 is governed by [R02_IMPLEMENTATION_TASK.md](R02_IMPLEMENTATION_TASK.md). This does not authorize neural model implementation or training.
