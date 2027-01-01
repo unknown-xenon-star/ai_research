@@ -1,55 +1,57 @@
 # Reasoning Programme Roadmap
 
-**Status (2027-01-01):** G0 research design complete; R01 Minimal Pilot run complete; R01 acceptance review open. A bounded R01 correctness-repair task is authorized and pending implementation/evidence.
-**Evidence:** [R01 implementation report](https://github.com/alphamax7/ffhq-diffusion-rs/blob/main/R01_MINIMAL_PILOT_REPORT.md) and [report audit](R01_REPORT_AUDIT.md).
-**Parallel track:** GPU/framework infrastructure proceeds independently.
-
-## R00 — Prior-work and substrate audit
-
-**Status: COMPLETE.** The audit recorded prior reasoning/data limitations and implementation-substrate questions. It did not establish a result for general reasoning. See [audit synthesis](AUDIT_SYNTHESIS.md).
-
-## G0 — General architecture and research protocol
-
-**Status: COMPLETE as research design.** These artifacts are research designs, not implementation authorization. No architecture winner has been established.
+**Status (2027-01-01):** R01 Minimal Pilot run complete; acceptance review open and correctness repair authorized. R2 mathematical/logical reasoning programme defined as strategic research design only. GPU/framework infrastructure proceeds independently.
 
 ## R01 — Minimal linear-equation pilot
 
 **Run status: COMPLETE. Acceptance review: OPEN.**
 
-The second amended run reports 16 integration tests passed; reference/handwritten policies at 500/500; and all six learned runs at 0/500. Teacher-forced accuracy is about 0.629 train / 0.619 validation. The train teacher metric covers the first 2,000 of 38,321 pairs; train rollout covers the first 500 of 5,000 equations.
+The amended run reports 16 integration tests passed; reference/handwritten policies at 500/500; and all six learned runs at 0/500. Teacher-forced accuracy is about 0.629 train / 0.619 validation. The train teacher metric covers the first 2,000 of 38,321 pairs; train rollout covers the first 500 of 5,000 equations.
 
-The audit found the scale precondition in the executor and verifier does not match the written contract, canonical targets can depend on opaque IDs, candidate-pair features use ID order, and the claimed JSON result artifact is absent from Git. Do not treat full action-contract/verifier acceptance as established. See [R01_REPORT_AUDIT.md](R01_REPORT_AUDIT.md).
+The audit found scale-action legality mismatches in executor and verifier, opaque-ID-dependent canonical targets, ID-ordered candidate-pair features, a non-independent handwritten baseline, unclear metric denominators and an absent committed JSON artifact. See [R01_REPORT_AUDIT.md](R01_REPORT_AUDIT.md).
 
-## R01 corrective task — authorized, pending implementation
+**Authorized corrective task — pending implementation:** follow [R01_REPAIR_TASK.md](R01_REPAIR_TASK.md). Only after correctness and evidence gates pass, run the 100-state teacher-set fit diagnostic and then consider the gated [R01 model-improvement plan](R01_MODEL_IMPROVEMENT_PLAN.md). Do not start another full R01 training run before those gates.
 
-Follow [R01_REPAIR_TASK.md](R01_REPAIR_TASK.md). Correct executor and independent-verifier action legality; remove opaque-ID and term-order dependence from targets, candidate features and complete policy behavior; clarify baseline identity and metric denominators; commit complete machine-readable artifacts and reproducible test evidence. Only after these gates pass, run the 100-state teacher-set fit diagnostic. Sarvam execution is not yet verified. After correctness acceptance and the 100-state fit diagnostic, proceed to the [gated R01 model-improvement plan](R01_MODEL_IMPROVEMENT_PLAN.md): objective and cardinality-aware pooling ablations first; candidate-conditioned scoring only if the evidence warrants it. No on-policy training, benchmark expansion or second domain is authorized.
+## R2 — Mathematical and logical reasoning
 
-## Future programme phases — proposals, not active tasks
+**Status: STRATEGIC DESIGN COMPLETE; IMPLEMENTATION NOT AUTHORIZED.**
 
-### G1 — Establish reliable single-domain control
+Full specification: [R2_MATH_LOGIC_PROGRAMME.md](R2_MATH_LOGIC_PROGRAMME.md).
 
-Only after R01's action contract, independent verifier and policy interface pass targeted conformance tests.
+Objective: develop strong mathematical and logical problem-solving capability, emphasizing multi-step reasoning, valid proof traces, compositional generalization, working memory, error detection and recovery.
 
-### G2 — Add structurally different domains
+Proposed architecture:
+- Typed mathematical expression/equation representations and typed logical formula/proof-state representations.
+- A shared neural reasoning controller as a testable hypothesis, not an assumption.
+- Domain-specific math and logic adapters.
+- Transformer-style relational interaction, iterative/recurrent refinement and explicit working memory, each subject to ablation.
+- Independent verifiers and optional budgeted search, with tool use separately measured.
 
-Candidate order: bounded propositional logic/CSP or SAT; graph planning with explicit preconditions/effects and recovery; algorithm/program-state reasoning. No domain is currently authorized.
+Proposed scale ladder: 10–30M, 50–100M and 200–500M parameters. Actual starting scale must follow measured GPU memory and throughput. No R2 model or measured parameter count exists.
 
-### G3 — Shared versus specialist controllers
+### R2 milestones
 
-With at least two valid domains, compare shared training, specialists, transfer, heuristics and deterministic solver controls. Measure positive and negative transfer per domain.
+| Milestone | Goal | Gate |
+|---|---|---|
+| R2-00 | Typed task schemas, generators, splits, independent checkers | State/action contracts and checkers validated |
+| R2-01 | Mathematical foundation | Exact arithmetic and short algebraic traces generalize to held-out templates |
+| R2-02 | Logical foundation | Propositional and bounded predicate deductions valid on held-out structures |
+| R2-03 | Shared reasoning core | Reproducible comparison with specialist baselines |
+| R2-04 | Long-horizon memory and recovery | Measured depth scaling and recovery |
+| R2-05 | Joint math/logic training | Measure positive and negative transfer |
+| R2-06 | Generalization benchmark | Sealed structural, compositional and adversarial tests |
+| R2-07 | Capacity scaling | Controlled size/compute comparison |
 
-### G4 — Compositional, long-horizon and recovery evaluation
+### First R2 implementation slice
 
-Freeze unseen operator combinations, structures, dependency depths and recovery scenarios. Test renaming, permutation, distractors and changed constraints.
+When separately authorized, begin with R2-00 plus a narrow vertical slice: typed math and propositional-logic states, independent validators, structural data splits, and a typed-action baseline. Do not begin with the full curriculum or a large model. A research specification is not implementation authorization.
 
-### G5 — Conditional capability expansion
+## Future programme principles
 
-Only add memory, search, adaptive compute, world models, language grounding or larger models when failure analysis justifies them.
-
-## Ownership and execution rule
-
-- ChatGPT: research synthesis, architecture, task contracts, experimental design, review and research repository maintenance.
-- Sarvam: implementation only from explicit, current, approved task instructions.
-- User: GPU/framework infrastructure and major direction approval.
-
-A draft is not authorization. A scheduled task may not invent or expand scope. Historical R01/R02 drafts remain archived; see [ARCHIVE.md](ARCHIVE.md).
+- Keep R01 repair and R2 design separate.
+- Do not infer reasoning from parameter count or training accuracy.
+- Score final answers, intermediate validity, proof completeness, depth and recovery separately.
+- Compare domain specialists against shared models and disclose negative transfer.
+- Audit verifier leakage and all external tool use.
+- Sarvam implements only a separate explicit, current, approved task; the user controls major infrastructure and direction decisions.
+- Preserve superseded historical records; do not revive archived R01/R02 drafts.
