@@ -60,7 +60,7 @@ For each side, independently sample:
 
 For the primary train, validation and structural-test distributions, sample numerator uniformly from nonzero integers in [-5,5] and denominator uniformly from [1,3], then reduce. For the magnitude slice, sample absolute numerator from [6,9] and denominator from [1,3]. For the denominator slice, sample numerator from nonzero integers in [-5,5] and denominator from [4,7]. The global input denominator limit is therefore 7. This makes the held-out numerical ranges explicit rather than merely changing random seeds. Report empirical histograms after reduction and rejection; if conditioning causes severe skew, redesign the sampler before freezing the test set.
 
-Use a balanced sign-generation protocol: record coefficient-sign patterns and ensure the primary dataset does not accidentally consist mostly of one sign arrangement. Do not duplicate canonical equations to force balance.
+Use a balanced sign-generation protocol: record coefficient-sign patterns and ensure the primary dataset does not accidentally consist mostly of one sign arrangement. Before generation, reserve a published set of joint sign signatures for the sign-structure test. Exclude those signatures from train, validation, primary structural test, magnitude test and denominator test. Do not duplicate decomposition identities to force balance.
 
 ## 4. Dataset sizes and split policy
 
@@ -99,7 +99,7 @@ Keep each axis separate:
 - **Magnitude:** input numerator magnitudes 6–9, outside the primary train/validation/structural-test support of 1–5.
 - **Denominator:** reduced input denominators 4–7, outside the primary support of 1–3. The global input denominator limit is 7.
 - **Sign structure:** hold out defined joint sign signatures. A signature is the positive/negative count pair in each of four buckets: left-variable, right-variable, left-constant and right-constant. Select and publish held-out signature classes before generation.
-- **Semantic decomposition:** a dedicated representation-transfer slice. For each underlying four-aggregate decomposition identity, put one term decomposition in training and a distinct decomposition in this slice, with the same exact four aggregate values. This intentionally shares decomposition identity across this slice and training, so it is **not** counted as equation-level OOD and is reported separately. Keep all presentations of each decomposition identity within the same group for the primary and other OOD splits.
+- **Semantic decomposition:** a dedicated representation-transfer slice. For each underlying four-aggregate decomposition identity, put one term decomposition in training and a distinct decomposition in this slice, with the same exact four aggregate values. Match the per-side/per-kind term-count profile and keep coefficient magnitudes and denominators within the primary training support, so the comparison isolates decomposition variation as much as possible. This intentionally shares decomposition identity across this slice and training, so it is **not** counted as equation-level OOD and is reported separately. Keep all presentations of each decomposition identity within the same group for the primary and other OOD splits.
 
 Do not call a split OOD unless the held-out property is formally specified and verified from the generated manifest.
 
