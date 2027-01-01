@@ -1,6 +1,6 @@
 # Reasoning Programme Roadmap
 
-**Status:** Proposed. No implementation task is active.
+**Status:** R01 approved; R02 foundation implementation task active.
 **Parallel track:** GPU/framework work is owned separately and may proceed independently.
 
 ## R00 — Repository audit and synthesis
@@ -19,7 +19,7 @@ No code, training or dataset modification occurred in R00.
 
 ## R01 — Freeze the first reasoning task contract
 
-**Status:** DESIGN COMPLETE; awaiting explicit research-lead approval. No implementation is active.
+**Status:** APPROVED for R02 foundation implementation.
 
 Decide one narrow task family that:
 - requires multiple dependent steps;
@@ -39,11 +39,11 @@ Deliverables:
 
 **Design deliverables:** [task contract](R01_TASK_CONTRACT_DRAFT.md), [design review](R01_DESIGN_REVIEW.md), and [benchmark specification](R01_BENCHMARK_SPEC.md).
 
-**Exit gate:** research lead accepts the task representation, exact generator/split specification, action budget, verifier separation, baselines, metrics and compute limits. R02 cannot start before this approval.
+**Exit gate:** met. R01 design and benchmark parameters are approved for the scoped R02 task.
 
 ## R02 — Build data and verification foundations
 
-**Status:** BLOCKED until R01 is explicitly approved.
+**Status:** ACTIVE — see [R02 implementation task](R02_IMPLEMENTATION_TASK.md).
 
 Implement only the approved R01 task contract:
 - deterministic generator;
@@ -52,7 +52,7 @@ Implement only the approved R01 task contract:
 - trace replay and corruption tests;
 - deterministic solver and heuristic baselines.
 
-**Exit gate:** all generated traces verify; corrupted traces are rejected; leakage checks pass; baseline results are reproducible.
+**Exit gate:** all generated traces verify; corrupted traces are rejected; leakage checks pass; baseline results are reproducible. R03 remains blocked until R02 is reviewed and accepted.
 
 ## R03 — Establish learnable neural baselines
 
