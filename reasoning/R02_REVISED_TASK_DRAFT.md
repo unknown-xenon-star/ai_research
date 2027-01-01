@@ -1,5 +1,9 @@
 # R02 Revised Task Draft — R01 Interface and Verification Foundation
 
+> **ARCHIVED — SUPERSEDED; DO NOT EXECUTE.** This document is preserved for provenance only. The oversized R01/R02 design package was replaced by the completed R01 Minimal Pilot. Use the current reasoning index and archive register; do not schedule this document.
+> Current status and report: https://github.com/unknown-xenon-star/ai_research/blob/main/reasoning/README.md and https://github.com/alphamax7/ffhq-diffusion-rs/blob/main/R01_MINIMAL_PILOT_REPORT.md
+
+
 **Status:** DRAFT ONLY — NOT AUTHORIZED. Do not execute until the user explicitly approves this exact revision.
 **Implementation owner:** Sarvam, after approval.
 **Research owner:** ChatGPT.
