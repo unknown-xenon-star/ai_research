@@ -80,25 +80,26 @@ The primary test is never used for tuning. Define the **decomposition identity**
 
 ### 4.1 Structural term-count split
 
-Count ranges below are per side and per kind.
+Count ranges are per side and per kind.
 
 | Split | Variable terms per side | Constant terms per side |
 |---|---:|---:|
 | Train | 1–2 | 1–2 |
-| Validation | 1–3 | 1–3 |
+| Validation | 1–2 | 1–2 |
 | Primary test | 3–5 | 3–5 |
 
-This deliberately creates a structural gap. However, the first training range may make the policy too easy. Therefore add a **diagnostic interpolation slice** with 2 variable and 2 constant terms per side, kept separate from the primary OOD score. If the model cannot fit training or interpolation, do not interpret primary OOD failure as evidence about compositional transfer.
+This deliberately creates a structural gap. Add a **diagnostic boundary-count slice** with 3 variable and 3 constant terms per side, kept separate from the primary OOD score and excluded from checkpoint selection. If the model cannot fit training or this diagnostic slice, do not interpret primary OOD failure as evidence about compositional transfer.
 
-The generator should also include controlled count configurations in which one side has fewer terms than the other, rather than only symmetric cases. Report performance by the four count dimensions.
+The generator must include asymmetric count configurations, not only cases with equal counts on both sides. Report performance by all four count dimensions. The primary test remains disjoint from training and validation by decomposition identity.
 
 ### 4.2 Secondary extrapolation splits
 
 Keep each axis separate:
-- **Magnitude:** input numerator magnitudes and/or coefficient aggregates outside the training support, while preserving rational safety bounds.
-- **Denominator:** denominators not present in training, with reduced denominators and root denominator bounded by the declared limit.
-- **Sign structure:** held-out combinations of positive and negative variable/constant terms, not merely unseen random seeds.
-- **Semantic decomposition:** two or more different term multisets that reduce to the same equation, with no canonical duplicate leakage across splits.
+
+- **Magnitude:** input numerator magnitudes 6–9, outside the primary train/validation/structural-test support of 1–5.
+- **Denominator:** reduced input denominators 4–7, outside the primary support of 1–3. The global input denominator limit is 7.
+- **Sign structure:** hold out defined joint sign signatures. A signature is the positive/negative count pair in each of four buckets: left-variable, right-variable, left-constant and right-constant. Select and publish held-out signature classes before generation.
+- **Semantic decomposition:** a dedicated representation-transfer slice. For each underlying four-aggregate decomposition identity, put one term decomposition in training and a distinct decomposition in this slice, with the same exact four aggregate values. This intentionally shares decomposition identity across this slice and training, so it is **not** counted as equation-level OOD and is reported separately. Keep all presentations of each decomposition identity within the same group for the primary and other OOD splits.
 
 Do not call a split OOD unless the held-out property is formally specified and verified from the generated manifest.
 
@@ -115,25 +116,27 @@ During training, randomize serialization and IDs online or pre-generate a fixed 
 
 ## 6. Action budget
 
-With V total variable terms and C total constant terms, a straightforward strategy can:
-1. combine terms within each side and kind;
-2. move the right-side variable aggregate to the left;
-3. move the left-side constant aggregate to the right;
-4. scale both sides by the reciprocal of the resulting variable coefficient;
-5. stop.
+Let V be the total number of variable terms and C the total number of constant terms in the input equation.
 
-For nonzero aggregate groups, this requires at most:
-- (V - 2) variable combines;
-- (C - 2) constant combines;
-- 2 moves;
-- 1 scale;
-- 1 stop.
+A straightforward canonical strategy:
+1. combines all terms of each kind within each side;
+2. moves the right-side variable aggregate to the left, if nonzero;
+3. combines the two variable aggregates, if both exist;
+4. moves the left-side constant aggregate to the right, if nonzero;
+5. combines the two constant aggregates, if both exist;
+6. scales both sides by the reciprocal of the remaining variable coefficient;
+7. emits Stop.
 
-Total: V + C actions.
+Worst-case action count:
+- variable combines: at most V − 1;
+- constant combines: at most C − 1;
+- moves: at most 2;
+- scale: 1;
+- stop: 1.
 
-**Proposed fixed budget:** 32 actions for the primary test, with no test-time search or budget extension. Record actual shortest/reference trace lengths and policy trace lengths. If the final generator permits a state requiring more than 32 actions under the approved primitives, reject it from the primary set or revise the budget before freezing the benchmark.
+Total conservative upper bound: **V + C + 2**. This assumes the environment exposes only the pairwise actions in the task contract and does not perform hidden bulk simplification. Zero aggregate groups can reduce the actual count.
 
-The exact upper bound must be validated against generated edge cases, especially cancellations and empty aggregate sides. The independent reference solver must produce a valid trace within the budget for every accepted sample.
+**Proposed fixed budget:** 32 actions for the primary test, with no test-time search or budget extension. With at most 5 variable and 5 constant terms per side, V ≤ 10 and C ≤ 10, giving a conservative bound of 22 actions. Validate the bound with hand-derived edge cases and the independent reference solver. Record reference trace lengths and policy trace lengths. Reject or revise any generated sample whose valid reference trace exceeds 32 actions before freezing the benchmark.
 
 ## 7. Baselines
 
@@ -207,6 +210,24 @@ Before training:
 Publish the audit output with the frozen manifest.
 
 ## 11. Decision gates
+
+R01 can be approved only when the research lead explicitly accepts:
+1. the zero canonicalization correction;
+2. rational bounds and split-specific sampler;
+3. term-count ranges and split sizes;
+4. the 32-action budget and the V + C + 2 reference-trace bound;
+5. the four-aggregate decomposition identity and semantic-transfer exception;
+6. the 8-permutation evaluation protocol;
+7. five-seed training and compute ceiling;
+8. baseline list and primary metric;
+9. independent oracle/verifier separation;
+10. exact model-visible input schema.
+
+If the hand-written policy solves every primary and secondary OOD test case, treat that as evidence the task may be too easy to distinguish learned reasoning mechanisms. Do not claim neural reasoning from matching the heuristic. Either retain it as a basic competency test or redesign the next task family.
+
+**No implementation or training is authorized by this proposal.** After review, the task contract must be updated to match the approved decisions, then a separate implementation scope can be written.
+
+
 
 R01 can be approved only when the research lead explicitly accepts:
 1. the zero canonicalization correction;
