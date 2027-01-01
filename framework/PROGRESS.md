@@ -1,43 +1,44 @@
 # Framework Refactor Progress
 
-**Programme:** MicroMind reusable Rust neural framework
-**Implementation repository:** `alphamax7/ffhq-diffusion-rs`
-**Instruction repository:** `unknown-xenon-star/ai_research`
-**Status:** Not started
-**Current task:** `F00_REPOSITORY_AUDIT.md`
+**Programme:** MicroMind reusable Rust neural framework  
+**Implementation repository:** `alphamax7/ffhq-diffusion-rs`  
+**Instruction repository:** `unknown-xenon-star/ai_research`  
+**Status:** TASK SEQUENCE EXHAUSTED — F00–F17 verified or explicitly closed under the recorded scope.  
+**Current task:** NONE. F17 was the final task; do not restart F00 or create another F-task.
 
-## Mandatory execution rules
-1. Read `framework/QUALITY_GATE.md` before every task attempt.
-2. Execute only the current task.
-3. A task remains current until every acceptance criterion is VERIFIED with concrete evidence and the independent review passes.
-4. If any criterion is FAIL or NOT RUN, keep the pointer unchanged. Record the defect/missing evidence and retry the same task on the next scheduled invocation.
-5. If blocked, record the exact blocker and required user action; leave the pointer unchanged.
-6. Never mark a task complete based solely on code inspection, an implementation summary, or a commit.
-7. Include implementation commit SHA, push confirmation, exact test commands/results, unrun checks, and changed paths.
-8. Advance the pointer only after the implementation commit is pushed and verified. Then update this progress file.
-9. One task maximum per scheduled run. No work on the next task in the same invocation.
+## Authoritative completion evidence
 
-## Evidence log
-- No framework tasks completed yet.
+The implementation repository's `research/framework/PROGRESS.md` is the detailed task-by-task evidence ledger. Its final state records F00–F11 VERIFIED, F12 CLOSED with the two explicitly blocked-by-design model families, and F13–F17 VERIFIED.
 
-## Ordered task pointer
-1. F00_REPOSITORY_AUDIT.md
-2. F01_ARCHITECTURE_BOUNDARIES.md
-3. F02_TENSOR_CORE.md
-4. F03_AUTOGRAD_ENGINE.md
-5. F04_MODULE_PARAMETER_STATE.md
-6. F05_FUNCTIONAL_OPS.md
-7. F06_LAYERS_AND_MODELS.md
-8. F07_OPTIMIZERS_AND_SCHEDULERS.md
-9. F08_DATA_PIPELINE.md
-10. F09_TRAINING_ENGINE.md
-11. F10_CHECKPOINT_SERIALIZATION.md
-12. F11_KERNEL_BACKEND_REFACTOR.md
-13. F12_MIGRATE_EXISTING_MODELS.md
-14. F13_MATH_REASONING_DATA.md
-15. F14_GENERAL_REASONING_ARCHITECTURE.md
-16. F15_EVALUATION_AND_SCALING.md
-17. F16_PUBLIC_API_AND_EXAMPLES.md
-18. F17_FINAL_INTEGRATION_AUDIT.md
+- Latest implementation repository commit: `8e0d5045cda176b5c3b45a132ac4c995b265c8ff` — `F17 VERIFIED: mark F17 complete, record final audit evidence, remove agent lock`.
+- Final audit: `FRAMEWORK_FINAL_AUDIT.md` at the implementation repository root.
+- Final audit base/revision tested: `aa0df5b4692ed57c3d83178e46caba03a36d2861`.
+- Reported full CPU test suite: 504 passed, 0 failed, 9 ignored.
+- GPU-specific tests/benchmarks were not executed in the final audit environment; they remain explicitly documented as requiring suitable CUDA hardware.
+- The audit does not claim production readiness or successful general reasoning. Held-out reasoning results are poor (0.000–0.036 exact match in the reported F14 experiments).
+- F12 was closed under the user's recorded 2027-01-01 decision: families 1, 3 and 5 migrated; the LLM decoder and U-Net remained on their legacy CUDA implementations. This is a scope decision, not a claim that all five families were migrated.
 
-**Do not advance this pointer until the current task's acceptance criteria are met and verified under QUALITY_GATE.md.**
+## Programme completion condition
+
+F17's acceptance requires reviewer/user evidence before declaring the overall programme formally complete. Therefore:
+
+- **Implementation task sequence:** exhausted; no further numbered task remains.
+- **F17:** VERIFIED.
+- **Formal programme acceptance:** PENDING reviewer/user evidence.
+- **Next work:** do not invent or start F18. Wait for explicit reviewer/user acceptance and a separately agreed research programme.
+
+## Scheduled-agent instructions
+
+If this repository is used by a scheduled agent:
+
+1. Read this file, `framework/README.md`, and `framework/QUALITY_GATE.md`.
+2. Detect `Current task: NONE` and stop implementation work.
+3. Do not restart F00, repeat completed tasks, or create a new task.
+4. Return the completion state and the remaining acceptance condition (reviewer/user evidence).
+5. Do not claim GPU validation or reasoning capability beyond the evidence in `FRAMEWORK_FINAL_AUDIT.md`.
+
+## Historical task sequence
+
+F00 Repository audit; F01 Architecture boundaries; F02 Tensor core; F03 Autograd engine; F04 Module/parameter state; F05 Functional operations; F06 Layers/models; F07 Optimizers/schedulers; F08 Data pipeline; F09 Training engine; F10 Checkpoint serialization; F11 Kernel/backend refactor; F12 Existing-model migration (closed with documented scope exception); F13 Math/reasoning data; F14 General reasoning architecture; F15 Evaluation/scaling; F16 Public API/examples; F17 Final integration audit.
+
+**Pointer:** NONE — sequence exhausted.
