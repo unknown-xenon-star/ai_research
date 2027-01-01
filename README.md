@@ -10,7 +10,7 @@ The current report records 16 passing integration tests; 500/500 for the referen
 
 The audit found a scale-action precondition mismatch shared by the executor and verifier, opaque-ID-dependent teacher-target tie-breaking, and ID-ordered candidate argument features. It also found that the claimed `r01_results.json` is absent from the Git tree and that training metrics use subsets not labelled in the report. Full environment/verifier conformance is therefore **not yet established**.
 
-**Authorized follow-up:** [R01 correctness-repair task](reasoning/R01_REPAIR_TASK.md). It covers the action contract, independent verifier, opaque-ID/term-order invariance, baseline disclosure, metric denominators, reproducibility artifacts, and a gated 100-state teacher-fit diagnostic. Sarvam execution is not yet verified; no fixes or new runs are claimed. Do not start on-policy training, new architectures or another domain.
+**Authorized follow-up:** [R01 correctness-repair task](reasoning/R01_REPAIR_TASK.md). After its acceptance gates and the 100-state teacher-fit diagnostic, use the [R01 model-improvement plan](reasoning/R01_MODEL_IMPROVEMENT_PLAN.md) for controlled loss, cardinality-aware pooling and (only if needed) candidate-conditioned scoring experiments. Sarvam execution is not yet verified; no fixes or new runs are claimed. Do not start on-policy training or another domain.
 
 ## Research direction
 
