@@ -7,9 +7,9 @@
 **Research source of truth:** `reasoning/R01_TASK_CONTRACT_DRAFT.md` and `reasoning/R01_BENCHMARK_SPEC.md` in this repository.
 **Scope:** Historical proposed scope only. Before execution, revise this task so R01 is a bounded microbenchmark validating reusable interfaces within a multi-domain reasoning programme. No neural model or training is authorized.
 
-## 1. Objective
+## 1. Objective (requires revision before execution)
 
-Implement a small, deterministic and auditable foundation for the R01 equation-balancing task. The output must allow another researcher to regenerate the same frozen datasets, independently verify every transition and trace, and reproduce deterministic baseline results.
+The original objective was to implement an equation-balancing foundation. That is too narrow to serve unchanged as the programme's first foundation. A revised task must distinguish reusable typed task/state/action/trace/verifier interfaces from R01-specific equation semantics. The equation benchmark remains a microbenchmark, not the target architecture. Do not start this task until a revised version is committed and explicitly approved.
 
 Do not begin neural policy implementation. Do not wait for GPU infrastructure.
 
@@ -178,4 +178,4 @@ At completion, report each acceptance criterion as PASS/FAIL with evidence. Incl
 
 ## 9. Handoff
 
-R02 does not authorize R03. R03 begins only after ChatGPT reviews the implementation report, audits the evidence and explicitly marks R02 accepted.
+**PAUSE DIRECTIVE:** Do not begin or continue implementation from this document. If work has already started, preserve the current branch and report its exact status; do not expand scope. Await a revised R02 task. This document does not authorize R03, neural training or any multi-domain implementation.
