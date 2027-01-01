@@ -11,13 +11,18 @@ Build a system that can represent a problem, select and execute useful reasoning
 
 Success is not defined as fitting generated examples or producing plausible explanations. It requires independently verified solutions on frozen, structurally held-out tests, with reproducible results and controls that establish what the learned model contributes.
 
-## Current position\n\nThe programme is being redesigned around a shared multi-domain reasoning controller. The general architecture document now governs the strategic direction. Do not send the existing R02 implementation task to Sarvam until it is revised to make R01 a bounded interface/verification microbenchmark and align with the multi-domain plan.\n\n
+## Current position
+
+The programme is being redesigned around a shared multi-domain reasoning controller. The general architecture document now governs the strategic direction. Do not send the existing R02 implementation task to Sarvam until it is revised to make R01 a bounded interface/verification microbenchmark and align with the multi-domain plan.
+
+
 
 The R00 audit found a substantial reusable host framework and a separate legacy CUDA/PTX stack. The reasoning experiments do not establish a positive or negative architectural result: the K2 confirmatory run had no trained seeds, while F14/F15 answer-only models did not generalize. The F13 corpus has verified traces but only arithmetic and linear-equation generators/oracles.
 
 See:
 - [Audit synthesis](AUDIT_SYNTHESIS.md)
-- [General reasoning architecture and research direction](GENERAL_REASONING_ARCHITECTURE.md)\n- [Architecture proposal](ARCHITECTURE_PROPOSAL.md)
+- [General reasoning architecture and research direction](GENERAL_REASONING_ARCHITECTURE.md)
+- [Architecture proposal](ARCHITECTURE_PROPOSAL.md)
 - [Data and evaluation protocol](DATA_AND_EVALUATION.md)
 - [Roadmap and gates](ROADMAP.md)
 - [R01 task contract](R01_TASK_CONTRACT_DRAFT.md)
