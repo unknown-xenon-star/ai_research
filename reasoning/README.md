@@ -11,6 +11,14 @@
 - [Programme roadmap](ROADMAP.md)
 - [R2-01C experiment record](R2_01C_RESULTS_RECORD.md)
 - [R2-02 Sarvam implementation task](R2_02_TASK.md)
+- [R2-03 task](R2_03_TASK.md)
+- [R2-04 task](R2_04_TASK.md)
+- [R2-05 task](R2_05_TASK.md)
+- [R2-06 task](R2_06_TASK.md)
+- [R2-07 task](R2_07_TASK.md)
+- [R2-08 task](R2_08_TASK.md)
+- [R2-09 task](R2_09_TASK.md)
+- [R2-10 task](R2_10_TASK.md)
 
 R2 aims for strong, measurable mathematical and logical problem-solving: multi-step derivations, valid proof traces, compositional generalization, working memory, error detection and recovery.
 
