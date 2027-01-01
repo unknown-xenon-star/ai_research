@@ -1,25 +1,28 @@
 # Reasoning Research Programme
 
-**Status (2027-01-01):** R01 Minimal Pilot execution is complete; acceptance remains open. R2 is in milestone R2-00 specification/design; implementation has not been authorized.
+**Status (2027-01-01):** R01 Minimal Pilot execution is complete; acceptance remains open. R2-00 has a fresh supplied host run with 16/16 tests passing and the R2-00A/R2-00B results generated. The implementation report and committed evidence artifacts still require reconciliation with that run. **Current authorized R2 task: R2-01**, whose first phase is to close out the R2-00 evidence before adding new work.
 **Implementation substrate:** [alphamax7/ffhq-diffusion-rs](https://github.com/alphamax7/ffhq-diffusion-rs) (repository name only; it does not imply an FFHQ dataset).
 
 ## R2 — Mathematical and logical reasoning
 
 - [Strategic programme](R2_MATH_LOGIC_PROGRAMME.md)
 - [R2-00 technical specification](R2_00_SPECIFICATION.md)
+- [R2-01 Sarvam implementation task](R2_01_SARVAM_IMPLEMENTATION_TASK.md)
 - [Programme roadmap](ROADMAP.md)
 
 R2 aims for strong, measurable mathematical and logical problem-solving: multi-step derivations, valid proof traces, compositional generalization, working memory, error detection and recovery.
 
-R2-00 specifies the first narrow vertical slice:
-- Exact-rational linear equations with typed mathematical state/action representations.
-- Propositional logic formulae and proof-state representations.
-- Deterministic generators with structural/compositional splits.
-- Independent validators that do not call reference solvers or teacher policies.
-- Leakage and invariance tests.
-- Reference, rule-based, random-legal and small learned baselines.
+### R2-00 — infrastructure and first benchmark
 
-**R2-00 is a specification milestone, not implementation authorization.** No R2 model exists and no R2 capability result is claimed. A separate explicit implementation task is required before code or training work.
+The R2-00 implementation provides exact-rational one-variable linear equation transformations; propositional logic formulae, truth-table entailment and a bounded proof calculus; deterministic datasets and leakage audits; independent checkers and invariance tests; reference, independent rule-based, random-legal and a small 22-parameter learned typed-action baseline.
+
+The latest supplied host run reports **16/16 tests passing**, balanced entailment labels across train/validation/holdouts, zero reported leakage/overlap counts, and 100% learned-policy completion on the five small math smoke splits. These are results on the current bounded manifest, not evidence of general mathematical reasoning. The committed `R2_00_REPORT.md`, `R2_00_TEST_OUTPUT.txt` and `r2_00_results.json` were found to contain stale pre-R2-00A/R2-00B values and must be reconciled before R2-00 is formally closed.
+
+### R2-01 — authorized mathematical foundation task
+
+[R2_01_SARVAM_IMPLEMENTATION_TASK.md](R2_01_SARVAM_IMPLEMENTATION_TASK.md) is the current implementation instruction. Phase 0 requires the R2-00 evidence reconciliation and commit. The new bounded task then adds exact rational expression-tree evaluation with typed local reductions, an independent checker, structural/compositional/depth holdouts, and a small tree-aware learned candidate scorer.
+
+R2-01 is not a general mathematics model. It does not authorize logic-policy training, joint math/logic training, large-scale training or model scaling. No broader capability claim is authorized.
 
 ## R01 — Minimal linear-equation pilot
 
@@ -41,6 +44,6 @@ The amended run reports 16 integration tests passed; reference and handwritten p
 - Measure trace validity, depth, structural generalization and recovery—not only final-answer accuracy.
 - Compare shared and specialist models; measure negative transfer.
 - Treat model scale as an experimental variable, not evidence of intelligence.
-- No draft authorizes implementation. Sarvam requires a separate explicit, current task.
+- Every implementation phase requires a current, explicit task. Archived or superseded tasks are not executable.
 
 See [ROADMAP.md](ROADMAP.md) for milestones and [ARCHIVE.md](ARCHIVE.md) for superseded designs.
