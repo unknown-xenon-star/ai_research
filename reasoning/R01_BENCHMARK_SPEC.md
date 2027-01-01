@@ -58,7 +58,7 @@ For each side, independently sample:
 - variable-term count from the split's allowed range;
 - constant-term count from the split's allowed range.
 
-For each term, sample numerator uniformly from nonzero integers in [-9,9], denominator uniformly from [1,5], then reduce. This simple distribution is a starting point, not a claim of optimal coverage. Report empirical histograms after rejection; if conditioning causes severe skew, redesign the sampler before freezing the test set.
+For the primary train, validation and structural-test distributions, sample numerator uniformly from nonzero integers in [-5,5] and denominator uniformly from [1,3], then reduce. For the magnitude slice, sample absolute numerator from [6,9] and denominator from [1,3]. For the denominator slice, sample numerator from nonzero integers in [-5,5] and denominator from [4,7]. The global input denominator limit is therefore 7. This makes the held-out numerical ranges explicit rather than merely changing random seeds. Report empirical histograms after reduction and rejection; if conditioning causes severe skew, redesign the sampler before freezing the test set.
 
 Use a balanced sign-generation protocol: record coefficient-sign patterns and ensure the primary dataset does not accidentally consist mostly of one sign arrangement. Do not duplicate canonical equations to force balance.
 
@@ -76,7 +76,7 @@ Proposed unique canonical equation counts:
 | Secondary test: sign structure | 2,000 | Held-out sign-pattern evaluation |
 | Secondary test: semantic decomposition | 2,000 | Equivalent equations with different term decompositions |
 
-The primary test is never used for tuning. Keep all splits disjoint by canonical equation identity, not merely by serialized input. Publish generator seeds, split manifests and content digests.
+The primary test is never used for tuning. Define the **decomposition identity** as the tuple of four exact reduced aggregates `(sum L-variable, sum R-variable, sum L-constant, sum R-constant)`. Keep the primary, validation, magnitude, denominator and sign-pattern slices disjoint by this identity, not merely by serialized input. This identity preserves side placement and term-kind aggregates; it is stricter than matching only the final root. Publish generator seeds, split manifests and content digests.
 
 ### 4.1 Structural term-count split
 
@@ -195,7 +195,7 @@ A correct final answer reached after an invalid transition is not a valid-trace 
 ## 10. Leakage and integrity audit
 
 Before training:
-- verify split disjointness by canonical mathematical equation;
+- verify split disjointness by the declared four-aggregate decomposition identity (except the explicitly separate semantic-decomposition transfer slice);
 - verify no root, A, B, oracle aggregate or teacher future action is present in model input;
 - verify term IDs are independent of semantic values and trace position;
 - verify every stored teacher trace with the independent verifier;
