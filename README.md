@@ -16,7 +16,7 @@ A new strategic programme is defined in [R2_MATH_LOGIC_PROGRAMME.md](reasoning/R
 
 R2 proposes a hybrid neural architecture with typed mathematical and logical representations, a shared reasoning controller under test, domain-specific adapters, iterative/recurrent refinement, and independent verification. Proposed scale tiers range from 10–30M to 200–500M parameters, subject to measured hardware and controlled scaling experiments. These are design targets, not implemented model sizes.
 
-**R2 status: strategic design only.** No R2 model exists, no parameter count has been measured, and no R2 implementation or training task is authorized yet. R2 design may proceed in parallel with R01 repair; code changes require a separate explicit task.
+**R2 status: active experimental programme.** R2-00, R2-01B and R2-01C are completed bounded experiments. R2-01B exposed action-selection shortcuts; R2-01C introduced state-dependent costs and budgets and reported strong learned-policy results against a bias-only baseline on its held-out splits. These results support a bounded structural decision-making claim, not broad reasoning. The current authorized task is [R2-02 — Multi-Step Goal-Directed Planning](reasoning/R2_02_TASK.md), which tests multi-step planning with exact symbolic transitions and an independent BFS oracle. Sarvam is to implement it in `alphamax7/ffhq-diffusion-rs` on branch `r2-02`. No R2-02 implementation or results are claimed yet.
 
 ## Research direction
 
