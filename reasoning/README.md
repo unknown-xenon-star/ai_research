@@ -1,23 +1,25 @@
 # Reasoning Research Programme
 
-**Status (2027-01-01):** R01 Minimal Pilot execution is complete; acceptance remains open. Its bounded correctness-repair task is authorized and pending evidence. R2 is now defined as a strategic mathematical and logical reasoning programme; it is not yet an implementation task.
+**Status (2027-01-01):** R01 Minimal Pilot execution is complete; acceptance remains open. R2 is in milestone R2-00 specification/design; implementation has not been authorized.
 **Implementation substrate:** [alphamax7/ffhq-diffusion-rs](https://github.com/alphamax7/ffhq-diffusion-rs) (repository name only; it does not imply an FFHQ dataset).
 
 ## R2 — Mathematical and logical reasoning
 
-See the full [R2 programme specification](R2_MATH_LOGIC_PROGRAMME.md).
+- [Strategic programme](R2_MATH_LOGIC_PROGRAMME.md)
+- [R2-00 technical specification](R2_00_SPECIFICATION.md)
+- [Programme roadmap](ROADMAP.md)
 
-R2's goal is to develop strong, measurable mathematical and logical problem-solving ability, with emphasis on:
-- Multi-step algebraic and mathematical reasoning.
-- Propositional and predicate logic, deduction and proof construction.
-- Explicit intermediate state and working memory.
-- Compositional generalization to unseen structures and longer reasoning horizons.
-- Detection of invalid steps, backtracking and recovery.
-- Independently verifiable solutions and proof traces.
+R2 aims for strong, measurable mathematical and logical problem-solving: multi-step derivations, valid proof traces, compositional generalization, working memory, error detection and recovery.
 
-The proposed system is hybrid rather than next-token-only: typed math and logic representations, a shared neural reasoning core under test, domain-specific adapters, iterative refinement and independent verifiers. Proposed scale tiers are 10–30M, 50–100M and 200–500M parameters. These are targets for controlled experiments, not existing model sizes or commitments.
+R2-00 specifies the first narrow vertical slice:
+- Exact-rational linear equations with typed mathematical state/action representations.
+- Propositional logic formulae and proof-state representations.
+- Deterministic generators with structural/compositional splits.
+- Independent validators that do not call reference solvers or teacher policies.
+- Leakage and invariance tests.
+- Reference, rule-based, random-legal and small learned baselines.
 
-**R2 status: strategic design only.** No R2 model exists and no R2 code/training task is authorized. First implementation should be a small vertical slice covering typed state schemas, independent validators, structural data splits and baseline evaluation—not the full model or curriculum.
+**R2-00 is a specification milestone, not implementation authorization.** No R2 model exists and no R2 capability result is claimed. A separate explicit implementation task is required before code or training work.
 
 ## R01 — Minimal linear-equation pilot
 
@@ -30,9 +32,7 @@ The proposed system is hybrid rather than next-token-only: typed math and logic 
 - [Authorized correctness-repair task](R01_REPAIR_TASK.md)
 - [Gated learned-model improvement plan](R01_MODEL_IMPROVEMENT_PLAN.md)
 
-The amended run reports 16 integration tests passed; reference and handwritten policies at 500/500; and all six learned runs at 0/500. Teacher-forced accuracy is about 0.629 train / 0.619 validation. These are reported results, not independently rerun here. The handwritten baseline aliases the reference function, and the train metrics use subsets whose denominators must be explicit.
-
-The audit found scale-action legality mismatches, opaque-ID-dependent teacher targets, ID-ordered candidate features and missing committed result artifacts. R01 acceptance remains open. Complete the [R01 repair task](R01_REPAIR_TASK.md) before model-improvement experiments. The 100-state teacher-set diagnostic is a prerequisite to the gated [R01 model-improvement plan](R01_MODEL_IMPROVEMENT_PLAN.md).
+The amended run reports 16 integration tests passed; reference and handwritten policies at 500/500; and all six learned runs at 0/500. These are reported results, not independently rerun here. The handwritten baseline aliases the reference function, and train metrics use subsets whose denominators must be explicit. R01 acceptance remains open pending its correctness/evidence repair.
 
 ## Programme principles
 
