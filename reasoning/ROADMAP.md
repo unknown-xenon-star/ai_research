@@ -1,6 +1,6 @@
 # Reasoning Programme Roadmap
 
-**Status (2027-01-01):** G0 research design complete; R01 Minimal Pilot run complete; R01 acceptance review open due to action-contract and ID-invariance defects.
+**Status (2027-01-01):** G0 research design complete; R01 Minimal Pilot run complete; R01 acceptance review open. A bounded R01 correctness-repair task is authorized and pending implementation/evidence.
 **Evidence:** [R01 implementation report](https://github.com/alphamax7/ffhq-diffusion-rs/blob/main/R01_MINIMAL_PILOT_REPORT.md) and [report audit](R01_REPORT_AUDIT.md).
 **Parallel track:** GPU/framework infrastructure proceeds independently.
 
@@ -20,9 +20,9 @@ The second amended run reports 16 integration tests passed; reference/handwritte
 
 The audit found the scale precondition in the executor and verifier does not match the written contract, canonical targets can depend on opaque IDs, candidate-pair features use ID order, and the claimed JSON result artifact is absent from Git. Do not treat full action-contract/verifier acceptance as established. See [R01_REPORT_AUDIT.md](R01_REPORT_AUDIT.md).
 
-## Immediate proposal — no active task
+## R01 corrective task — authorized, pending implementation
 
-Repair action semantics and target/policy invariance, close reporting gaps, then run a small teacher-set overfit check. This is not authorized work. No on-policy training, additional architecture, benchmark expansion or second domain is currently active.
+Follow [R01_REPAIR_TASK.md](R01_REPAIR_TASK.md). Correct executor and independent-verifier action legality; remove opaque-ID and term-order dependence from targets, candidate features and complete policy behavior; clarify baseline identity and metric denominators; commit complete machine-readable artifacts and reproducible test evidence. Only after these gates pass, run the 100-state teacher-set fit diagnostic. Sarvam execution is not yet verified. No on-policy training, additional architecture, benchmark expansion or second domain is authorized.
 
 ## Future programme phases — proposals, not active tasks
 
